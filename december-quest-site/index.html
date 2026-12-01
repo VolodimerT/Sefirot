@@ -93,6 +93,7 @@
     </nav>
   </div>
   <div id="toast-stack" role="status" aria-live="polite"></div>
+  <input type="file" id="preseason-file" accept=".json,application/json" hidden />
   <input type="file" id="import-file" accept=".json,application/json" hidden />
   <script>
 (function (root, factory) {
@@ -374,7 +375,7 @@ function flatReplayView(replay){
 function analyticsView(){const x=E.analytics(data),settled=x.played.length;return `${subtitle('Аналитика сезона','Считаем реальные виртуальные результаты закрытых туров. Здесь нет подставных побед, игр и вероятностей.')}
 <section class="card-grid mt-3">${stat('ЧИСТЫЙ РЕЗУЛЬТАТ',money(x.sum),'Учитывает купленные прогнозы','↗',x.sum>0?'positive':x.sum<0?'negative':'')}${stat('ROI ОТ РАСХОДОВ',x.roi===null?'Н/Д':fmt(x.roi,1)+'%','Только закрытые дни','◎')}${stat('ПОЛНЫЙ WINRATE',settled?fmt(x.win/settled*100,1)+'%':'Н/Д',`${x.win} полных побед из ${settled} ставок`,'◇')}${stat('НАВЫКИ АНАЛИТИКА',`${fmt(x.xp)} XP`,E.rank(x.xp)[0],'✦','gold')}</section>
 <section class="content-grid"><div class="panel"><div class="section-head"><h2 class="panel-title">Прибыль по турниру</h2>${pill('P&L','neutral')}</div>${cumulativeSvg(x.records)}<div class="kpi-strip mt-2"><div><span>Полные победы</span><strong class="positive">${x.win}</strong></div><div><span>Частичные выплаты</span><strong>${x.partial}</strong></div><div><span>Проигрыши</span><strong class="negative">${x.loss}</strong></div><div><span>Полные возвраты</span><strong>${x.returns}</strong></div></div></div><div class="panel"><div class="section-head"><h2 class="panel-title">Структура расходов</h2></div><div class="flex between mt-2"><span class="muted">Куплено прогнозов</span><strong>${x.arr.filter(t=>t.purchased).length}</strong></div><div class="flex between mt-2"><span class="muted">Всего потрачено на прогнозы*</span><strong>${fmt(x.spentForecast)} грн</strong></div><div class="flex between mt-2"><span class="muted">Реализованные ставки + прогнозы</span><strong>${fmt(x.invested)} грн</strong></div><div class="flex between mt-2"><span class="muted">Закрыто туров</span><strong>${x.closed.length}/31</strong></div><div class="notice warn mt-2">*Прогнозы незакрытых дней показаны как обязательства, но в реализованный P&L они попадут только после закрытия соответствующего дня. Размер выборки пока ${x.closed.length}.</div></div></section>
-${flatReplayView(E.flatReplay(data.tours))}<div class="section-head mt-3"><h2 class="section-heading">Журнал решений</h2><div class="actions-row"><button class="button secondary small" data-action="export-csv">Экспорт CSV</button><button class="button secondary small" data-action="export-json">Резервная копия JSON</button><button class="button ghost small" data-action="import-json">Импорт JSON</button></div></div>${tourTable(x.arr)}<section class="panel mt-2"><h2 class="panel-title">Настройки расчёта</h2><p class="panel-sub">Изменять флет и цену прогноза можно только до первой зафиксированной записи, чтобы не переписывать историю.</p><div class="form-grid two mt-2"><div class="field"><label>Флет симуляции, грн</label><input data-action="setting" data-field="stake" type="number" value="${a(data.settings.stake)}" min="1" step="1" ${x.seal?'disabled':''}/></div><div class="field"><label>Прогноз в день, грн</label><input data-action="setting" data-field="price" type="number" value="${a(data.settings.price)}" min="0" step="1" ${x.seal?'disabled':''}/></div></div><div class="notice mt-2">Данные хранятся только в браузере этого устройства. Используй резервный JSON для переноса и защиты от очистки браузера.</div></section>`;}
+${flatReplayView(E.flatReplay(data.tours))}<div class="section-head mt-3"><h2 class="section-heading">Журнал решений</h2><div class="actions-row"><button class="button secondary small" data-action="export-csv">Экспорт CSV</button><button class="button secondary small" data-action="export-json">Резервная копия JSON</button><button class="button ghost small" data-action="preseason-import">Добавить карточки PRESEASON</button><button class="button ghost small" data-action="preseason-export">Экспорт PRESEASON</button><button class="button ghost small" data-action="import-json">Восстановить резервную копию</button></div></div>${tourTable(x.arr)}<section class="panel mt-2"><h2 class="panel-title">Настройки расчёта</h2><p class="panel-sub">Изменять флет и цену прогноза можно только до первой зафиксированной записи, чтобы не переписывать историю.</p><div class="form-grid two mt-2"><div class="field"><label>Флет симуляции, грн</label><input data-action="setting" data-field="stake" type="number" value="${a(data.settings.stake)}" min="1" step="1" ${x.seal?'disabled':''}/></div><div class="field"><label>Прогноз в день, грн</label><input data-action="setting" data-field="price" type="number" value="${a(data.settings.price)}" min="0" step="1" ${x.seal?'disabled':''}/></div></div><div class="notice mt-2">Данные хранятся только в браузере этого устройства. Используй резервный JSON для переноса и защиты от очистки браузера.</div></section>`;}
 function rulesView(){const rules=[['PREMATCH ONLY','Все решения фиксируются до старта. Лайв и догон исключены.'],['EV важнее коэффициента','Модельная вероятность — независимый показатель. Если P модели неизвестна, EV не объявляется.'],['Экспресс 2–3 ноги','Не добавляем третью ногу ради красивого коэффициента; связанные ноги в одном матче запрещены.'],['Big Markets сначала','Исходы, двойной шанс, DNB, форы, тоталы, ОЗ, индивидуальные тоталы.'],['Small Markets только если чище','Угловые, фолы, удары; для ЖК отдельная строгая проверка.'],['Фолы ≠ ЖК','Фолы — действия игроков, жёлтые карточки — решение судьи.'],['Referee Gate','Судья подтверждён; YC/game и YC/foul; низкий риск 0–1 ЖК; правила расчёта БК; нет более чистого рынка; EV подтверждён.'],['Death-test','Одна неоправданно рискованная нога разрушает весь экспресс.'],['Данные и честность','Никаких подставных результатов, утечки будущих исходов, изменения запечатанных прогнозов.'],['PASS — законный выбор','Покупка прогноза не заставляет дополнительно ставить 1000 грн.']];return `${subtitle('Регламент игры','Официальные правила декабрьского сезона. Игровые очки измеряют дисциплину аналитика, а не готовность рисковать.')}
 <section class="rule-cards mt-3"><div class="panel"><h2 class="panel-title">Принципы SEFIROT v21.2</h2><ul class="rule-list mt-2">${rules.map(([k,v])=>`<li><strong>${h(k)}.</strong> ${h(v)}</li>`).join('')}</ul></div><div class="panel"><h2 class="panel-title">Опыт и классы</h2><div class="xp-box mt-2"><div class="big">+40 XP</div><div>PREMATCH SEAL до старта матча</div></div><div class="xp-box mt-2"><div class="big">+20 XP</div><div>Обоснованный выбор или PASS</div></div><div class="xp-box mt-2"><div class="big">+40 XP</div><div>Разбор закрытого тура (от 20 символов)</div></div><div class="levels mt-2">${['A','B','C','D','RED'].map(x=>`<span class="level-item">${x}</span>`).join('')}</div><p class="footnote">Классы: A — сильный подтверждённый value; B — приемлемый; C — только с оговорками; D — неиграбельно; RED — критический запрет. Сайт не присваивает классы автоматически без данных.</p></div></section><div class="notice warn mt-2">Режим не подключён к букмекеру и ничего не ставит. Финансовые показатели — моделирование на введённых пользователем исходах, не гарантия доходности.</div>`;}
 function updateTourField(field,value){patch(t=>{if(field==='mode'&&E.modes.includes(value)){t.mode=value;t.manualPayout=null;if(value==='pass'){t.verdict='пропуск';t.riskClass='D';}}else if(field==='purchased'||field==='independenceReviewed')t[field]=!!value;else if(field==='riskClass'&&['A','B','C','D','RED'].includes(value))t.riskClass=value;else if(field==='verdict'&&['играбельно','неиграбельно','только с оговорками','пропуск'].includes(value))t.verdict=value;else if(field==='decisionNote')t.decisionNote=String(value).slice(0,10000);});}
@@ -385,7 +386,75 @@ function addTeam(){const el=document.getElementById('new-team-name');const name=
 function exportFile(filename,content,mime){const blob=new Blob([content],{type:mime});const u=URL.createObjectURL(blob);const link=document.createElement('a');link.href=u;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 function exportJson(){exportFile('SEFIROT_December_Quest_2026_backup.json',JSON.stringify(data,null,2),'application/json');toast('Резервная копия создана.');}
 function exportCsv(){const headers=['Дата','Статус','Решение','Прогноз куплен','Ног','КФ','P модели','EV netto','Выплата','P&L','Комментарий'];let csv=[headers];for(const d of E.days){const t=data.tours[d];if(!t)continue;csv.push([d,E.status(t),modeLabels[t.mode],t.purchased?'Да':'Нет',E.active(t).length,E.odds(t)??'',E.modelP(t)??'',E.ev(t,data.settings)??'',E.realized(t,data.settings)===null?'':E.payout(t,data.settings),E.realized(t,data.settings)??'',t.decisionNote]);}const escCsv=s=>'"'+String(s??'').replace(/"/g,'""')+'"';exportFile('SEFIROT_December_Quest_2026.csv','\ufeff'+csv.map(row=>row.map(escCsv).join(';')).join('\r\n'),'text/csv;charset=utf-8');toast('CSV экспортирован.');}
-async function importJson(file){if(!file)return;if(file.size>4_000_000){toast('Файл слишком большой для импорта.',true);return;}try{const text=await file.text();const parsed=sanitize(JSON.parse(text));if(!window.confirm('Заменить все текущие локальные данные резервной копией? Это действие отменить нельзя.'))return;data=parsed;save();teamSelected=null;lastSealErrors=[];refresh();toast('Резервная копия загружена.');}catch(e){toast('Импорт отменён: '+String(e.message||'неверный JSON').slice(0,160),true);}}
+const preseasonKey='sefirot_preseason_cards_v1';
+function protectedRecord(row){
+ return row && (['sealed','closed'].includes(row.state)||row.sealedAt||row.sealedSnapshot||row.snapshot||row.serverSealId);
+}
+function sameRecord(a,b){
+ if(a===b)return true;
+ if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+ const keys=Object.keys(a);
+ return keys.length===Object.keys(b).length && keys.every(k=>Object.hasOwn(b,k)&&sameRecord(a[k],b[k]));
+}
+function guardRestore(current,next){
+ for(const [oldRows,newRows] of [[current.tours,next.tours],[current.intel?.cards,next.intel?.cards]]){
+  for(const [id,row] of Object.entries(oldRows||{})){
+   if(protectedRecord(row)&&!sameRecord(row,newRows?.[id]))throw Error('Замена зафиксированной записи запрещена: '+id);
+  }
+ }
+}
+function readPreseason(){
+ const raw=localStorage.getItem(preseasonKey);
+ if(raw===null)return {version:1,days:{},cards:{}};
+ const log=JSON.parse(raw);
+ if(log.version!==1||!log.days||!log.cards||Array.isArray(log.days)||Array.isArray(log.cards)||
+    typeof log.days!=='object'||typeof log.cards!=='object')throw Error('Повреждён журнал PRESEASON.');
+ return log;
+}
+async function importPreseason(src){
+ const parsed=sanitize(src), dates=Object.keys(src.tours);
+ if(dates.length!==1||!E.days.includes(dates[0])||src.tours[dates[0]]?.date!==dates[0])throw Error('Нужна одна согласованная дата тура.');
+ const day=dates[0], cards=src.intel?.cards;
+ if(!cards||typeof cards!=='object'||Array.isArray(cards)||!Object.keys(cards).length)throw Error('Нет карточек.');
+ for(const [id,card] of Object.entries(cards)){
+  if(!Object.hasOwn(parsed.intel.cards,id)||Object.hasOwn(Object.prototype,id)||
+     (card.state==='sealed'&&parsed.intel.cards[id].state!=='sealed')||
+     [card.fixtureKey,card.fixtureId,card.matchId].some(ref=>ref!=null&&ref!==id))throw Error('Конфликт идентификатора карточки.');
+ }
+ if(!navigator.locks)throw Error('Браузер не поддерживает безопасную блокировку импорта.');
+ return navigator.locks.request(preseasonKey,()=>{
+  const log=readPreseason(), tour=src.tours[day];
+  if(Object.hasOwn(log.days,day)&&!sameRecord(log.days[day],tour))throw Error('Конфликт тура '+day);
+  let added=0;
+  for(const [id,card] of Object.entries(cards)){
+   if(Object.hasOwn(log.cards,id)){
+    const prior=log.cards[id];
+    if(prior.day!==day||!sameRecord(prior.card,card))throw Error('Конфликт сохранённой карточки: '+id);
+   }else{
+    if(protectedRecord(log.days[day]))throw Error('Тур уже зафиксирован.');
+    log.cards[id]={day,card};added++;
+   }
+  }
+  if(added){log.days[day]=tour;localStorage.setItem(preseasonKey,JSON.stringify(log));}
+  return added;
+ });
+}
+async function importJson(file,preseason=false){
+ if(!file)return;
+ try{
+  if(file.size>4_000_000)throw Error('Файл слишком большой.');
+  const src=JSON.parse(await file.text());
+  if(preseason){const count=await importPreseason(src);toast('PRESEASON: добавлено карточек '+count);return;}
+  const parsed=sanitize(src);
+  if(!window.confirm('Восстановить локальные данные из резервной копии? Зафиксированные записи защищены.'))return;
+  guardRestore(data,parsed);
+  const saved=localStorage.getItem(KEY);
+  if(saved!==null)guardRestore(JSON.parse(saved),parsed);
+  localStorage.setItem(KEY,JSON.stringify(parsed));
+  data=parsed;storageOK=true;teamSelected=null;lastSealErrors=[];refresh();window.QuestExtra?.queueSync();
+  toast('Резервная копия загружена.');
+ }catch(err){toast('Импорт отменён: '+String(err.message||'неверный JSON').slice(0,160),true);}
+}
 document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;if(el.dataset.route){go(el.dataset.route);return;}if(el.dataset.day){go('tour',el.dataset.day);return;}const act=el.dataset.action;if(!act)return;
  switch(act){case'add-leg':if(tour().legs.length>=3){toast('Максимум три ноги',true);return;}patch(t=>t.legs.push(E.emptyLeg()));break;
  case'delete-leg':patch(t=>t.legs.splice(Number(el.dataset.index),1));break;
@@ -393,7 +462,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el
  case'delete-tour':if(tour().state==='draft'&&confirm('Удалить черновик этого тура?')){delete data.tours[daySelected];lastSealErrors=[];save();refresh();toast('Черновик удалён.');}break;
  case'add-team':addTeam();break;
  case'delete-team':if(teamSelected&&confirm('Удалить карточку выбранной команды?')){data.teams=data.teams.filter(t=>t.id!==teamSelected);teamSelected=data.teams[0]?.id??null;save();refresh();}break;
- case'export-json':exportJson();break;case'export-csv':exportCsv();break;case'import-json':document.getElementById('import-file').click();break;
+ case'export-json':exportJson();break;case'export-csv':exportCsv();break;case'preseason-import':document.getElementById('preseason-file').click();break;case'preseason-export':try{exportFile('SEFIROT-PRESEASON.json',JSON.stringify(readPreseason(),null,2),'application/json');}catch(err){toast(err.message,true);}break;case'import-json':document.getElementById('import-file').click();break;
  }});
 document.addEventListener('input',e=>{const el=e.target;const action=el.dataset?.action; if(!action || el.type==='checkbox'||el.tagName==='SELECT')return;const field=el.dataset.field;const value=el.value;const numfields=['odds','prob','ycGame','ycFoul'];
  if(action==='leg-field'){const t=ensure(),leg=t.legs[Number(el.dataset.index)];if(t.state!=='draft'||!leg)return;if(numfields.includes(field))leg[field]=value===''?null:Number(value);else if(['home','away','fixtureId','kickoff','pick','notes','referee'].includes(field))leg[field]=value.slice(0,3000);t.updatedAt=new Date().toISOString();save();}
@@ -403,7 +472,7 @@ document.addEventListener('input',e=>{const el=e.target;const action=el.dataset?
  else if(action==='team-field'){const t=data.teams.find(t=>t.id===teamSelected);if(!t)return;if(['att','def','form','xi','mot'].includes(field)){const n=value===''?null:Number(value);if(n===null||(Number.isInteger(n)&&n>=0&&n<=100))t[field]=n;}else if(['tacticalFit','publicTrap','deathTest','sources'].includes(field))t[field]=value.slice(0,3000);save();}
  else if(action==='setting'&&!E.analytics(data).seal){const n=Number(value);if(value!==''&&Number.isFinite(n)&&n>=(field==='stake'?1:0)){data.settings[field]=n;save();}}
 });
-document.addEventListener('change',e=>{const el=e.target;if(el.id==='import-file'){importJson(el.files[0]);el.value='';return;}if(el.id==='new-team-name')return;const action=el.dataset.action;if(!action)return; if((el.tagName==='TEXTAREA'||['text','number','datetime-local'].includes(el.type))&&['leg-field','tour-field','settlement-review','settlement-payout','team-field','setting'].includes(action))return;const value=el.type==='checkbox'?el.checked:el.value;const index=Number(el.dataset.index);
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='import-file'||el.id==='preseason-file'){importJson(el.files[0],el.id==='preseason-file');el.value='';return;}if(el.id==='new-team-name')return;const action=el.dataset.action;if(!action)return; if((el.tagName==='TEXTAREA'||['text','number','datetime-local'].includes(el.type))&&['leg-field','tour-field','settlement-review','settlement-payout','team-field','setting'].includes(action))return;const value=el.type==='checkbox'?el.checked:el.value;const index=Number(el.dataset.index);
  switch(action){case'cal-filter':calendarFilter=value;refresh();break;case'select-day':daySelected=value;lastSealErrors=[];go('tour',value);break;
  case'tour-field':updateTourField(el.dataset.field,value);break;case'leg-field':updateLegField(index,el.dataset.field,value);break;case'leg-enabled':updateLegField(index,'enabled',value);break;case'leg-bool':updateLegField(index,el.dataset.field,value);break;
  case'leg-settlement':{const t=ensure();if(t.state==='sealed'&&t.legs[index]){t.legs[index].status=value;t.updatedAt=new Date().toISOString();save();refresh();}break;}

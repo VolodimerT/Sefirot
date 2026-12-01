@@ -24,3 +24,13 @@ class ResearchScoreTests(OriginalFixture, unittest.TestCase):
         self.assertNotIn('<script>',page)
         self.assertIn('PASS',page)
         self.assertIn('30.0%',page)
+
+    def test_pass_preserves_market_specific_settlement_and_alternative(self):
+        row = dict(teams=dict(home='Home', away='Away'), kickoff='UTC',
+                   probabilities={'Poisson':[.5,.3,.2],'SOS_LITE_V1':[.4,.3,.3]},
+                   goal_markets={'1X2':[.5,.3,.2],'DNB:HOME':[.5,.3,.2]},
+                   scores={}, reasons=['NO_CURRENT_PRICE'])
+        page = render(dict(as_of='UTC', matches=[row]))
+        self.assertIn('DNB:HOME · выигрыш / возврат / проигрыш: 50.0% / 30.0% / 20.0%',page)
+        self.assertIn('SOS_LITE_V1',page)
+        self.assertIn('NO_CURRENT_PRICE',page)
