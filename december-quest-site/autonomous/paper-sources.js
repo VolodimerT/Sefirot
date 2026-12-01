@@ -78,10 +78,10 @@ export function paperSources(fetcher=fetch, clock=Date.now){
           const data=await openLigaData(fetcher,url);
           const receivedAt=clock();
           const rows=europeResults(data,competition,league,season,cutoff);
-          if(rows.length<24)throw Error('INTERNATIONAL_SOURCE_INCOMPLETE');
           const fixtures=data.filter(x=>typeof x.matchIsFinished==='boolean'&&x.matchDateTimeUTC?.endsWith('Z'))
             .map(x=>({competition,home:europeTeam(x.team1?.teamName),away:europeTeam(x.team2?.teamName),
               kickoff:Date.parse(x.matchDateTimeUTC),finished:x.matchIsFinished,event_id:x.matchID,source:url,receivedAt}));
+          if(rows.length<24)return {competition,season,url,rows:[],fixtures,receivedAt,error:'INTERNATIONAL_SOURCE_INCOMPLETE'};
           return {competition,season,url,rows,fixtures,receivedAt};
         }catch(error){return {competition,season,url,rows:[],error:error.message};}
       });

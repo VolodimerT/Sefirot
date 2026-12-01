@@ -195,3 +195,17 @@ for(const changedBook of [{...reserveRow,suspended:true},{...reserveRow,seen_at:
   assert.equal(oddsbunchOffers(got,sample,now)({kind:'1X2',side:'home',line:0}).length,0);
 }
 console.log('PASS — free reserve caps, exact event and line, prematch timestamps, and quarter-market settlement');
+
+// A sparse cup result history still carries a provider fixture for identity checks.
+{
+  const {paperSources}=await import('../paper-sources.js');
+  const fixture={matchID:7,leagueShortcut:'dfb',leagueSeason:2026,matchIsFinished:false,
+    matchDateTimeUTC:'2026-12-01T19:45:00Z',team1:{teamName:'Team A'},team2:{teamName:'Team B'}};
+  for(const [entry,expected] of [[fixture,1],[{...fixture,leagueShortcut:'bl1'},0]]){
+    const api=paperSources(async url=>new Response(JSON.stringify(url.endsWith('/2026')?[entry]:[])),()=>now);
+    const packet=await api.european(now,['DFB_POKAL']);
+    assert.equal(packet.rows.length,0);
+    assert.equal(packet.fixtures.length,expected);
+    assert.ok(packet.missing.includes('DFB_POKAL_2026_'+(expected?'INTERNATIONAL_SOURCE_INCOMPLETE':'INTERNATIONAL_COMPETITION_MISMATCH')));
+  }
+}
