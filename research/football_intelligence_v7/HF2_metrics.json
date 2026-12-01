@@ -1,0 +1,78 @@
+{
+  "EPL": {
+    "before": {
+      "total_targets": 310,
+      "converged": 29,
+      "cuts": 29,
+      "median_iterations": 117,
+      "all_scored": {
+        "n": 310,
+        "brier": 0.6283691502556807,
+        "logloss": 1.0442118188991532,
+        "macro_ece": 0.030907472115047734
+      },
+      "paired": {
+        "n": 310,
+        "brier": 0.6283691502556807,
+        "logloss": 1.0442118188991532,
+        "macro_ece": 0.030907472115047734
+      }
+    },
+    "after": {
+      "total_targets": 310,
+      "converged": 29,
+      "cuts": 29,
+      "median_iterations": 5,
+      "all_scored": {
+        "n": 310,
+        "brier": 0.6283691600099789,
+        "logloss": 1.0442118339944153,
+        "macro_ece": 0.030907482135612646
+      },
+      "paired": {
+        "n": 310,
+        "brier": 0.6283691600099789,
+        "logloss": 1.0442118339944153,
+        "macro_ece": 0.030907482135612646
+      }
+    }
+  },
+  "Championship": {
+    "before": {
+      "total_targets": 552,
+      "converged": 9,
+      "cuts": 35,
+      "median_iterations": 400,
+      "all_scored": {
+        "n": 107,
+        "brier": 0.6823899337877504,
+        "logloss": 1.123045971160254,
+        "macro_ece": 0.0566287416124417
+      },
+      "paired": {
+        "n": 107,
+        "brier": 0.6823899337877504,
+        "logloss": 1.123045971160254,
+        "macro_ece": 0.0566287416124417
+      }
+    },
+    "after": {
+      "total_targets": 552,
+      "converged": 35,
+      "cuts": 35,
+      "median_iterations": 5,
+      "all_scored": {
+        "n": 540,
+        "brier": 0.6391187943745175,
+        "logloss": 1.058424020661032,
+        "macro_ece": 0.03103472859781815
+      },
+      "paired": {
+        "n": 107,
+        "brier": 0.6823899251376346,
+        "logloss": 1.1230459618158402,
+        "macro_ece": 0.0566287425837645
+      }
+    }
+  }
+}
