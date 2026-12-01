@@ -73,6 +73,12 @@ class ModelTests(unittest.TestCase):
         for model in MODELS[1:]:
             a=fitting(model); self.assertEqual(a['status'],'FITTED_SHADOW')
             p=predicting(a); self.assertEqual(p['status'],'SHADOW_ONLY');self.assertAlmostEqual(sum(p['mass'].values()),1)
+    def test_dc_reaches_original_stationarity_in_small_iteration_budget(self):
+        artifact = fitting(config=Config(iterations=16))
+        params = artifact['parameters']
+        self.assertEqual(params['stop_reason'], 'GRADIENT_TOLERANCE')
+        self.assertLess(params['gradient_per_weight'], Config().tolerance)
+
     def test_missing_history(self): self.assertEqual(fitting(rows=[])['status'],'UNTRAINABLE')
     def test_insufficient_team(self): self.assertEqual(predicting(fitting('SOS_LITE_V1'),home='NEW')['status'],'INSUFFICIENT_HISTORY')
     def test_duplicate_and_revision(self):

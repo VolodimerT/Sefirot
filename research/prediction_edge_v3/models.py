@@ -106,6 +106,30 @@ def score_mass(lh, la, rho=0.):
     return {s: p/total for s, p in mass.items()}, max(0., 1-total)
 
 
+def _newton_direction(matrix, grad):
+    """Approximately solve the positive-definite ridge Hessian using sparse CG."""
+    step = [0.]*len(grad)
+    residual = list(grad)
+    direction = [r/row[i] for i,(r,row) in enumerate(zip(residual,matrix))]
+    product = sum(r*d for r,d in zip(residual,direction))
+    target = product * 1e-12
+    for _ in range(len(grad)):
+        hd = [sum(v*direction[j] for j,v in row.items()) for row in matrix]
+        curvature = sum(d*h for d,h in zip(direction,hd))
+        if curvature <= 0:
+            break
+        alpha = product/curvature
+        step = [s+alpha*d for s,d in zip(step,direction)]
+        residual = [r-alpha*h for r,h in zip(residual,hd)]
+        scaled = [r/row[i] for i,(r,row) in enumerate(zip(residual,matrix))]
+        next_product = sum(r*d for r,d in zip(residual,scaled))
+        if next_product <= target:
+            break
+        direction = [z+(next_product/product)*d for z,d in zip(scaled,direction)]
+        product = next_product
+    return step
+
+
 def _dc_fit(rows, cutoff, season, config):
     teams = sorted({r[k] for r in rows for k in ('home', 'away')})
     idx = {t: i for i, t in enumerate(teams)}; n = len(teams)
@@ -119,36 +143,47 @@ def _dc_fit(rows, cutoff, season, config):
     x = initial + [0.]*(2*n)
     def objective(v, gradient=False):
         loss = 0.; g = [0.]*len(v)
+        hessian = [{i:config.ridge} for i in range(len(v))] if gradient else None
         for hi, ai, hg, ag, w in data:
             for side, scorer, defender, goals in ((0, hi, ai, hg), (1, ai, hi, ag)):
                 z = v[side]+v[2+scorer]+v[2+n+defender]
                 if abs(z) > 20:
-                    return (float('inf'), g)
+                    return float('inf'), g, hessian
                 rate = exp(z); loss += w*(rate-goals*z)
                 delta = w*(rate-goals)
-                for k in (side, 2+scorer, 2+n+defender):
-                    g[k] += delta
+                if gradient:
+                    indices = (side, 2+scorer, 2+n+defender)
+                    for k in indices:
+                        g[k] += delta
+                        for j in indices:
+                            hessian[k][j] = hessian[k].get(j,0.) + w*rate
         for i in range(len(v)):
             prior = initial[i] if i < 2 else 0.
             loss += .5*config.ridge*(v[i]-prior)**2
-            g[i] += config.ridge*(v[i]-prior)
-        return loss, g
+            if gradient:
+                g[i] += config.ridge*(v[i]-prior)
+        return loss, g, hessian
     converged = False
+    stop_reason = 'ITERATION_LIMIT'
     for iteration in range(config.iterations):
-        loss, grad = objective(x)
+        loss, grad, hessian = objective(x, gradient=True)
         if max(abs(g) for g in grad)/max(1., total) < config.tolerance:
             converged = True; break
-        step = 1/max(1., total)
+        # Intercepts see all fixtures; each team effect sees only its own.
+        direction = _newton_direction(hessian, grad)
+        descent = sum(g*s for g, s in zip(grad, direction))
+        step = 1.
         for _ in range(40):
-            candidate = [v-step*g for v, g in zip(x, grad)]
-            new_loss, _ = objective(candidate)
-            if new_loss <= loss - 1e-4*step*sum(g*g for g in grad):
+            candidate = [v-step*g for v, g in zip(x, direction)]
+            new_loss, _, _ = objective(candidate)
+            if new_loss <= loss - 1e-4*step*descent:
                 break
             step /= 2
         else:
+            stop_reason = 'LINE_SEARCH_FAILED'
             break
         x = candidate
-    _, final_grad = objective(x)
+    _, final_grad, _ = objective(x, gradient=True)
     converged = converged or max(abs(g) for g in final_grad)/max(1., total) < config.tolerance
     rates = [(exp(x[0]+x[2+hi]+x[2+n+ai]), exp(x[1]+x[2+ai]+x[2+n+hi]), hg, ag, w)
              for hi, ai, hg, ag, w in data]
@@ -163,6 +198,7 @@ def _dc_fit(rows, cutoff, season, config):
     return {'intercepts': x[:2], 'attack': dict(zip(teams, x[2:2+n])),
             'defense': dict(zip(teams, x[2+n:])), 'rho': rho,
             'converged': converged, 'iterations': iteration+1,
+            'stop_reason': 'GRADIENT_TOLERANCE' if converged else stop_reason,
             'gradient_per_weight': max(abs(g) for g in final_grad)/max(1.,total)}
 
 

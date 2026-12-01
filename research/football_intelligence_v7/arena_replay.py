@@ -1,13 +1,13 @@
 """Receipt-cut replay and daily sports dossier. Offline, never produces a seal."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import timedelta
 import json
 from pathlib import Path
 from statistics import mean
 
 from scripts.arena_shadow import ROLE_SPECS
-from sefirot.contracts import Policy, time
+from sefirot.contracts import Policy, digest, time
 from sefirot.probability import estimate
 from sefirot.research import elo_predictions, frequency_predictions
 from research.prediction_edge_v3 import models
@@ -51,6 +51,13 @@ def rubric(target, tactical, n):
                 'calibrated_interval': None}, 'checks': checks}
 
 
+def sensitivity(base, alternatives, parameter):
+    """Scenario envelope in home/draw/away order, including the actual forecast."""
+    vectors = [base, *alternatives]
+    return dict(parameter=parameter, lower=list(map(min,zip(*vectors))),
+                upper=list(map(max,zip(*vectors))), scenarios=len(alternatives))
+
+
 def forecast(report, arrivals, days):
     at = report['as_of']
     end = time(at) + timedelta(days=days)
@@ -68,23 +75,51 @@ def forecast(report, arrivals, days):
                   for r in history]
         core_history = [{k:v for k,v in r.items() if k not in ('season','receipt_sha','synthetic')} for r in history]
         sources = [dict(id=s, enabled=True, reliability=1) for s in sorted({r['source_id'] for r in history})]
+        receipts = Counter(r['receipt_sha'] for r in history)
+        provenance = dict(provider='API-Football', history_digest=digest(history),
+                          fixture_count=len(history), fixture_counts_by_receipt=dict(receipts),
+                          shared_inputs=True, odds_used=False,
+                          archive_duplicate_records=report['duplicate_raw_records'],
+                          archive_repeat_payloads=report['repeat_payload_observations'])
+        class_counts = Counter(r['y'] for r in simple)
+        policy = Policy()
         for target in targets:
             fid = str(target['fixture_id'])
             home, away = (str(target['teams'][s]) for s in ('home','away'))
             match = dict(id=fid, home=home, away=away, league=str(league), competition_profile='MEN')
             sports = dict(as_of=at, history=core_history, sources=sources, match=match)
-            mass, _, summary = estimate(sports, Policy())
+            mass, stress_masses, summary = estimate(sports, policy)
             # Target placeholder is consumed only after Elo emitted its final prediction.
             batch = simple + [dict(id=fid, date=target['kickoff'][:10], season=2026, home=home, away=away,y=0)]
             market_probs = project(mass)
             probabilities = {'Poisson': market_probs['1X2'], 'Elo': elo_predictions(batch)[fid],
                              'frequency': frequency_predictions(batch)[fid]}
+            diagnostics = {
+                'Poisson': dict(n=len(summary['used_history']), team_n=summary['team_games'],
+                    sensitivity=sensitivity(probabilities['Poisson'],[project(m)['1X2'] for m in stress_masses],
+                                            dict(rate_fraction=policy.stress_rate_fraction))),
+                'Elo': dict(n=len(history), sensitivity=sensitivity(probabilities['Elo'],
+                    [elo_predictions(batch,home=0.)[fid]], dict(home_rating_offset=[55,0]))),
+                'frequency': dict(n=len(history), sensitivity=sensitivity(probabilities['frequency'],
+                    [[(class_counts[i]+2)/(len(history)+6) for i in range(3)]],dict(pseudocount=[1,2])))}
             unavailable = {}
             for name, artifact in fits.items():
                 pred = models.predict(artifact, match_id=fid, home=home, away=away, league=str(league),
                                       profile='MEN', season=2026, as_of=at, kickoff=target['kickoff'])
                 if pred['mass']:
                     probabilities[name] = project(pred['mass'])['1X2']
+                    scale = policy.stress_rate_fraction
+                    alternatives = []
+                    for hm in (1-scale,1+scale):
+                        for am in (1-scale,1+scale):
+                            try:
+                                stressed,_ = models.score_mass(pred['rates'][0]*hm,pred['rates'][1]*am,pred['rho'])
+                            except ValueError:
+                                continue  # Invalid rate or DC correction remains outside support.
+                            alternatives.append(project(stressed)['1X2'])
+                    diagnostics[name] = dict(n=len(artifact['training_ids']),fit_hash=artifact['hash'],
+                        team_n=[artifact['team_counts'][t] for t in (home,away)],
+                        sensitivity=sensitivity(probabilities[name],alternatives,dict(rate_fraction=scale)))
                 else:
                     unavailable[name] = pred['status']
             tactics = profile(report,target['fixture_id'])
@@ -95,6 +130,7 @@ def forecast(report, arrivals, days):
                                 for f in v['evidence'].values() for s in f['source_ids']})}
             dossiers.append(dict(id=fid, teams=target['team_names'], team_ids=target['teams'], league=league,kickoff=target['kickoff'],
                 as_of=at, probabilities=probabilities, unsupported=unavailable, scores=scores,
+                probability_provenance=provenance, model_diagnostics=diagnostics,
                 goal_markets=market_probs, scenarios=summary['score_scenarios'], tactics=tactics, decision='PASS',
                 reasons=['ORIGINAL_SEAL_MISSING','PRICE_UNKNOWN','TACTICAL_FIT_UNVERIFIED'],
                 role_inputs=[dict(role=name,phase=phase,mandate=mandate,sources=role_sources.get(name,[]),
