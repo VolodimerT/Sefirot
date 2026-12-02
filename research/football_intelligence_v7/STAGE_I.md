@@ -38,3 +38,26 @@ For independent review before any use of real data:
 ## Work checks and rollback
 
 A02: mutate each identity field, revoke rights, alter bytes/hash, omit timestamps, reverse receipt order, submit a future observation, cross TTL by one second and submit a repeated receipt. C01: reproduce every S1 probability cell, check normalization and verify that S2 returns no forecast. Both lab paths are read-only. Rollback consists of discarding the research branch. A01 rights and review against the three governing documents remain gates for further use.
+
+## Stage I.2 — Work handoff
+
+From the PR root run:
+
+    PYTHONPATH=src:.:tests python -m unittest test_wyscout_lab test_stage_i test_football_intelligence_v7 test_prediction_edge_v3
+    PYTHONPATH=src:. python -c "from research.football_intelligence_v7 import wyscout_lab as w; print(w.historical_bundle(w.fixture_bytes(), w.receipt(), w.VERIFIED))"
+
+Input is a pair of generated Wyscout-shaped JSON byte arrays (events and match), a separately pinned lab receipt and an explicit cutoff. Receipt fields bind revision, match, ordered teams, competition, market, research purpose, publication, receipt and verification. Real Wyscout and Figshare bytes have no entry. Even a valid historical receipt confers no prematch availability or model training rights. Original Stage I HT receipts now also reject a caller-modified availability timestamp.
+
+Expected: HT 1–0, FT 1–2, four unique events, one duplicate. First-half stoppage time and second-half time can both display minute 46. Sort by period and relative seconds. Coordinates retain source 0–100 axes and missing positions are null. No conversion to metres or inferred position. Synthetic fixture exercises a home goal, away goal and own goal. Unsupported periods and ambiguous simultaneous goal sequences fail closed. Reconcile HT and FT against the separate match record. Substitutions come from formation data with minute precision. They are not assigned invented seconds or a score state. Fixture scope covers the listed encodings; support for real provider revisions requires review of A01 assets and provider conventions.
+
+B01 reports observed event, pass, shot-event (type 10) and positioned-event counts for each team with event IDs. These are counts in the supplied stream; completeness of real streams and interpretation as tactical style are unvalidated.
+
+### Unresolved acceptance dependencies
+
+| Item | Available basis | Work action before real use |
+|---|---|---|
+| A02 | Synthetic register with independently pinned hashes and restricted purpose | Supply original A01 dataset/file allowlist, revision, license evidence and allowed use. Reconcile against TASK-REGISTRY and ACCEPTANCE-MATRIX. |
+| C01 / S2 | C01 proposal: 100 TRAIN, 300 paired HOLDOUT, 30 holdout dates per competition, 70/30 date split | Supply versioned MASTER-ROADMAP criteria. Compare units (all HT/FT vs scoreless HT), tournament pooling, dates, TRAIN/HOLDOUT and metric precision. Work must record one approved rule before cohort selection. No automatic choice of threshold. |
+| D01 → D02 | No ZIP bytes available for inspection | Supply original SEFIROT-D01-LAB.zip. Record SHA-256, inventory and inspect its evidence contracts and dependencies before deciding D02 compatibility. |
+
+Acceptance of E01 reported by Work does not change these gates. No new deployment step or data migration. To revert Stage I.2 alone, revert its commit on the research branch.

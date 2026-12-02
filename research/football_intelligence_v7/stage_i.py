@@ -53,6 +53,8 @@ def validate(records, cutoff):
         if len(stamps) == 3:
             if stamps[0] != time(PUBLISHED):
                 reasons.append('PUBLICATION_MISMATCH')
+            if stamps[1:] != [time(example()[k]) for k in ('received','verified')]:
+                reasons.append('UNREGISTERED_AVAILABILITY')
             if stamps != sorted(stamps):
                 reasons.append('CHRONOLOGY')
             if max(stamps) > at:

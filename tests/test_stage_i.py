@@ -36,7 +36,7 @@ class StageITest(unittest.TestCase):
         self.check({'sha256': '0'*64}, 'HASH_MISMATCH')
         self.check({}, 'UNREGISTERED_ORIGINAL', raw=b'other')
         record = example()
-        batch = [(record,None),(record,original()),(dict(record,verified=self.cutoff),original())]
+        batch = [(record,None),(record,original()),(dict(record),original())]
         missing, valid, duplicate = validate(batch,self.cutoff)
         self.assertIn('MISSING_ORIGINAL',missing['reasons'])
         self.assertEqual(valid['claims'],[dict(status='FACT',field='ht_score',value=[0,0]),
