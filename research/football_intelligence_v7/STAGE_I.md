@@ -61,3 +61,13 @@ B01 reports observed event, pass, shot-event (type 10) and positioned-event coun
 | D01 → D02 | No ZIP bytes available for inspection | Supply original SEFIROT-D01-LAB.zip. Record SHA-256, inventory and inspect its evidence contracts and dependencies before deciding D02 compatibility. |
 
 Acceptance of E01 reported by Work does not change these gates. No new deployment step or data migration. To revert Stage I.2 alone, revert its commit on the research branch.
+
+## Stage I.3 targeted Work checks
+
+A02 accepts a complete canonical record or the previous legacy-only record. canonical_example(cutoff) exposes the canonical input schema. Accepted evidence exposes all fourteen canonical fields. Mixed records must agree exactly with the lab pins and all supplied aliases. Timestamp strings in the synthetic receipt are pinned representations. The externally supplied cutoff governs admission. period=2H describes the target second-half count market; the observed HT score is the input evidence. line, side and book_id are required JSON null because this count observation has no quoted threshold, selected side or bookmaker. Deduplication is local to a single validate call, one fixture and one cutoff; the same verified original SHA-256 contributes at most once across both representations. Invalid records do not consume a key.
+
+C01 scenario('S1').markets contains 1X2 in H/D/A order and TOTAL indexed by 1.5, 2.5, 3.5 with over and under. Work regression compares the underlying Python score cells and total market projections and invokes the existing JS CORE at the identical rate pair. JS publishes five-decimal aggregates from a truncated grid, with a comparison tolerance of 0.0000051 on this fixture. S2 remains PROTOCOL_ONLY.
+
+B01 match_vector[team].features contains the value, unit, number of observed unique team events, regulation period, source identifier, original events hash and contributing event IDs for each counter. Completeness gives the number of rows with usable feature inputs over the observed team sample; for location it counts available positions. Whole-stream coverage is UNKNOWN. No tactical style label is inferred.
+
+Run the Stage I.2 command above with Node available on PATH for the cross-runtime check.

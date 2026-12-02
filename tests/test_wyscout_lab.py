@@ -32,7 +32,16 @@ class WyscoutLabTests(unittest.TestCase):
         self.assertEqual([r['minute'] for r in out['events']],[1,46,46,47])
         self.assertIsNone(out['events'][2]['positions'])
         self.assertEqual(out['events'][0]['positions'][1],dict(x=55,y=50))
-        self.assertEqual(out['match_vector'][str(lab.HOME)],
+        team = dict(out['match_vector'][str(lab.HOME)])
+        features = team.pop('features')
+        for name, ids in dict(observed_events=[1,3,5],passes=[1,5],shots_event10=[3],located_events=[1,3]).items():
+            feature = features[name]
+            self.assertEqual(feature['event_ids'],ids)
+            self.assertEqual(feature['sample_n'],3)
+            self.assertEqual(feature['value'],len(ids))
+            self.assertEqual(feature['source_hash'],self.meta['hashes']['events'])
+            self.assertEqual(feature['completeness']['known'],2 if name=='located_events' else 3)
+        self.assertEqual(team,
                          dict(observed_events=3,passes=2,shots_event10=1,located_events=2,
                               evidence_ids=[1,3,5]))
         self.assertEqual(out['substitutions'][0]['minute'],64)

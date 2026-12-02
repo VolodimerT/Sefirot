@@ -145,9 +145,18 @@ def _normalize(match, events):
     vector = {}
     for t in (HOME,AWAY):
         own = [r for r in timeline if r['team']==t]
-        vector[str(t)] = dict(observed_events=len(own),passes=sum(r['kind']==8 for r in own),
-                              shots_event10=sum(r['kind']==10 for r in own),
-                              located_events=sum(r['positions'] is not None for r in own),
-                              evidence_ids=[r['id'] for r in own])
+        observed = dict(observed_events=own, passes=[r for r in own if r['kind']==8],
+                        shots_event10=[r for r in own if r['kind']==10],
+                        located_events=[r for r in own if r['positions'] is not None])
+        features = {}
+        for name, rows in observed.items():
+            features[name] = dict(value=len(rows), unit='events', sample_n=len(own),
+                                  period='REGULATION_1H_2H', source_id=SOURCE,
+                                  source_hash=receipt()['hashes']['events'],
+                                  event_ids=[r['id'] for r in rows],
+                                  completeness=dict(known=len(rows) if name=='located_events' else len(own),
+                                                    denominator=len(own), stream='UNKNOWN'))
+        vector[str(t)] = {name:len(rows) for name,rows in observed.items()} | {
+            'evidence_ids':[r['id'] for r in own], 'features':features}
     return dict(events=timeline,substitutions=substitutions,ht=outcomes[0],ft=outcomes[1],
                 duplicates=duplicates,match_vector=vector)
