@@ -1,5 +1,11 @@
 """Loopback-only UI for the existing offline GENESIS research runner and journal."""
 from argparse import ArgumentParser
+from base64 import b64encode
+from hmac import compare_digest
+from ipaddress import ip_address
+import re
+import ssl
+from urllib.parse import urlsplit
 from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
@@ -157,7 +163,7 @@ def action(payload, ledger):
     raise ValueError("неизвестная операция")
 
 
-def handler(ledger, archive):
+def handler(ledger, archive, *, staging_origin=None, authorization=None):
     public_files = {
         "/": ("index.html", "text/html; charset=utf-8"),
         "/app.js": ("app.js", "text/javascript; charset=utf-8"),
@@ -170,11 +176,20 @@ def handler(ledger, archive):
             super().setup()
             self.connection.settimeout(10)
 
+        def log_message(self, format, *args):
+            # Never log request lines, headers, user-supplied paths or credentials.
+            pass
+
         def send_payload(self, status, content_type, content):
             self.send_response(status)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(content)))
             self.send_header("Cache-Control", "no-store")
+            self.send_header("Referrer-Policy", "no-referrer")
+            if status == 401:
+                self.send_header("WWW-Authenticate", 'Basic realm="GENESIS staging", charset="UTF-8"')
+            if staging_origin:
+                self.send_header("Strict-Transport-Security", "max-age=86400")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Content-Security-Policy",
                              "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
@@ -185,12 +200,23 @@ def handler(ledger, archive):
         def json_response(self, obj, status=200):
             self.send_payload(status, "application/json; charset=utf-8", f.dump(obj).encode())
 
-        def host_allowed(self):
-            return self.headers.get_all("Host") == [f"127.0.0.1:{self.server.server_port}"]
+        def origin(self):
+            return staging_origin or f"http://127.0.0.1:{self.server.server_port}"
+
+        def check_access(self):
+            if self.headers.get_all("Host") != [urlsplit(self.origin()).netloc]:
+                self.json_response({"error": "неверный адрес панели"}, 403)
+                return False
+            if authorization is not None:
+                offered = self.headers.get_all("Authorization", [])
+                if len(offered) != 1 or not compare_digest(offered[0].encode("latin-1"), authorization):
+                    self.json_response({"error": "требуется вход владельца"}, 401)
+                    return False
+            return True
 
         def do_GET(self):
-            if not self.host_allowed():
-                return self.json_response({"error": "только локальный адрес"}, 403)
+            if not self.check_access():
+                return
             if self.path == "/api/journal":
                 try:
                     return self.json_response({"archive": archive, "local": local_records(ledger)})
@@ -202,9 +228,10 @@ def handler(ledger, archive):
             return self.send_payload(200, typ, (static / name).read_bytes())
 
         def do_POST(self):
-            if not self.host_allowed() or self.headers.get_all("Origin") != [
-                    f"http://127.0.0.1:{self.server.server_port}"]:
-                return self.json_response({"error": "запрос должен исходить из локальной панели"}, 403)
+            if not self.check_access():
+                return
+            if self.headers.get_all("Origin") != [self.origin()]:
+                return self.json_response({"error": "запрос должен исходить из панели"}, 403)
             if self.path != "/api/action":
                 return self.json_response({"error": "страница не найдена"}, 404)
             try:
@@ -219,17 +246,55 @@ def handler(ledger, archive):
     return Web
 
 
+def staging_config(args):
+    settings = (args.staging_origin, args.staging_password_file, args.tls_cert, args.tls_key)
+    bind = ip_address(args.bind)
+    f.check(bind.version == 4, "dashboard supports IPv4 bind addresses")
+    if any(settings) or str(bind) != "127.0.0.1":
+        f.check(all(settings), "external staging requires HTTPS origin, TLS certificate/key, and owner password file")
+        u = urlsplit(args.staging_origin)
+        f.check(u.scheme == "https" and not u.username and not u.password and
+                u.hostname and re.fullmatch(r"[a-z0-9.-]+", u.hostname) and
+                not any((u.path, u.query, u.fragment)) and
+                u.netloc == u.hostname + (f":{u.port}" if u.port else ""),
+                "staging origin must be canonical https://host[:port]")
+        try:
+            with args.staging_password_file.open("rb") as handle:
+                password = handle.read(130).removesuffix(b"\n").removesuffix(b"\r")
+        except OSError as exc:
+            raise ValueError("owner password file is unavailable") from exc
+        f.check(bool(re.fullmatch(rb"[A-Za-z0-9_-]{32,128}", password)),
+                "owner password format invalid; provision a random base64url secret of at least 32 characters")
+        tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        tls.minimum_version = ssl.TLSVersion.TLSv1_2
+        tls.load_cert_chain(args.tls_cert, args.tls_key)
+        return tls, b"Basic " + b64encode(b"owner:" + password)
+    return None, None
+
+
 def main(argv=None):
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--bind", default="127.0.0.1")
+    parser.add_argument("--staging-origin")
+    parser.add_argument("--staging-password-file", type=Path)
+    parser.add_argument("--tls-cert", type=Path)
+    parser.add_argument("--tls-key", type=Path)
     parser.add_argument("--ledger", required=True, type=Path, help="отдельная записываемая SQLite-база")
     parser.add_argument("--audit-pack", type=Path, help="исходный ZIP отчёта GENESIS от 12 декабря")
     args = parser.parse_args(argv)
     try:
+        tls, authorization = staging_config(args)
         ledger = args.ledger.resolve()
         archive = open_audit(args.audit_pack) if args.audit_pack else []
-        with ThreadingHTTPServer(("127.0.0.1", args.port), handler(ledger, archive)) as server:
-            print(f"SEFIROT GENESIS: http://127.0.0.1:{server.server_port}/", flush=True)
+        with ThreadingHTTPServer((args.bind, args.port),
+                                 handler(ledger, archive, staging_origin=args.staging_origin,
+                                         authorization=authorization)) as server:
+            if tls:
+                server.socket = tls.wrap_socket(server.socket, server_side=True, do_handshake_on_connect=False)
+                # Bound the handshake in the request thread's first socket IO.
+            public = args.staging_origin or f"http://127.0.0.1:{server.server_port}"
+            print(f"SEFIROT GENESIS: {public}/", flush=True)
             server.serve_forever()
     except KeyboardInterrupt:
         pass
