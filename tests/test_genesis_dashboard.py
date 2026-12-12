@@ -1,6 +1,7 @@
 """Exercise browser-facing HTTP contract in a fresh process per restart."""
 import base64
 import shutil
+from contextlib import closing
 from datetime import timedelta
 from pathlib import Path
 import json
@@ -80,7 +81,7 @@ class DashboardTests(unittest.TestCase):
         sport_raw = json.dumps(sport, indent=2)
         payload = {"action": "seal", "sports": sport_raw, "schedule": f.dump(schedule)}
         self.assertEqual(json.loads(self.call("/api/action", payload))["status"], "SEALED")
-        with sqlite3.connect(self.ledger) as db:
+        with closing(sqlite3.connect(self.ledger)) as db:
             record, = db.execute("SELECT record FROM records").fetchone()
         self.assertEqual(f.read(record)["input_bytes_sha256"], f.sha(sport_raw.encode()))
         self.stop()
@@ -154,7 +155,7 @@ class DashboardTests(unittest.TestCase):
         script = Path(__file__).with_name("genesis_dashboard_upload.cjs")
         p = subprocess.run([node, str(script), self.origin, str(arg)], capture_output=True, text=True, timeout=15)
         self.assertEqual(p.returncode, 0, p.stderr)
-        with sqlite3.connect(self.ledger) as db:
+        with closing(sqlite3.connect(self.ledger)) as db:
             stored, = db.execute("SELECT record FROM records WHERE source_id='synthetic:bom-future'").fetchone()
         rec = f.read(stored)
         self.assertEqual(rec["input_bytes_sha256"], f.sha(sraw))

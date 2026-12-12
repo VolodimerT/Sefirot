@@ -23,20 +23,23 @@ RATE_BACKOFF = timedelta(hours=1)
 
 def save(path, raw, *, overwrite=False):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as file:
-        temporary = Path(file.name)
-        try:
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as file:
+            temporary = Path(file.name)
             file.write(raw)
             file.flush()
             os.fsync(file.fileno())
-            if overwrite:
-                os.replace(temporary, path)
-            else:
-                try:
-                    os.link(temporary, path)
-                except FileExistsError:
-                    f.check(path.read_bytes() == raw, f"existing bytes differ: {path.name}")
-        finally:
+        # Windows won't rename or unlink an opened NamedTemporaryFile.
+        if overwrite:
+            os.replace(temporary, path)
+        else:
+            try:
+                os.link(temporary, path)
+            except FileExistsError:
+                f.check(path.read_bytes() == raw, f"existing bytes differ: {path.name}")
+    finally:
+        if temporary is not None:
             temporary.unlink(missing_ok=True)
 
 

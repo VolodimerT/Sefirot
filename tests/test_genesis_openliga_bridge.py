@@ -54,6 +54,28 @@ class OpenLigaBridgeTests(unittest.TestCase):
         path.write_text(json.dumps(data))
         return path
 
+    def test_save_closes_temp_handle_before_atomic_replace(self):
+        real_open = b.tempfile.NamedTemporaryFile
+        real_replace = b.os.replace
+        handles = []
+
+        def open_temp(*args, **kwargs):
+            handle = real_open(*args, **kwargs)
+            handles.append(handle)
+            return handle
+
+        def replace(src, dst):
+            self.assertTrue(handles[-1].closed)
+            real_replace(src, dst)
+
+        dest = self.cache / "portable.json"
+        with patch.object(b.tempfile, "NamedTemporaryFile", side_effect=open_temp), \
+             patch.object(b.os, "replace", side_effect=replace):
+            b.save(dest, b"old", overwrite=True)
+            b.save(dest, b"new", overwrite=True)
+        self.assertEqual(dest.read_bytes(), b"new")
+        self.assertEqual(list(dest.parent.iterdir()), [dest])
+
     def test_revalidation_does_not_restamp_data_and_blocks_early_retry(self):
         payload = [self.target]
         result = self.capture(7, payload, self.now)
