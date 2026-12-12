@@ -9,10 +9,12 @@ from research.genesis.forecast import forecast
 from research.genesis.world import build_world
 
 MODES = ("quick", "standard", "deep", "research")
+APP_MODES = {"STANDARD": "quick", "ADVANCED": "standard", "EXPERT": "deep", "GENESIS": "research"}
 
 
 def run(sports, *, mode="standard", seed=None, draws=None, artifacts=(), season=None):
     """Compute the requested depth. No mode admits sources or promotes a model."""
+    mode = APP_MODES.get(mode, mode)
     if mode not in MODES:
         raise ValueError("unknown analysis depth")
     if type(sports.get("synthetic")) is not bool:
@@ -73,7 +75,7 @@ def run(sports, *, mode="standard", seed=None, draws=None, artifacts=(), season=
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sports", type=Path)
-    parser.add_argument("--mode", choices=MODES, default="standard")
+    parser.add_argument("--mode", choices=(*MODES, *APP_MODES), default="standard")
     parser.add_argument("--artifact", type=Path, default=[], action="append")
     parser.add_argument("--season", type=int)
     parser.add_argument("--seed", type=int)
