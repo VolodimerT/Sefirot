@@ -16,7 +16,25 @@ async function asJSON(response) {
   if (!response.ok) throw new Error(data.error || "Не удалось выполнить запрос");
   return data;
 }
+async function refreshWorker() {
+  const el = get("worker-status");
+  try {
+    const receipt = await asJSON(await fetch("/api/worker-status"));
+    const labels = {CHECKED: "очередь проверена", INPUT_ATTENTION: "есть входы для проверки",
+      NO_JOBS: "очередь пуста", POLL_UNAVAILABLE: "проверка не выполнена"};
+    if (!receipt.at) {
+      el.textContent = receipt.status === "BAD_RECEIPT" ? "Некорректная запись исполнителя." :
+        "Нет записи о проверке очереди. Это не свидетельство фоновой работы.";
+      return;
+    }
+    const time = new Date(receipt.at).toLocaleString("ru", {timeZone: "Europe/Kyiv"});
+    const counts = Object.entries(receipt.outcomes).map(([name,n]) => name + ": " + n).join(" · ");
+    el.textContent = "Последняя проверка очереди: " + time + " Киев · " + labels[receipt.status] +
+      (counts ? " · " + counts : "");
+  } catch (_) { el.textContent = "Запись исполнителя недоступна."; }
+}
 async function refresh() {
+  void refreshWorker();
   const cards = get("cards");
   try {
     const data = await asJSON(await fetch("/api/journal"));

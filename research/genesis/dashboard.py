@@ -163,6 +163,29 @@ def action(payload, ledger):
     raise ValueError("неизвестная операция")
 
 
+
+def worker_status(path):
+    # This is a receipt, never a claim that the worker process is currently alive.
+    if path.is_symlink() or not path.is_file():
+        return {"status": "NO_RECEIPT", "outcomes": {}}
+    try:
+        with path.open("rb") as handle:
+            raw = handle.read(8193)
+        f.check(len(raw) <= 8192, "invalid worker receipt")
+        body = f.read(raw)
+        f.check(body["mode"] == "semiautomatic_inbox" and body["status"] in {
+            "CHECKED", "INPUT_ATTENTION", "NO_JOBS", "POLL_UNAVAILABLE"}, "invalid worker receipt")
+        stamp = f.timestamp(body["poll_finished_at"])
+        f.check(stamp <= f.clock(), "invalid worker timestamp")
+        counts = body["outcomes"]
+        f.check(isinstance(counts, dict) and len(counts) <= 24 and all(
+            re.fullmatch(r"[A-Z_]{1,40}", name) and type(count) is int and 0 <= count <= 1000
+            for name, count in counts.items()), "invalid worker outcomes")
+        return {"status": body["status"], "outcomes": counts, "at": f.z(stamp)}
+    except (OSError, ValueError, TypeError, KeyError, OverflowError):
+        return {"status": "BAD_RECEIPT", "outcomes": {}}
+
+
 def handler(ledger, archive, *, staging_origin=None, authorization=None):
     public_files = {
         "/": ("index.html", "text/html; charset=utf-8"),
@@ -217,6 +240,8 @@ def handler(ledger, archive, *, staging_origin=None, authorization=None):
         def do_GET(self):
             if not self.check_access():
                 return
+            if self.path == "/api/worker-status":
+                return self.json_response(worker_status(ledger.with_name("worker-status.json")))
             if self.path == "/api/journal":
                 try:
                     return self.json_response({"archive": archive, "local": local_records(ledger)})

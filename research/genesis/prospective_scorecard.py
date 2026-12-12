@@ -170,22 +170,27 @@ def evaluate_pairs(rows, *, synthetic=False):
     return ret
 
 
+def load_batch(path, *, now):
+    """Verify each immutable pinned forecast and its two exact FT evidence files."""
+    batch = f.read(path.read_bytes())
+    require(set(batch) == {"entries"} and isinstance(batch["entries"], list), "exact batch schema required")
+    origin = path.resolve().parent
+    rows = []
+    for item in batch["entries"]:
+        fields = ("forecast", "ft", "provider_capture", "official_extract")
+        require(set(item) == set(fields), "exact batch entry required")
+        paths = [(origin / item[k]).resolve() for k in fields]
+        require(all(p.is_relative_to(origin) for p in paths), "evidence must stay inside batch directory")
+        rows.append(pair(*(p.read_bytes() for p in paths), now=now))
+    return rows
+
+
 def main(argv=None):
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("batch", type=Path, help="JSON {entries: [{forecast,ft,provider_capture,official_extract}]} with relative files")
     args = parser.parse_args(argv)
     try:
-        batch = f.read(args.batch.read_bytes())
-        require(set(batch) == {"entries"} and isinstance(batch["entries"], list), "exact batch schema required")
-        now = f.clock()
-        origin = args.batch.resolve().parent
-        rows = []
-        for item in batch["entries"]:
-            fields = ("forecast", "ft", "provider_capture", "official_extract")
-            require(set(item) == set(fields), "exact batch entry required")
-            paths = [(origin / item[k]).resolve() for k in fields]
-            require(all(p.is_relative_to(origin) for p in paths), "evidence must stay inside batch directory")
-            rows.append(pair(*(p.read_bytes() for p in paths), now=now))
+        rows = load_batch(args.batch, now=f.clock())
         # Print only after the entire batch validates; the CLI never writes a file/database.
         print(f.dump(evaluate_pairs(rows)))
     except (OSError, ValueError, KeyError, TypeError, OverflowError) as exc:
