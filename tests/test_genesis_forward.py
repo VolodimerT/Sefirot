@@ -1,5 +1,6 @@
 """Paper-workflow CLI tests; scores here are explicitly synthetic."""
 import copy
+from contextlib import closing
 from datetime import timedelta
 import json
 from pathlib import Path
@@ -119,7 +120,7 @@ class ForwardTests(unittest.TestCase):
                 else:
                     ft[key] = value
                 self.cli(*base, "--ft", self.path("ft", ft), error=error)
-        with sqlite3.connect(self.ledger) as db:
+        with closing(sqlite3.connect(self.ledger)) as db, db:
             self.assertEqual(db.execute("SELECT count(*) FROM records WHERE stage='score'").fetchone(), (0,))
 
     def test_cli_corrupt_or_unregistered_seal(self):
@@ -156,10 +157,10 @@ class ForwardTests(unittest.TestCase):
 
     def test_ledger_verification_checks_body_not_just_digest(self):
         path = self.path("seal", self.old_seal())
-        with sqlite3.connect(self.ledger) as db:
+        with closing(sqlite3.connect(self.ledger)) as db, db:
             db.execute("UPDATE records SET record = '{}' WHERE stage = 'seal'")
         argv = ["--seal", path, "--ledger", self.ledger]
         self.cli("verify", *argv, error="absent or changed")
         self.cli("score", *argv, "--ft", self.path("ft", self.ft()), error="absent or changed")
-        with sqlite3.connect(self.ledger) as db:
+        with closing(sqlite3.connect(self.ledger)) as db, db:
             self.assertEqual(db.execute("SELECT count(*) FROM records WHERE stage='score'").fetchone(), (0,))

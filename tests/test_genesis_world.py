@@ -1,9 +1,9 @@
 """R1/R3 replay, eligibility and CLI regressions on synthetic inputs."""
 import copy
 import json
-import subprocess
-import sys
 import unittest
+
+from genesis_test_input import invoke
 
 from research.genesis.world import build_world
 from test_genesis_forecast import fixture
@@ -104,9 +104,7 @@ class WorldTests(unittest.TestCase):
                 build_world(fixture(), draws=value)
 
     def test_actual_cli_replays(self):
-        run = subprocess.run([sys.executable, "-m", "research.genesis.world", "/dev/stdin",
-                              "--draws", "20", "--seed", "42"], input=json.dumps(cohort()),
-                             text=True, check=True, capture_output=True)
+        run = invoke("research.genesis.world", cohort(), "--draws", "20", "--seed", "42", check=True)
         self.assertEqual(json.loads(run.stdout), build_world(cohort(), seed=42, draws=20))
 
 

@@ -7,6 +7,8 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from genesis_test_input import invoke
+
 from research.genesis.run import run
 from test_genesis_forecast import cohort, fits, fixture
 from test_genesis_world import cohort as world_cohort
@@ -98,17 +100,13 @@ class RunTests(unittest.TestCase):
                         del sports["synthetic"]
                     else:
                         sports["synthetic"] = invalid
-                    proc = subprocess.run([sys.executable, "-m", "research.genesis.run",
-                                           "/dev/stdin", "--mode", mode],
-                                          input=json.dumps(sports), capture_output=True, text=True)
+                    proc = invoke("research.genesis.run", sports, "--mode", mode)
                     self.assertEqual(proc.returncode, 2)
                     self.assertEqual(proc.stdout, "")
                     self.assertIn("requires explicit boolean provenance", proc.stderr)
 
     def test_cli_rejects_inapplicable_option_without_false_result(self):
-        proc = subprocess.run([sys.executable, "-m", "research.genesis.run", "/dev/stdin",
-                               "--mode", "quick", "--draws", "5"], input=json.dumps(fixture()),
-                              capture_output=True, text=True)
+        proc = invoke("research.genesis.run", fixture(), "--mode", "quick", "--draws", "5")
         self.assertEqual(proc.returncode, 2)
         self.assertEqual(proc.stdout, "")
         self.assertIn("require research mode", proc.stderr)

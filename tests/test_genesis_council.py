@@ -1,9 +1,9 @@
 """Regression checks of R2's executable football-only arbitration."""
 import copy
 import json
-import subprocess
-import sys
 import unittest
+
+from genesis_test_input import invoke
 
 from research.genesis.council import _council, build_council
 from research.genesis.forecast import forecast
@@ -92,9 +92,7 @@ class CouncilTests(unittest.TestCase):
         self.assertEqual(roles["critic"]["metrics"]["ignored_challengers"][0]["reason"], "SYNTHETIC_FIT")
 
     def test_cli(self):
-        completed = subprocess.run(
-            [sys.executable, "-m", "research.genesis.council", "/dev/stdin"],
-            input=json.dumps(fixture()), check=True, capture_output=True, text=True)
+        completed = invoke("research.genesis.council", fixture(), check=True)
         self.assertEqual(json.loads(completed.stdout), build_council(fixture()))
 
 
