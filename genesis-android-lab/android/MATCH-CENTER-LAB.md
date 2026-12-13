@@ -1,4 +1,4 @@
-# Match Center 0.4.0 LAB
+# Match Center 0.4.1 LAB
 Base: research branch GENESIS Android 0.3.9, repository HEAD
 1f384ad051ac9d3d94320769572b41a0070376dc. Same package and signing certificate.
 Open **Центр матчей** in the Android header. Archive uses league, season, optional
@@ -14,9 +14,8 @@ It does not change the operating prediction model or join historical team IDs
 to live names by guesswork.
 
 Live cards do not calculate new predictions: only previously proven local
-records with matching IDs and valid prematch chronology are shown. A mismatch
-between the displayed 1X2 and stored simulator 1X2 suppresses supporting goal
-events. Council roles are grouped by common evidence, not treated as votes or
+records with matching IDs and valid prematch chronology are shown. Legacy seals do not carry a validated joint score grid, so live
+goal projections are not displayed, even when the three 1X2 marginals agree. Council roles are grouped by common evidence, not treated as votes or
 additional source confirmations. Missing goal probabilities or profiles are
 not reconstructed from later data. No changes to provider, schedule, tables,
 freeze, verification policy, or model selection. No prices are required.

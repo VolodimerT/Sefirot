@@ -1,5 +1,4 @@
 """Read-only projection of exact local calendar identities and already proven seals."""
-from math import isfinite
 import re
 import sqlite3
 from research.genesis import forward as f
@@ -35,9 +34,6 @@ def live_index(data):
             seen[mid]=dict(id=mid,title=f"{m['kickoff'][:10]} · {m['home_name']} — {m['away_name']}")
     return dict(view='MATCH_CENTER_INDEX',scope='LOCAL_RESEARCH',items=list(seen.values()),next_offset=None)
 
-def _prob(v):
-    return type(v) in (int,float) and isfinite(v) and 0<=v<=1
-
 def build_frozen_match(mid,cal,j):
     if not isinstance(mid,str) or not _IDS.fullmatch(mid):
         raise ValueError('Нужен точный OpenLigaDB ID')
@@ -70,18 +66,16 @@ def build_frozen_match(mid,cal,j):
     if not seen<=cut<=stamp<kick:
         limits.append('Нарушена хронология сохранённой записи; вероятности скрыты.')
         return out
-    strategy=summarize(row); p=dict(row['probabilities']); out['outcomes']=p
+    # Older seals carry only scalar simulator projections, not a signed joint
+    # score grid. Agreeing on three result marginals cannot verify goal events.
+    card_row=dict(row,intelligence={**row['intelligence'],'simulator':{}})
+    strategy=summarize(card_row)
+    out['outcomes']=dict(row['probabilities'])
     out['provenance'].update(cutoff=row['as_of'],recorded_at=row['recorded_at'],
         source_observed_at=row['source_at'],history_count=row['history_rows'],forecast_digest=row['forecast_digest'],
         prediction_status='FROZEN_RESEARCH')
     limits.append('Предматчевые вероятности показаны без пересчёта и без калибровки.')
-    exact=row['intelligence'].get('simulator',{})
-    if exact.get('status')=='SCENARIO_ONLY' and exact.get('method')=='BASELINE_FT_MASS':
-        event=exact.get('exact',{}); k=('HOME_WIN','DRAW','AWAY_WIN','OVER_2_5','BTTS','SCORELESS_FT')
-        if all(_prob(event.get(v)) for v in k) and all(abs(event[u]-p[v])<=1e-9 for u,v in zip(k[:3],('HOME','DRAW','AWAY'))) and event[k[-1]]<=p['DRAW']+1e-9:
-            out['score_model']=dict(name='События из сохранённой базовой модели',over_2_5=event['OVER_2_5'],both_teams_score=event['BTTS'])
-        else:
-            limits.append('Сохранённые голевые оценки не согласуются с 1X2 и скрыты.')
+    limits.append('Голевые оценки скрыты: в сохранённой записи нет проверяемой сетки счёта.')
     groups={}
     for r,v in strategy['roles'].items():
         if v['status']=='EVIDENCE':

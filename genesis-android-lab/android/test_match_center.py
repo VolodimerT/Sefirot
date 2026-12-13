@@ -77,12 +77,15 @@ class MatchCenterTest(unittest.TestCase):
                 self.assertEqual(actual['provenance']['forecast_digest'],r['forecast_digest'])
                 self.assertEqual(actual['strategy']['independent_corroborations'],0)
                 self.assertEqual(len(actual['strategy']['roles']),12)
-                self.assertIsNotNone(actual['score_model'])
+                self.assertIsNone(actual['score_model'])
+                self.assertTrue(any('нет проверяемой сетки' in msg for msg in actual['limitations']))
                 both=deepcopy(j)
                 q=next(x for x in both['recent'] if x['identity']['id']==mid)
-                q['intelligence']['simulator']['exact']['HOME_WIN']=0.99
+                q['intelligence']['simulator']['exact'].update(OVER_2_5=1.0,BTTS=1.0)
+                self.assertGreater(q['intelligence']['simulator']['exact']['SCORELESS_FT'],0)
                 changed=live.build_frozen_match(mid,view.calendar(data),both)
                 self.assertIsNone(changed['score_model']);self.assertEqual(changed['outcomes'],actual['outcomes'])
+                self.assertEqual(changed['strategy'],actual['strategy'])
                 self.assertEqual(before,hashes(Path(root)));self.assertFalse(ledger.exists())
                 self.assertEqual(list(inbox.iterdir()),[])
 
