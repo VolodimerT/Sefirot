@@ -27,7 +27,9 @@ def audit(data):
                       finished_single_source=sum(x['status']=='FINISHED_SINGLE_SOURCE' for x in items))
         else:
             snap={'state':'UNAVAILABLE'}
-    except (OSError,ValueError,UnicodeError,TypeError,KeyError,OverflowError):
+    # A hash-valid cached body can still contain non-object FT entries.
+    # Do not count a partial snapshot; preserve independent local rate evidence.
+    except (OSError,ValueError,UnicodeError,TypeError,KeyError,OverflowError,AttributeError):
         snap={'state':'UNAVAILABLE'}
     try:
         raw=rate_state(data/'openliga-rate.json')

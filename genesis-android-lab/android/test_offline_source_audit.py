@@ -60,3 +60,45 @@ class OfflineAuditTest(TestCase):
         self.assertEqual(info['snapshot']['state'],'STALE')
         self.assertNotIn('private',json.dumps(info))
         self.assertNotIn('score',json.dumps(info))
+
+    def test_sha_valid_local_capture_with_malformed_ft_fails_closed(self):
+        from hashlib import sha256
+        from research.genesis import forward as f
+        from test_intelligence_research import CAPTURE, install_snapshot
+
+        observed=f.timestamp('2026-12-13T11:18:09.600357Z')
+        when=observed+timedelta(seconds=2)
+        cases=(('control', None), ('null_ft', [None]), ('mixed_valid_and_null_ft', 'mixed'))
+        for name,replacement in cases:
+            with self.subTest(name=name), TemporaryDirectory() as root, \
+                    patch.object(f,'clock',return_value=when), \
+                    patch('android_openliga.sync',side_effect=AssertionError('Unexpected provider sync')):
+                data=Path(root)/'genesis'
+                data.mkdir()
+                android_bridge.android_openliga.watch(data,2026,13)
+                rows=json.loads(CAPTURE.read_bytes())
+                old=next(r for r in rows if r['matchID']==83269)
+                if replacement=='mixed':
+                    old['matchResults'].append(None)
+                elif replacement is not None:
+                    old['matchResults']=replacement
+                install_snapshot(data,json.dumps(rows).encode(),observed)
+                receipt=data/'openliga-rate.json'
+                receipt.write_text(json.dumps(dict(failures=1,next_attempt_utc='2026-12-14T02:08:00Z')))
+                def state():
+                    return {p.relative_to(data).as_posix():sha256(p.read_bytes()).hexdigest()
+                            for p in data.rglob('*') if p.is_file()}
+                before=state()
+                info=run(root)
+                self.assertEqual(state(),before)
+                self.assertEqual(info['rate'],dict(state='WAIT_LOCAL_FLOOR',not_before='2026-12-14T02:08:00Z'))
+                for key in ('request_made','fresh_https_verified','worker_execution_verified','verified'):
+                    self.assertIs(info[key],False)
+                self.assertIs(info['second_source_required'],True)
+                if name=='control':
+                    self.assertEqual(info['snapshot']['state'],'RECENT_LOCAL')
+                    self.assertEqual(info['snapshot']['fixtures'],9)
+                    self.assertEqual(info['snapshot']['scheduled_future'],3)
+                    self.assertEqual(info['snapshot']['finished_single_source'],6)
+                else:
+                    self.assertEqual(info['snapshot'],{'state':'UNAVAILABLE'})
