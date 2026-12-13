@@ -53,6 +53,7 @@ public class MainActivity extends Activity {
         menu.setOnClickListener(v->new android.app.AlertDialog.Builder(this).setTitle("Перейти в раздел")
             .setSingleChoiceItems(tabs,current,(d,i)->{d.dismiss();navigate(i);}).show());
         buttons.add(menu);shell.addView(menu);
+        button("Центр матчей",this::matchCenterMenu);
         status=text("Исследовательский режим");status.setTextSize(14);
         scroll=new ScrollView(this);
         body=new LinearLayout(this);body.setOrientation(LinearLayout.VERTICAL);scroll.addView(body);
@@ -529,7 +530,64 @@ public class MainActivity extends Activity {
         }
         return out.toString();
     }
+    private void matchCenterMenu(){
+        new android.app.AlertDialog.Builder(this).setTitle("Центр матчей")
+            .setItems(new String[]{"Архив пяти чемпионатов","Локальный календарь и RESEARCH"},(d,i)->{
+                if(i==0)matchCenterFilters();else matchCenterIndex("live","","","",0);
+            }).setNegativeButton("Отмена",null).show();
+    }
+    private void matchCenterFilters(){
+        String[] leagues={"АПЛ","Бундеслига","Ла Лига","Серия А","Лига 1"};
+        String[] codes={"en.1","de.1","es.1","it.1","fr.1"};
+        String[] seasons={"2025-26","2024-25","2023-24"};
+        LinearLayout form=new LinearLayout(this);form.setOrientation(LinearLayout.VERTICAL);form.setPadding(dp(20),0,dp(20),0);
+        Spinner league=new Spinner(this), season=new Spinner(this);
+        league.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,leagues));
+        season.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,seasons));
+        league.setContentDescription("Чемпионат");season.setContentDescription("Сезон");
+        EditText query=new EditText(this);query.setSingleLine(true);query.setHint("Команда или дата (необязательно)");
+        query.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(80)});
+        form.addView(league);form.addView(season);form.addView(query);
+        new android.app.AlertDialog.Builder(this).setTitle("Найти архивный матч").setView(form)
+            .setNegativeButton("Отмена",null).setPositiveButton("Матчи",(d,w)->matchCenterIndex("archive",
+                codes[league.getSelectedItemPosition()],seasons[season.getSelectedItemPosition()],query.getText().toString(),0)).show();
+    }
+    private void matchCenterIndex(String scope,String league,String season,String query,int offset){
+        task(()->Engine.dispatch(this,new JSONObject().put("action","match_center_index").put("scope",scope)
+            .put("league",league).put("season",season).put("query",query).put("offset",offset).toString()));
+    }
+    private void matchCenterDetail(String id){
+        task(()->Engine.dispatch(this,new JSONObject().put("action","match_center").put("id",id).toString()));
+    }
+    private void showMatchPicker(JSONObject o){
+        JSONArray items=o.optJSONArray("items");
+        boolean archive="HISTORICAL".equals(o.optString("scope")), next=!o.isNull("next_offset")&&o.has("next_offset");
+        int n=items==null?0:items.length();
+        android.app.AlertDialog.Builder picker=new android.app.AlertDialog.Builder(this)
+            .setTitle(archive?"Архивные матчи · "+o.optInt("total"):"Сохранённые матчи")
+            .setNegativeButton("Закрыть",null);
+        if(n==0){picker.setMessage(archive?"По этому запросу матчей нет.":"Локальный календарь и журнал пока пусты.");
+            if(archive)picker.setNeutralButton("Изменить поиск",(d,w)->matchCenterFilters());
+        }else{
+            String[] titles=new String[n+(next?1:0)];
+            for(int i=0;i<n;i++)titles[i]=items.optJSONObject(i).optString("title");
+            if(next)titles[n]="Следующие матчи…";
+            picker.setItems(titles,(d,i)->{
+                if(i==n)matchCenterIndex("archive",o.optString("league"),o.optString("season"),o.optString("query"),o.optInt("next_offset"));
+                else matchCenterDetail(items.optJSONObject(i).optString("id"));
+            });
+        }
+        picker.show();
+    }
+    private void showMatchCenter(JSONObject o){
+        ScrollView sc=new ScrollView(this);sc.setFillViewport(true);sc.setBackgroundColor(0xff101923);
+        LinearLayout frame=new LinearLayout(this);frame.setOrientation(LinearLayout.VERTICAL);
+        frame.setPadding(dp(14),dp(15),dp(14),dp(16));frame.addView(MatchCenter.render(this,o));sc.addView(frame);
+        new android.app.AlertDialog.Builder(this).setView(sc).setPositiveButton("Закрыть",null).show();
+    }
     private void show(JSONObject o){
+        if("MATCH_CENTER_INDEX".equals(o.optString("view"))){showMatchPicker(o);return;}
+        if("MATCH_CENTER".equals(o.optString("view"))){showMatchCenter(o);return;}
         if("HISTORICAL_LEAGUE_TABLE".equals(o.optString("status"))){card.setText(historicalTable(o));return;}
         if("HISTORICAL_CATALOG".equals(o.optString("status"))){card.setText(archiveCatalog(o));return;}
         if("GENESIS_RESEARCH_VIEW".equals(o.optString("view"))){

@@ -107,6 +107,7 @@ def research(data, fixtures):
             summary=dict(match=display_match(match,names_of(item)),identity=match,
                          as_of=seal['as_of'],recorded_at=proof['accepted_durable_before_utc'],
                          source_at=seal['source_observed'],model=seal['model'],probabilities=seal['outcomes'],
+                         forecast_digest=seal['digest'],
                          history_rows=seal['history_rows'],score=score,intelligence=seal['intelligence'])
             try:
                 summary['strategic']=genesis_strategic.summarize(summary)
