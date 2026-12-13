@@ -63,6 +63,20 @@ class Quality(unittest.TestCase):
             self.assertEqual(s['verified']['metrics']['n'],0)
             self.assertFalse(ledger.exists());self.assertFalse(list(inbox.iterdir()))
             self.assertEqual(s['archive']['n'],1681)
+            # Work regression: seals and final receipt survive, but originating
+            # prematch bytes are gone. Drop the test DB trigger only in our copy.
+            import sqlite3
+            from contextlib import closing
+            with closing(sqlite3.connect(lane.paths(data)[1])) as db,db:
+                db.execute('DROP TRIGGER keep_observations_d')
+                db.execute('DELETE FROM observations WHERE observed=?',(f.z(t),))
+            before=hashes(Path(root))
+            with patch.object(f,'clock',return_value=t2+timedelta(seconds=2)):
+                withheld=call(root)
+            self.assertEqual(withheld['research']['status'],'LOCAL_EVIDENCE_UNAVAILABLE')
+            self.assertNotIn('metrics',withheld['research'])
+            self.assertEqual(withheld['archive']['n'],1681)
+            self.assertEqual(before,hashes(Path(root)))
 
     def test_markets_exact_push_quarter_and_european_not_same(self):
         d=project_paper({(0,0):1.0})

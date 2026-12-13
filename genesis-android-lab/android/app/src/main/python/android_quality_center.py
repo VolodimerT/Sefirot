@@ -35,6 +35,19 @@ def _research(data):
             m=seal['match'];f.check(mid==m['id'],'ID записи не совпал')
             if t is None:
                 continue
+            # A proven local seal authenticates neither availability of its source
+            # nor match identity by itself. Require the original matching bytes.
+            prematch=(seal['source_sha256'],seal['source_observed'])
+            seen=f.timestamp(prematch[1])
+            f.check(seen<=f.timestamp(seal['as_of'])<f.timestamp(m['kickoff']),'Неверное время предматчевого снимка')
+            if prematch not in captures:
+                cap=db.execute('SELECT season,day,raw FROM observations WHERE sha=? AND observed=?',prematch).fetchone()
+                f.check(cap is not None and f.sha(cap[2])==prematch[0],'Нет исходного предматчевого снимка')
+                captures[prematch]=cap[0],ol.parse_matches(cap[2],cap[0],cap[1])
+            pre_season,pre_rows=captures[prematch]
+            pre=pre_rows.get(int(mid.rsplit(':',1)[1]))
+            f.check(pre is not None and ol.match_identity(pre,pre_season)==m and pre['matchIsFinished'] is False,
+                    'Идентичность предматчевого снимка не совпала')
             score=lane.read_verified(t); when=f.timestamp(score['source_observed'])
             ref=(score['source_sha256'],score['source_observed'])
             if ref not in captures:
