@@ -117,4 +117,23 @@ def detail(data,mid):
         from android_live_match_center import live_detail
         card=live_detail(data,mid)
     from android_genesis_core import explain
-    return dict(card,core=explain(card))
+    # The explainer must not even receive a completed score, raw fixture,
+    # target identity, current results, or arbitrary metadata.
+    names=('scope','source','prediction_status','history_count','cutoff')
+    raw=card['provenance']
+    scope={key:raw[key] for key in names if key in raw
+           and type(raw[key]) is (int if key=='history_count' else str)}
+    outcomes=card.get('outcomes')
+    vector_keys=('HOME','DRAW','AWAY')
+    vector=({key:outcomes[key] for key in vector_keys}
+            if type(outcomes) is dict and set(outcomes)==set(vector_keys)
+            and all(type(v) in (int,float) for v in outcomes.values()) else None)
+    strategy=card.get('strategy')
+    raw_groups=strategy.get('evidence_groups') if isinstance(strategy,dict) else None
+    allowed_groups=dict(BASELINE=('chief_analyst','mathematician','statistician','simulator','football_events_expert'),
+                        HISTORICAL_COVERAGE=('historian',),SOURCE_COVERAGE=('data_inspector',),CROSS_CUTTING_DIAGNOSTIC=('critic',))
+    groups={k:[r for r in allowed if r in raw_groups[k]] for k,allowed in allowed_groups.items()
+            if isinstance(raw_groups,dict) and type(raw_groups.get(k)) is list}
+    safe=dict(provenance=scope,outcomes=vector,verified=card.get('verified'),
+              strategy=dict(evidence_groups=groups))
+    return dict(card,core=explain(safe))

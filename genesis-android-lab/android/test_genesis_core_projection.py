@@ -27,6 +27,24 @@ class CoreProjectionTest(unittest.TestCase):
             self.assertEqual(explain(changed),core)
             self.assertFalse(root.exists())
 
+    def test_bridge_passes_allowlisted_evidence_not_target_result(self):
+        mid=cards.archive_index('en.1','2021-22')['items'][0]['id']
+        previous=cards.archived_match(mid)
+        altered=dict(previous,archived_score=[47,48],result={'goals':[47,48]})
+        altered['provenance']=dict(altered['provenance'],result_digest='secret')
+        altered['strategy']={'evidence_groups':{'BASELINE':['mathematician',{'goals':[47,48]}],
+                                                'UNTRUSTED':['[47,48]']},'result_score':[47,48]}
+        with TemporaryDirectory() as tmp, patch.object(cards,'archived_match',return_value=altered), \
+                patch('android_genesis_core.explain',wraps=explain) as spy:
+            got=json.loads(dispatch(tmp,json.dumps({'action':'match_center','id':mid})))
+        snapshot=spy.call_args.args[0]
+        self.assertEqual(set(snapshot),{'provenance','outcomes','verified','strategy'})
+        self.assertEqual(set(snapshot['provenance']),{'scope','source','prediction_status','history_count','cutoff'})
+        self.assertEqual(snapshot['strategy'],{'evidence_groups':{'BASELINE':['mathematician']}})
+        self.assertNotIn('47, 48',json.dumps(snapshot))
+        self.assertEqual(got['archived_score'],[47,48])  # display only
+        self.assertEqual(got['core'],explain(previous))
+
     def test_unavailable_history_and_nonfinite_outcomes_do_not_imply_confidence(self):
         c=dict(verified=False,outcomes={'HOME':float('nan'),'DRAW':0.2,'AWAY':0.8},
                provenance=dict(scope='LOCAL_RESEARCH',source='OpenLigaDB',prediction_status='FROZEN_RESEARCH'))

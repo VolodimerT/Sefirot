@@ -22,3 +22,10 @@ Test (Python stdlib, from genesis-android-lab):
 PYTHONPATH=android/app/src/main/python:android python -W error::ResourceWarning \
    -m unittest discover -s android -p 'test_*.py'
 ```
+
+## 0.4.7 hardening
+
+The opener constructs a strict allowlist at the CORE boundary. Archived scores,
+result data, match identity, and non-allowlisted provenance or Council fields
+are not passed to the explainer even if the legacy display receives them. The
+bridge regression intercepts the precise call input, not merely its output.
