@@ -119,6 +119,7 @@ public class MainActivity extends Activity {
         text("Копия сохраняет журналы VERIFIED и RESEARCH отдельно, вместе с сохранённой памятью. Очередь и настройки не входят.");
         page(4);
         button("Состояние автопилота",()->providerAction("autopilot_status"));
+        button("Локальная проверка без сети",()->providerAction("offline_source_audit"));
         button("OpenLigaDB · включить автонаблюдение",this::automatic);
         button("Включить периодическую проверку",()->{
             boolean enabled=enablePeriodic();
@@ -447,6 +448,33 @@ public class MainActivity extends Activity {
             default:return "Транспорт не уточнил причину: "+code;
         }
     }
+    private static String offlineSourceAudit(JSONObject o){
+        StringBuilder t=new StringBuilder("Локальная диагностика · без запроса к источнику");
+        JSONObject snap=o.optJSONObject("snapshot");
+        if(snap!=null){
+            String state=snap.optString("state");
+            if("DISABLED".equals(state))t.append("\nНаблюдение выключено.");
+            else if("ABSENT".equals(state))t.append("\nНет локального снимка тура.");
+            else if("UNAVAILABLE".equals(state))t.append("\nХранилище календаря недоступно или не прошло проверку.");
+            else {
+                t.append("STALE".equals(state)?"\nСнимок устарел.":"\nЛокальный снимок не старше 12 часов.");
+                t.append("\nПолучен: ").append(deviceTime(snap.optString("observed_at")));
+                t.append("\nМатчей в снимке: ").append(snap.optInt("fixtures"));
+                t.append(" · с будущим стартом: ").append(snap.optInt("scheduled_future"));
+                t.append(" · с исходом из одного источника: ").append(snap.optInt("finished_single_source"));
+            }
+        }
+        JSONObject rate=o.optJSONObject("rate");
+        if(rate!=null){
+            String state=rate.optString("state");
+            if("WAIT_LOCAL_FLOOR".equals(state))t.append("\nИнтервал по сохранённому состоянию ещё не истёк.");
+            else if("LOCAL_FLOOR_ELAPSED".equals(state))t.append("\nЛокальный интервал истёк. Это не подтверждает запуск или разрешение источника.");
+            else if("UNAVAILABLE".equals(state))t.append("\nСостояние интервала не подтверждено.");
+            if(!rate.isNull("not_before"))t.append("\nНе раньше: ").append(deviceTime(rate.optString("not_before")));
+        }
+        return t.append("\nСвежий HTTPS-ответ и фоновое выполнение этим экраном не проверяются. VERIFIED не присваивается.").toString();
+    }
+
     private static String androidWorker(JSONObject os){
         long start=os.optLong("started_at_ms"), end=os.optLong("completed_at_ms"), stop=os.optLong("stopped_at_ms");
         if(start<=0&&end<=0&&stop<=0)return "Фоновое выполнение ещё не подтверждено.";
@@ -583,13 +611,25 @@ public class MainActivity extends Activity {
         picker.show();
     }
     private void showMatchCenter(JSONObject o){
-        ScrollView sc=new ScrollView(this);sc.setFillViewport(true);sc.setBackgroundColor(0xff101923);
+        ScrollView sc=new ScrollView(this){
+            @Override protected void onMeasure(int widthSpec,int heightSpec){
+                int screenDp=getResources().getConfiguration().screenHeightDp;
+                int cap=Math.max(dp(160),(int)(dp(screenDp)*0.72));
+                int mode=View.MeasureSpec.getMode(heightSpec);
+                if(mode!=View.MeasureSpec.UNSPECIFIED)cap=Math.min(cap,View.MeasureSpec.getSize(heightSpec));
+                super.onMeasure(widthSpec,View.MeasureSpec.makeMeasureSpec(cap,View.MeasureSpec.AT_MOST));
+            }
+        };
+        sc.setFillViewport(false);sc.setBackgroundColor(0xff101923);
         LinearLayout frame=new LinearLayout(this);frame.setOrientation(LinearLayout.VERTICAL);
         frame.setPadding(dp(14),dp(15),dp(14),dp(16));frame.addView(MatchCenter.render(this,o));sc.addView(frame);
         new android.app.AlertDialog.Builder(this).setView(sc).setPositiveButton("Закрыть",null).show();
     }
     private void show(JSONObject o){
         qualityPanel.setVisibility(View.GONE);card.setVisibility(View.VISIBLE);
+        if("OFFLINE_SOURCE_AUDIT".equals(o.optString("view"))){
+            card.setText(offlineSourceAudit(o));return;
+        }
         if("QUALITY_CENTER".equals(o.optString("view"))){
             qualityPanel.removeAllViews();qualityPanel.addView(QualityCenter.render(this,o));
             card.setVisibility(View.GONE);qualityPanel.setVisibility(View.VISIBLE);return;

@@ -32,6 +32,9 @@ def dispatch(root, raw):
     payload = f.read(raw)
     with _LOCK:
         op = payload['action']
+        if op == 'offline_source_audit':
+            from android_offline_source_audit import audit
+            return f.dump(audit(Path(root).resolve() / 'genesis'))
         if op == 'research_seed':
             from android_intelligence import seed_history
             return f.dump(seed_history(Path(root).resolve() / 'genesis'))

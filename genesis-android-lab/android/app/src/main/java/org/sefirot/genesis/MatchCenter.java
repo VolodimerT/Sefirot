@@ -21,6 +21,7 @@ final class MatchCenter {
         line(page,m.has("date")?m.optString("date"):ResearchCards.time(m.optString("kickoff")),14,false,MUTED);
         JSONArray actual=o.optJSONArray("archived_score");
         if(actual!=null&&actual.length()==2)line(page,"Итог в архиве: "+actual.optInt(0)+":"+actual.optInt(1),14,false,MUTED);
+        core(page,o,archive);
         LinearLayout result=section(page,"Исходы · 1X2");
         JSONObject p=o.optJSONObject("outcomes");
         double h=number(p,"HOME"), d=number(p,"DRAW"), a=number(p,"AWAY");
@@ -35,6 +36,18 @@ final class MatchCenter {
             double gh=number(goals,"home"),ga=number(goals,"away");
             if(gh>=0&&ga>=0)line(events,String.format(RU,"Ожидаемые голы: %.2f : %.2f",gh,ga),17,true,INK);
             bar(events,"Обе забьют",number(score,"both_teams_score"));bar(events,"Больше 2,5 гола",number(score,"over_2_5"));
+            JSONObject risk=score.optJSONObject("risk");
+            if(archive&&risk!=null&&"PAPER_SCORE_GRID".equals(risk.optString("scope"))
+                    &&Boolean.TRUE.equals(risk.opt("model_dispersion_only"))){
+                JSONObject t=risk.optJSONObject("total_goals");
+                if(t!=null){
+                    int low=count(t,"q10"), middle=count(t,"median"), high=count(t,"q90");
+                    if(low>=0&&low<=middle&&middle<=high&&high<=100){
+                        line(events,"Медиана голов: "+middle+" · 10-й–90-й перцентили: "+low+"–"+high,14,true,INK);
+                        line(events,"Разброс по модели, не доверительный интервал и не xG.",13,false,MUTED);
+                    }
+                }
+            }
             JSONArray scores=score.optJSONArray("score_scenarios");
             if(scores!=null)for(int i=0;i<Math.min(5,scores.length());i++){
                 JSONObject s=scores.optJSONObject(i);if(s!=null)bar(events,s.optInt("home")+":"+s.optInt("away"),number(s,"probability"));
@@ -79,7 +92,6 @@ final class MatchCenter {
                 }
             }
         }else line(profiles,"Для этой записи нет профилей с подтверждённой идентификацией и отсечкой",14,false,MUTED);
-        core(page,o,archive);
         LinearLayout council=section(page,"Совет, тактика и риски");
         JSONObject s=o.optJSONObject("strategy");
         if(s!=null){
@@ -121,6 +133,7 @@ final class MatchCenter {
             line(p,String.format(new java.util.Locale("ru"),"Разрыв между двумя ведущими исходами: %.1f п.п.",gap),14,false,MUTED);
         line(p,independent<0?"Число независимых подтверждений не установлено.":
             independent==0?"Независимых подтверждений нет.":"Независимых подтверждений: "+independent,14,true,MINT);
+        LinearLayout details=stack(page.getContext());
         JSONArray groups=c.optJSONArray("evidence_groups");
         boolean any=false;
         if(groups!=null)for(int i=0;i<Math.min(groups.length(),12);i++){
@@ -130,19 +143,31 @@ final class MatchCenter {
             String kind=Boolean.TRUE.equals(predictive)?"прогнозная основа":
                         Boolean.FALSE.equals(predictive)?"справочно, без изменения прогноза":"роль источника не указана";
             JSONArray roles=g.optJSONArray("roles");int k=roles!=null?roleCount(roles):count(g,"count");
-            line(p,label+" · "+kind,14,true,INK);
-            if(k>0)line(p,"Заключений модулей в этой группе: "+k,13,false,MUTED);
+            line(details,label+" · "+kind,14,true,INK);
+            if(k>0)line(details,"Заключений модулей в этой группе: "+k,13,false,MUTED);
             any=true;
         }
-        if(!any)line(p,"Подтверждённые группы данных для карточки не перечислены.",14,false,MUTED);
-        else line(p,"Модули одной группы опираются на общие данные. Их заключения не считаются отдельными подтверждениями.",13,false,MUTED);
+        if(!any)line(details,"Подтверждённые группы данных для карточки не перечислены.",14,false,MUTED);
+        else line(details,"Модули одной группы опираются на общие данные. Их заключения не считаются отдельными подтверждениями.",13,false,MUTED);
         JSONArray limits=c.optJSONArray("limitations"),outer=report.optJSONArray("limitations");
         java.util.LinkedHashSet<String> seen=new java.util.LinkedHashSet<>();
         if(outer!=null)for(int i=0;i<Math.min(outer.length(),12);i++){
             String x=plain(outer.opt(i),220);if(!x.isEmpty())seen.add(x);
         }
         if(limits!=null)for(int i=0;i<Math.min(limits.length(),12);i++){
-            String x=plain(limits.opt(i),220);if(!x.isEmpty()&&seen.add(x))line(p,"• "+x,13,false,MUTED);
+            String x=plain(limits.opt(i),220);if(!x.isEmpty()&&seen.add(x))line(details,"• "+x,13,false,MUTED);
+        }
+        if(details.getChildCount()>0){
+            Button toggle=new Button(page.getContext());toggle.setAllCaps(false);
+            String open="Показать группы данных и оговорки", close="Скрыть группы данных и оговорки";
+            toggle.setText(open);
+            details.setVisibility(View.GONE);
+            p.addView(toggle);p.addView(details);
+            toggle.setOnClickListener(v->{
+                boolean expand=details.getVisibility()!=View.VISIBLE;
+                details.setVisibility(expand?View.VISIBLE:View.GONE);
+                toggle.setText(expand?close:open);
+            });
         }
         line(p,"Рабочая модель не изменена.",13,false,MUTED);
     }
