@@ -79,6 +79,7 @@ final class MatchCenter {
                 }
             }
         }else line(profiles,"Для этой записи нет профилей с подтверждённой идентификацией и отсечкой",14,false,MUTED);
+        core(page,o,archive);
         LinearLayout council=section(page,"Совет, тактика и риски");
         JSONObject s=o.optJSONObject("strategy");
         if(s!=null){
@@ -96,6 +97,85 @@ final class MatchCenter {
         JSONArray limits=o.optJSONArray("limitations");if(limits!=null)for(int i=0;i<Math.min(12,limits.length());i++)
             line(data,"• "+limits.optString(i),14,false,MUTED);
         return page;
+    }
+    /** Presentation only: a role sharing a group is not another independent source. */
+    private static void core(LinearLayout page, JSONObject report, boolean archive) {
+        JSONObject c=report.optJSONObject("core");
+        if(c==null)return;
+        LinearLayout p=section(page,"Основания расчёта");
+        if(!Boolean.FALSE.equals(c.opt("model_changed"))){
+            line(p,"Состояние модели не подтверждено; детали ядра не показаны.",14,false,MUTED);
+            return;
+        }
+        line(p,archive?"Архивная ретроспектива · не предматчевый прогноз":
+                       "Локальное исследование · не VERIFIED",14,true,MINT);
+        String status=c.optString("status","");
+        if("ABSTAIN".equals(status))line(p,"Расчёт не выполнен · воздержание",14,true,MINT);
+        String basis=plain(c.opt("basis_text"),160);
+        if(basis.isEmpty())basis=basisLabel(c.optString("basis",""));
+        line(p,basis.isEmpty()?"Основа расчёта не указана.":basis,14,false,INK);
+        int n=count(c,"history_count"), independent=count(c,"independent_corroborations");
+        if(n>=0)line(p,"История в расчёте: "+n+" матчей",14,false,MUTED);
+        double gap=number(c,"leader_gap_pp");
+        if(!"ABSTAIN".equals(status)&&gap>=0&&gap<=100)
+            line(p,String.format(new java.util.Locale("ru"),"Разрыв между двумя ведущими исходами: %.1f п.п.",gap),14,false,MUTED);
+        line(p,independent<0?"Число независимых подтверждений не установлено.":
+            independent==0?"Независимых подтверждений нет.":"Независимых подтверждений: "+independent,14,true,MINT);
+        JSONArray groups=c.optJSONArray("evidence_groups");
+        boolean any=false;
+        if(groups!=null)for(int i=0;i<Math.min(groups.length(),12);i++){
+            JSONObject g=groups.optJSONObject(i);if(g==null)continue;
+            String label=plain(g.opt("label"),96);if(label.isEmpty())continue;
+            Object predictive=g.opt("predictive");
+            String kind=Boolean.TRUE.equals(predictive)?"прогнозная основа":
+                        Boolean.FALSE.equals(predictive)?"справочно, без изменения прогноза":"роль источника не указана";
+            JSONArray roles=g.optJSONArray("roles");int k=roles!=null?roleCount(roles):count(g,"count");
+            line(p,label+" · "+kind,14,true,INK);
+            if(k>0)line(p,"Заключений модулей в этой группе: "+k,13,false,MUTED);
+            any=true;
+        }
+        if(!any)line(p,"Подтверждённые группы данных для карточки не перечислены.",14,false,MUTED);
+        else line(p,"Модули одной группы опираются на общие данные. Их заключения не считаются отдельными подтверждениями.",13,false,MUTED);
+        JSONArray limits=c.optJSONArray("limitations"),outer=report.optJSONArray("limitations");
+        java.util.LinkedHashSet<String> seen=new java.util.LinkedHashSet<>();
+        if(outer!=null)for(int i=0;i<Math.min(outer.length(),12);i++){
+            String x=plain(outer.opt(i),220);if(!x.isEmpty())seen.add(x);
+        }
+        if(limits!=null)for(int i=0;i<Math.min(limits.length(),12);i++){
+            String x=plain(limits.opt(i),220);if(!x.isEmpty()&&seen.add(x))line(p,"• "+x,13,false,MUTED);
+        }
+        line(p,"Рабочая модель не изменена.",13,false,MUTED);
+    }
+    private static String basisLabel(String raw){
+        switch(raw){
+            case "ARCHIVE_DATE_PROXY":case "ARCHIVE_REPLAY":case "ARCHIVE_RETROSPECTIVE":case "ARCHIVE_CUTOFF":
+                return "Архивные матчи с ограничением по дате.";
+            case "FROZEN_LOCAL_RECORD":case "RESEARCH":case "SEALED_RESEARCH":case "SEALED_BASELINE":case "LOCAL_SEALED_RESEARCH":
+                return "Сохранённая исследовательская запись.";
+            case "NO_ADMITTED_PREDICTION":case "NO_FORECAST":case "NO_ADMISSIBLE_FORECAST":case "ABSTAIN":
+                return "Недостаточно допустимых данных для расчёта.";
+            default:
+                String s=plain(raw,160);
+                return s.matches(".*[А-Яа-яЁё].*")?s:"";
+        }
+    }
+    private static String plain(Object raw,int max){
+        if(!(raw instanceof String))return "";
+        String s=((String)raw).replaceAll("[\\p{Cc}\\p{Cf}]", " ").trim();
+        return s.length()<=max?s:s.substring(0,max-1)+"…";
+    }
+    private static int roleCount(JSONArray a){
+        java.util.HashSet<String> roles=new java.util.HashSet<>();
+        for(int i=0;i<Math.min(a.length(),24);i++){
+            Object x=a.opt(i);
+            String id=plain(x instanceof JSONObject?((JSONObject)x).opt("id"):x,64);
+            if(!id.isEmpty())roles.add(id);
+        }
+        return roles.size();
+    }
+    private static int count(JSONObject o,String key){
+        double n=number(o,key);
+        return n>=0&&n<=Integer.MAX_VALUE&&n==Math.rint(n)?(int)n:-1;
     }
     private static void team(LinearLayout p,String name,JSONObject t){
         if(t==null)return;line(p,name,16,true,INK);

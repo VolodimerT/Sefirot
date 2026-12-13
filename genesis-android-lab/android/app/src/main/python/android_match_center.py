@@ -112,6 +112,9 @@ def index(data,payload):
 
 def detail(data,mid):
     if isinstance(mid,str) and mid.startswith('openfootball:'):
-        return archived_match(mid)
-    from android_live_match_center import live_detail
-    return live_detail(data,mid)
+        card=archived_match(mid)
+    else:
+        from android_live_match_center import live_detail
+        card=live_detail(data,mid)
+    from android_genesis_core import explain
+    return dict(card,core=explain(card))

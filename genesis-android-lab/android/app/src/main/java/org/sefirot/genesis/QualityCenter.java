@@ -22,7 +22,12 @@ final class QualityCenter {
         LinearLayout box=panel(root,"Ретротест пяти лиг");
         JSONObject archive=o.optJSONObject("archive");
         if(archive==null){line(box,"Архив не прошёл проверку целостности.",15,false);return root;}
-        line(box,"Архив · "+archive.optInt("n")+" матчей · "+archive.optString("first")+" — "+archive.optString("last"),15,true);
+        line(box,"Оценено в ретротесте: "+archive.optInt("n")+" · "+archive.optString("first")+" — "+archive.optString("last"),15,true);
+        JSONObject catalog=o.optJSONObject("archive_catalog");
+        if(catalog!=null&&catalog.optInt("matches",0)>0){
+            line(box,"В архиве всего: "+catalog.optInt("matches")+" · лиг "+catalog.optInt("leagues")+" · сезонов "+catalog.optInt("seasons"),14,false);
+            line(box,"Полный архив не равен выборке ретротеста. Метрики рассчитаны только для выборки.",14,false);
+        }
         line(box,"Уже использованная историческая выборка. Не доказательство для замены модели.",14,false);
         JSONObject groups=archive.optJSONObject("groups");
         if(groups==null)return root;

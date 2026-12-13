@@ -100,5 +100,14 @@ def retrospective():
 def quality(data):
     try:archive=retrospective()
     except (OSError,ValueError,KeyError):archive=None
-    return dict(view='QUALITY_CENTER',archive=archive,research=_safe(_research,data),verified=_safe(_verified,data),
+    try:
+        from android_history_catalog import snapshot
+        catalog=snapshot()
+        pool=dict(matches=catalog['historical_ft'],
+                  leagues=len({r['league'] for r in catalog['sources']}),
+                  seasons=len({r['season'] for r in catalog['sources']}))
+    except (OSError,ValueError,KeyError,TypeError):
+        pool=None
+    return dict(view='QUALITY_CENTER',archive=archive,archive_catalog=pool,
+                research=_safe(_research,data),verified=_safe(_verified,data),
                 model_update_permitted=False)
