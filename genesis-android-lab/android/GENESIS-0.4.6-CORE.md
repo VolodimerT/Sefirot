@@ -29,3 +29,6 @@ The opener constructs a strict allowlist at the CORE boundary. Archived scores,
 result data, match identity, and non-allowlisted provenance or Council fields
 are not passed to the explainer even if the legacy display receives them. The
 bridge regression intercepts the precise call input, not merely its output.
+
+0.4.8 additionally rejects non-boolean or VERIFIED input *before* invoking the
+explainer and validates scalar provenance; malformed types cannot cross CORE.

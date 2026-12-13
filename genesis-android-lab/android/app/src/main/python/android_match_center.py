@@ -1,6 +1,6 @@
 """Unified read-only cards. Historical date proxy, never a live or VERIFIED admission."""
 from datetime import date, timedelta
-from math import exp, log
+from math import exp, log, isfinite
 import re
 
 from android_historical_tables import LEAGUES, SEASONS, add, archive, fold
@@ -119,21 +119,47 @@ def detail(data,mid):
     from android_genesis_core import explain
     # The explainer must not even receive a completed score, raw fixture,
     # target identity, current results, or arbitrary metadata.
-    names=('scope','source','prediction_status','history_count','cutoff')
     raw=card['provenance']
-    scope={key:raw[key] for key in names if key in raw
-           and type(raw[key]) is (int if key=='history_count' else str)}
+    if card.get('verified') is not False or type(raw) is not dict:
+        raise ValueError('Недопустимый вход GENESIS CORE')
+    channel=raw.get('scope')
+    if type(channel) is not str or channel not in ('ARCHIVE_REPLAY','LOCAL_RESEARCH'):
+        raise ValueError('Неизвестный контур GENESIS CORE')
+    archived=channel=='ARCHIVE_REPLAY'
+    admitted='RETROSPECTIVE' if archived else 'FROZEN_RESEARCH'
+    status=raw.get('prediction_status')
+    if type(status) is not str or status not in ('ABSTAIN',admitted):
+        raise ValueError('Неизвестный статус GENESIS CORE')
+    expected_source='OpenFootball · CC0 1.0' if archived else 'OpenLigaDB · ODbL 1.0'
+    if type(raw.get('source')) is not str or raw['source']!=expected_source:
+        raise ValueError('Неизвестный источник GENESIS CORE')
+    scope=dict(scope=channel,source=expected_source,prediction_status=status)
+    if 'history_count' in raw:
+        n=raw['history_count']
+        if type(n) is not int or not 0<=n<=1_000_000:
+            raise ValueError('Недопустимый размер истории GENESIS CORE')
+        scope['history_count']=n
+    if 'cutoff' in raw:
+        cutoff=raw['cutoff']
+        if type(cutoff) is not str or len(cutoff)>32:
+            raise ValueError('Недопустимая дата отсечения GENESIS CORE')
+        if archived:
+            if not _DAY.fullmatch(cutoff) or date.fromisoformat(cutoff).isoformat()!=cutoff:
+                raise ValueError('Недопустимая архивная дата отсечения GENESIS CORE')
+        else:
+            f.timestamp(cutoff)
+        scope['cutoff']=cutoff
     outcomes=card.get('outcomes')
     vector_keys=('HOME','DRAW','AWAY')
     vector=({key:outcomes[key] for key in vector_keys}
             if type(outcomes) is dict and set(outcomes)==set(vector_keys)
-            and all(type(v) in (int,float) for v in outcomes.values()) else None)
+            and all(type(v) in (int,float) and isfinite(v) and 0<=v<=1 for v in outcomes.values()) else None)
     strategy=card.get('strategy')
     raw_groups=strategy.get('evidence_groups') if isinstance(strategy,dict) else None
     allowed_groups=dict(BASELINE=('chief_analyst','mathematician','statistician','simulator','football_events_expert'),
                         HISTORICAL_COVERAGE=('historian',),SOURCE_COVERAGE=('data_inspector',),CROSS_CUTTING_DIAGNOSTIC=('critic',))
     groups={k:[r for r in allowed if r in raw_groups[k]] for k,allowed in allowed_groups.items()
             if isinstance(raw_groups,dict) and type(raw_groups.get(k)) is list}
-    safe=dict(provenance=scope,outcomes=vector,verified=card.get('verified'),
+    safe=dict(provenance=scope,outcomes=vector,verified=False,
               strategy=dict(evidence_groups=groups))
     return dict(card,core=explain(safe))

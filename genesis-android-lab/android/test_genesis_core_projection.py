@@ -45,6 +45,24 @@ class CoreProjectionTest(unittest.TestCase):
         self.assertEqual(got['archived_score'],[47,48])  # display only
         self.assertEqual(got['core'],explain(previous))
 
+    def test_invalid_types_refused_before_explainer(self):
+        prior=cards.archived_match(cards.archive_index('en.1','2021-22')['items'][0]['id'])
+        for k,v in (('verified',{'target_result':[33,22]}),('verified',0),('verified',True),
+                    ('provenance',{'target_result':[6,7]})):
+            with patch.object(cards,'archived_match',return_value=dict(prior,**{k:v})), \
+                    patch('android_genesis_core.explain',wraps=explain) as spy:
+                with self.assertRaises(ValueError):
+                    cards.detail(None,prior['match']['id'])
+                spy.assert_not_called()
+        for k,v in (('source','3:1'),('history_count',True),('cutoff',{'score':[3,1]}),
+                    ('prediction_status',['RETROSPECTIVE']),('scope',{'score':[1,1]})):
+            bad=dict(prior,provenance=dict(prior['provenance'],**{k:v}))
+            with patch.object(cards,'archived_match',return_value=bad), \
+                    patch('android_genesis_core.explain',wraps=explain) as spy:
+                with self.assertRaises(ValueError):
+                    cards.detail(None,prior['match']['id'])
+                spy.assert_not_called()
+
     def test_unavailable_history_and_nonfinite_outcomes_do_not_imply_confidence(self):
         c=dict(verified=False,outcomes={'HOME':float('nan'),'DRAW':0.2,'AWAY':0.8},
                provenance=dict(scope='LOCAL_RESEARCH',source='OpenLigaDB',prediction_status='FROZEN_RESEARCH'))
@@ -59,7 +77,7 @@ class CoreProjectionTest(unittest.TestCase):
 
     def test_live_baseline_shared_lineages_not_votes(self):
         c=dict(verified=False,outcomes={'HOME':0.52,'DRAW':0.24,'AWAY':0.24},
-               provenance=dict(scope='LOCAL_RESEARCH',source='OpenLigaDB',prediction_status='FROZEN_RESEARCH',history_count=1),
+               provenance=dict(scope='LOCAL_RESEARCH',source='OpenLigaDB · ODbL 1.0',prediction_status='FROZEN_RESEARCH',history_count=1),
                strategy={'evidence_groups':{'BASELINE':['mathematician','mathematician','critic'],
                                             'CROSS_CUTTING_DIAGNOSTIC':['critic'],'UNKNOWN':['scout']}})
         out=explain(c)
