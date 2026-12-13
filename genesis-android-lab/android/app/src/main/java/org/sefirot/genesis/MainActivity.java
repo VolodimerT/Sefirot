@@ -29,7 +29,7 @@ public class MainActivity extends Activity {
     private final String[] tabs={"Главная","Матчи","Аналитический интеллект","Память","Автопилот","Статистика","Лаборатория","Настройки"};
     private final LinearLayout[] pages=new LinearLayout[tabs.length];
     private ScrollView scroll;
-    private LinearLayout body;
+    private LinearLayout body, qualityPanel;
     private TextView card,details;
     private int current;
     private static final Object PERIODIC_LOCK=new Object();
@@ -130,7 +130,7 @@ public class MainActivity extends Activity {
         button("Отключить фоновую проверку",this::stopPeriodic);
         text("Android может отложить запуск. Получение тура не заменяет независимую сверку источников.");
         page(5);
-        button("Обновить статистику",()->readCards("stats"));
+        button("Обновить центр качества",()->providerAction("quality_center"));
         text("Средние по оценённым матчам без синтетики. Чем ниже Brier и Log Loss, тем меньше ошибка. Это не доказательство превосходства модели.");
         page(6);
         button("Демо · синтетические данные",()->task(()->{try(InputStream in=getAssets().open("demo.json")){sports=decode(in);schedule=ft=dc=sos=null;return "Демо загружено. Перейдите к расчёту. Это не реальный матч.";}}));
@@ -145,6 +145,7 @@ public class MainActivity extends Activity {
         button("OpenLigaDB · отключить",()->providerAction("provider_stop"));
         button("Отключить фоновую проверку",this::stopPeriodic);
         button("Настройки Android",()->startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+getPackageName()))));
+        qualityPanel=new LinearLayout(this);qualityPanel.setOrientation(LinearLayout.VERTICAL);qualityPanel.setVisibility(View.GONE);body.addView(qualityPanel);
         setContentView(shell);
         IO.execute(()->{
             try{Engine.dispatch(this,"{\"action\":\"research_seed\"}");}catch(Exception ignored){}
@@ -174,6 +175,7 @@ public class MainActivity extends Activity {
     }
     void navigate(int i){
         if(busy)return;
+        qualityPanel.setVisibility(View.GONE);card.setVisibility(View.VISIBLE);
         current=i;
         status.setText(tabs[i]);
         for(int k=0;k<tabs.length;k++)pages[k].setVisibility(k==i?View.VISIBLE:View.GONE);
@@ -188,7 +190,7 @@ public class MainActivity extends Activity {
         if(i==1)readCards("matches");
         if(i==2)readCards("insights");
         if(i==3)readCards("memory");
-        if(i==5)readCards("stats");
+        if(i==5)providerAction("quality_center");
         if(i==4)providerAction("autopilot_status");
         scroll.scrollTo(0,0);
     }
@@ -266,7 +268,7 @@ public class MainActivity extends Activity {
             .put("action","football_archive").put("kind",kind).put("query",query).toString()))));
     }
     interface Job{String run()throws Exception;}
-    void task(Job j){busy=true;for(Button b:buttons)b.setEnabled(false);status.setText("Выполняется…");IO.execute(()->{String result;boolean ok;try{result=j.run();ok=true;}catch(Exception e){result="Операция не выполнена: "+e.getMessage();ok=false;}final String shown=result;final boolean success=ok;runOnUiThread(()->{if(isDestroyed())return;busy=false;for(Button b:buttons)b.setEnabled(true);status.setText(tabs[current]+(success?"":" · ошибка"));input.setText("Матч: "+(sports==null?"—":"✓")+"  Расписание: "+(schedule==null?"—":"✓")+"  FT: "+(ft==null?"—":"✓")+"  DC/SOS: "+(dc==null?"—":"✓")+"/"+(sos==null?"—":"✓"));details.setText(shown);try{show(new JSONObject(shown));}catch(JSONException e){card.setText(shown);}scroll.scrollTo(0,0);});});}
+    void task(Job j){busy=true;for(Button b:buttons)b.setEnabled(false);status.setText("Выполняется…");IO.execute(()->{String result;boolean ok;try{result=j.run();ok=true;}catch(Exception e){result="Операция не выполнена: "+e.getMessage();ok=false;}final String shown=result;final boolean success=ok;runOnUiThread(()->{if(isDestroyed())return;busy=false;for(Button b:buttons)b.setEnabled(true);status.setText(tabs[current]+(success?"":" · ошибка"));input.setText("Матч: "+(sports==null?"—":"✓")+"  Расписание: "+(schedule==null?"—":"✓")+"  FT: "+(ft==null?"—":"✓")+"  DC/SOS: "+(dc==null?"—":"✓")+"/"+(sos==null?"—":"✓"));details.setText(shown);try{show(new JSONObject(shown));}catch(JSONException e){qualityPanel.setVisibility(View.GONE);card.setVisibility(View.VISIBLE);card.setText(shown);}scroll.scrollTo(0,0);});});}
     void submit(String action){final String selected=mode.getSelectedItem().toString(), year=season.getText().toString().trim();task(()->{
         JSONObject q=new JSONObject().put("action",action);
         if(action.equals("run")||action.equals("compare_models")||action.equals("seal")||action.equals("queue")){if(sports==null)throw new IOException("Выбери матч");q.put("sports",sports);}
@@ -586,6 +588,11 @@ public class MainActivity extends Activity {
         new android.app.AlertDialog.Builder(this).setView(sc).setPositiveButton("Закрыть",null).show();
     }
     private void show(JSONObject o){
+        qualityPanel.setVisibility(View.GONE);card.setVisibility(View.VISIBLE);
+        if("QUALITY_CENTER".equals(o.optString("view"))){
+            qualityPanel.removeAllViews();qualityPanel.addView(QualityCenter.render(this,o));
+            card.setVisibility(View.GONE);qualityPanel.setVisibility(View.VISIBLE);return;
+        }
         if("MATCH_CENTER_INDEX".equals(o.optString("view"))){showMatchPicker(o);return;}
         if("MATCH_CENTER".equals(o.optString("view"))){showMatchCenter(o);return;}
         if("HISTORICAL_LEAGUE_TABLE".equals(o.optString("status"))){card.setText(historicalTable(o));return;}

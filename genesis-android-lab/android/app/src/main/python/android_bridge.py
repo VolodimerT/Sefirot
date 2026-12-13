@@ -48,6 +48,9 @@ def dispatch(root, raw):
             from android_match_center import index, detail
             data = Path(root).resolve() / 'genesis'
             return f.dump(index(data,payload) if op == 'match_center_index' else detail(data,payload['id']))
+        if op == 'quality_center':
+            from android_quality_center import quality
+            return f.dump(quality(Path(root).resolve() / 'genesis'))
         data, ledger, inbox = state(root)
         if op in ('checkpoint', 'checkpoint_status'):
             import android_local_checkpoint as saved

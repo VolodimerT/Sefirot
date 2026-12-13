@@ -8,6 +8,7 @@ from research.genesis.forecast import _summary
 from research.genesis import forward as f
 from sefirot.contracts import Policy
 from sefirot.probability import distribution, goal_thresholds
+from paper_score_projection import project_paper
 
 _DAY = re.compile(r'\d{4}-\d{2}-\d{2}\Z')
 _BASE_LIMITS = [
@@ -65,7 +66,7 @@ def calculation(eligible,cutoff,home,away):
         raise ValueError('Хвост распределения превышает допустимый предел')
     a=_summary(mass)
     p=a.pop('outcomes')
-    a.update(name='Poisson · историческая проверка',tail_bound=tail,individual_totals=goal_thresholds(mass))
+    a.update(name='Poisson · историческая проверка',tail_bound=tail,individual_totals=goal_thresholds(mass),paper=project_paper(mass))
     return p,a
 
 def archived_match(mid):

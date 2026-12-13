@@ -40,6 +40,32 @@ final class MatchCenter {
                 JSONObject s=scores.optJSONObject(i);if(s!=null)bar(events,s.optInt("home")+":"+s.optInt("away"),number(s,"probability"));
             }
         }else line(events,"Распределение счёта недоступно для этой записи",14,false,MUTED);
+        if(archive&&score!=null&&score.optJSONObject("paper")!=null){
+            JSONObject paper=score.optJSONObject("paper");
+            LinearLayout market=section(page,"Сценарии голевых рынков · PAPER");
+            JSONObject dc=paper.optJSONObject("double_chance");
+            for(String k:new String[]{"1X","X2","12"})bar(market,k,number(dc,k));
+            JSONObject dnb=paper.optJSONObject("draw_no_bet");
+            if(dnb!=null&&dnb.optJSONObject("HOME")!=null){
+                JSONObject b=dnb.optJSONObject("HOME");
+                line(market,"Хозяева, DNB: проход "+pc(number(b,"WIN"))+" · возврат "+pc(number(b,"PUSH"))+" · проигрыш "+pc(number(b,"LOSS")),14,false,MUTED);
+            }
+            JSONObject clean=paper.optJSONObject("clean_sheet");
+            line(market,"Не пропустят: хозяева "+pc(number(clean,"HOME"))+" · гости "+pc(number(clean,"AWAY")),14,false,MUTED);
+            JSONObject euro=paper.optJSONObject("european_handicap");
+            if(euro!=null&&euro.optJSONObject("-1")!=null){
+                JSONObject e=euro.optJSONObject("-1");
+                line(market,"Европейская фора −1: 1 "+pc(number(e,"HOME"))+" · X "+pc(number(e,"DRAW"))+" · 2 "+pc(number(e,"AWAY")),14,false,MUTED);
+            }
+            JSONObject asian=paper.optJSONObject("asian_handicap");
+            if(asian!=null&&asian.optJSONObject("HOME")!=null){
+                JSONObject f=asian.optJSONObject("HOME").optJSONObject("-3");
+                line(market,"Азиатская фора хозяев −0,75",15,true,INK);
+                for(String[] k:new String[][]{{"WIN","Полный выигрыш"},{"HALF_WIN","Половина выигрыша"},{"PUSH","Возврат"},{"HALF_LOSS","Половина проигрыша"},{"LOSS","Полный проигрыш"}})
+                    line(market,k[1]+" · "+pc(number(f,k[0])),14,false,MUTED);
+            }
+            line(market,"Модельные вероятности архива. Без котировок и оценки EV.",13,false,MUTED);
+        }
         LinearLayout profiles=section(page,"Команды и история встреч");
         JSONObject w=o.optJSONObject("archive_context");
         if(w!=null){
@@ -86,6 +112,7 @@ final class MatchCenter {
     private static double number(JSONObject o,String k){
         Object ob=o==null?null:o.opt(k);return ob instanceof Number?((Number)ob).doubleValue():Double.NaN;
     }
+    private static String pc(double v){return prob(v)?String.format(RU,"%.1f%%",100*v):"—";}
     private static boolean prob(double v){return v>=0&&v<=1;}
     private static LinearLayout stack(Context c){LinearLayout l=new LinearLayout(c);l.setOrientation(LinearLayout.VERTICAL);return l;}
     private static int dp(Context c,int n){return Math.round(n*c.getResources().getDisplayMetrics().density);}
