@@ -16,6 +16,12 @@ def result(goals):
         raise ValueError('Некорректный финальный счёт')
     return 0 if goals[0]>goals[1] else 2 if goals[0]<goals[1] else 1
 
+def _recheck_prematch(pre,season,match):
+    f.check(pre is not None and ol.match_identity(pre,season)==match,
+            'Идентичность предматчевого снимка не совпала')
+    f.check(pre['matchIsFinished'] is False and pre['matchResults']==[],
+            'В предматчевом снимке уже есть данные о счёте')
+
 def _research(data):
     _,path=lane.paths(data)
     if not path.is_file():
@@ -46,8 +52,7 @@ def _research(data):
                 captures[prematch]=cap[0],ol.parse_matches(cap[2],cap[0],cap[1])
             pre_season,pre_rows=captures[prematch]
             pre=pre_rows.get(int(mid.rsplit(':',1)[1]))
-            f.check(pre is not None and ol.match_identity(pre,pre_season)==m and pre['matchIsFinished'] is False,
-                    'Идентичность предматчевого снимка не совпала')
+            _recheck_prematch(pre,pre_season,m)
             score=lane.read_verified(t); when=f.timestamp(score['source_observed'])
             ref=(score['source_sha256'],score['source_observed'])
             if ref not in captures:

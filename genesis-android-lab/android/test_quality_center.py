@@ -78,6 +78,18 @@ class Quality(unittest.TestCase):
             self.assertEqual(withheld['archive']['n'],1681)
             self.assertEqual(before,hashes(Path(root)))
 
+    def test_score_present_but_not_finished_is_not_a_prematch_snapshot(self):
+        from copy import deepcopy
+        from android_quality_center import _recheck_prematch
+        from research.genesis import openliga_bridge as ol
+        rows=ol.parse_matches(CAPTURE.read_bytes(),2026,13)
+        original=rows[83266]; m=ol.match_identity(original,2026)
+        _recheck_prematch(original,2026,m)
+        forged=deepcopy(original)
+        forged['matchResults']=[{'resultTypeKind':'After90Minutes','pointsTeam1':1,'pointsTeam2':3}]
+        with self.assertRaises(ValueError):
+            _recheck_prematch(forged,2026,m)
+
     def test_markets_exact_push_quarter_and_european_not_same(self):
         d=project_paper({(0,0):1.0})
         self.assertEqual(d['draw_no_bet']['HOME']['PUSH'],1)
