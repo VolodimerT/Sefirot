@@ -469,6 +469,7 @@ public class MainActivity extends Activity {
             String state=rate.optString("state");
             if("WAIT_LOCAL_FLOOR".equals(state))t.append("\nИнтервал по сохранённому состоянию ещё не истёк.");
             else if("LOCAL_FLOOR_ELAPSED".equals(state))t.append("\nЛокальный интервал истёк. Это не подтверждает запуск или разрешение источника.");
+            else if("NO_LOCAL_RECEIPT".equals(state))t.append("\nЛокальной отметки интервала нет. Это не разрешение на запрос.");
             else if("UNAVAILABLE".equals(state))t.append("\nСостояние интервала не подтверждено.");
             if(!rate.isNull("not_before"))t.append("\nНе раньше: ").append(deviceTime(rate.optString("not_before")));
         }

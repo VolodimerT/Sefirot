@@ -31,3 +31,10 @@ cd genesis-android-lab
 PYTHONPATH=android/app/src/main/python:android \
   python -W error::ResourceWarning -m unittest discover -s android -p 'test_*.py'
 ```
+
+## RC2
+
+Fresh or cleared local state shows the absence of a stored interval explicitly.
+The UI does not say that missing local evidence authorizes a network request.
+The display-only guard does not modify provider dates, files, or authorizations.
+Android package versionCode: 24 (1.0-rc2).
