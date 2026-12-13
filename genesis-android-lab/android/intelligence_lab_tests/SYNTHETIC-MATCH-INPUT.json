@@ -1,0 +1,717 @@
+{
+  "sports": {
+    "as_of": "2026-12-13T12:00:00+00:00",
+    "evidence": [],
+    "history": [
+      {
+        "away": "201",
+        "away_goals": 0,
+        "competition_profile": "MEN",
+        "finished_at": "2026-12-10T14:00:00+00:00",
+        "home": "1",
+        "home_goals": 2,
+        "id": "oldb:bl1:2026:1",
+        "kickoff": "2026-12-10T12:00:00+00:00",
+        "league": "bl1",
+        "received_at": "2026-12-10T15:00:00+00:00",
+        "source_id": "test"
+      },
+      {
+        "away": "2",
+        "away_goals": 0,
+        "competition_profile": "MEN",
+        "finished_at": "2026-12-10T14:00:00+00:00",
+        "home": "102",
+        "home_goals": 1,
+        "id": "oldb:bl1:2026:2",
+        "kickoff": "2026-12-10T12:00:00+00:00",
+        "league": "bl1",
+        "received_at": "2026-12-10T15:00:00+00:00",
+        "source_id": "test"
+      },
+      {
+        "away": "203",
+        "away_goals": 0,
+        "competition_profile": "MEN",
+        "finished_at": "2026-12-07T14:00:00+00:00",
+        "home": "1",
+        "home_goals": 2,
+        "id": "oldb:bl1:2026:3",
+        "kickoff": "2026-12-07T12:00:00+00:00",
+        "league": "bl1",
+        "received_at": "2026-12-07T15:00:00+00:00",
+        "source_id": "test"
+      },
+      {
+        "away": "2",
+        "away_goals": 1,
+        "competition_profile": "MEN",
+        "finished_at": "2026-12-07T14:00:00+00:00",
+        "home": "104",
+        "home_goals": 1,
+        "id": "oldb:bl1:2026:4",
+        "kickoff": "2026-12-07T12:00:00+00:00",
+        "league": "bl1",
+        "received_at": "2026-12-07T15:00:00+00:00",
+        "source_id": "test"
+      },
+      {
+        "away": "205",
+        "away_goals": 0,
+        "competition_profile": "MEN",
+        "finished_at": "2026-12-04T14:00:00+00:00",
+        "home": "1",
+        "home_goals": 2,
+        "id": "oldb:bl1:2026:5",
+        "kickoff": "2026-12-04T12:00:00+00:00",
+        "league": "bl1",
+        "received_at": "2026-12-04T15:00:00+00:00",
+        "source_id": "test"
+      },
+      {
+        "away": "2",
+        "away_goals": 2,
+        "competition_profile": "MEN",
+        "finished_at": "2026-12-04T14:00:00+00:00",
+        "home": "106",
+        "home_goals": 1,
+        "id": "oldb:bl1:2026:6",
+        "kickoff": "2026-12-04T12:00:00+00:00",
+        "league": "bl1",
+        "received_at": "2026-12-04T15:00:00+00:00",
+        "source_id": "test"
+      },
+      {
+        "away": "207",
+        "away_goals": 0,
+        "competition_profile": "MEN",
+        "finished_at": "2026-12-01T14:00:00+00:00",
+        "home": "1",
+        "home_goals": 2,
+        "id": "oldb:bl1:2026:7",
+        "kickoff": "2026-12-01T12:00:00+00:00",
+        "league": "bl1",
+        "received_at": "2026-12-01T15:00:00+00:00",
+        "source_id": "test"
+      },
+      {
+        "away": "2",
+        "away_goals": 0,
+        "competition_profile": "MEN",
+        "finished_at": "2026-12-01T14:00:00+00:00",
+        "home": "108",
+        "home_goals": 1,
+        "id": "oldb:bl1:2026:8",
+        "kickoff": "2026-12-01T12:00:00+00:00",
+        "league": "bl1",
+        "received_at": "2026-12-01T15:00:00+00:00",
+        "source_id": "test"
+      },
+      {
+        "away": "209",
+        "away_goals": 0,
+        "competition_profile": "MEN",
+        "finished_at": "2026-11-28T14:00:00+00:00",
+        "home": "1",
+        "home_goals": 2,
+        "id": "oldb:bl1:2026:9",
+        "kickoff": "2026-11-28T12:00:00+00:00",
+        "league": "bl1",
+        "received_at": "2026-11-28T15:00:00+00:00",
+        "source_id": "test"
+      },
+      {
+        "away": "2",
+        "away_goals": 1,
+        "competition_profile": "MEN",
+        "finished_at": "2026-11-28T14:00:00+00:00",
+        "home": "110",
+        "home_goals": 1,
+        "id": "oldb:bl1:2026:10",
+        "kickoff": "2026-11-28T12:00:00+00:00",
+        "league": "bl1",
+        "received_at": "2026-11-28T15:00:00+00:00",
+        "source_id": "test"
+      },
+      {
+        "away": "211",
+        "away_goals": 0,
+        "competition_profile": "MEN",
+        "finished_at": "2026-11-25T14:00:00+00:00",
+        "home": "1",
+        "home_goals": 2,
+        "id": "oldb:bl1:2026:11",
+        "kickoff": "2026-11-25T12:00:00+00:00",
+        "league": "bl1",
+        "received_at": "2026-11-25T15:00:00+00:00",
+        "source_id": "test"
+      },
+      {
+        "away": "2",
+        "away_goals": 2,
+        "competition_profile": "MEN",
+        "finished_at": "2026-11-25T14:00:00+00:00",
+        "home": "112",
+        "home_goals": 1,
+        "id": "oldb:bl1:2026:12",
+        "kickoff": "2026-11-25T12:00:00+00:00",
+        "league": "bl1",
+        "received_at": "2026-11-25T15:00:00+00:00",
+        "source_id": "test"
+      },
+      {
+        "away": "213",
+        "away_goals": 0,
+        "competition_profile": "MEN",
+        "finished_at": "2026-11-22T14:00:00+00:00",
+        "home": "1",
+        "home_goals": 2,
+        "id": "oldb:bl1:2026:13",
+        "kickoff": "2026-11-22T12:00:00+00:00",
+        "league": "bl1",
+        "received_at": "2026-11-22T15:00:00+00:00",
+        "source_id": "test"
+      },
+      {
+        "away": "2",
+        "away_goals": 0,
+        "competition_profile": "MEN",
+        "finished_at": "2026-11-22T14:00:00+00:00",
+        "home": "114",
+        "home_goals": 1,
+        "id": "oldb:bl1:2026:14",
+        "kickoff": "2026-11-22T12:00:00+00:00",
+        "league": "bl1",
+        "received_at": "2026-11-22T15:00:00+00:00",
+        "source_id": "test"
+      },
+      {
+        "away": "215",
+        "away_goals": 0,
+        "competition_profile": "MEN",
+        "finished_at": "2026-11-19T14:00:00+00:00",
+        "home": "1",
+        "home_goals": 2,
+        "id": "oldb:bl1:2026:15",
+        "kickoff": "2026-11-19T12:00:00+00:00",
+        "league": "bl1",
+        "received_at": "2026-11-19T15:00:00+00:00",
+        "source_id": "test"
+      },
+      {
+        "away": "2",
+        "away_goals": 1,
+        "competition_profile": "MEN",
+        "finished_at": "2026-11-19T14:00:00+00:00",
+        "home": "116",
+        "home_goals": 1,
+        "id": "oldb:bl1:2026:16",
+        "kickoff": "2026-11-19T12:00:00+00:00",
+        "league": "bl1",
+        "received_at": "2026-11-19T15:00:00+00:00",
+        "source_id": "test"
+      }
+    ],
+    "match": {
+      "away": "2",
+      "competition_profile": "MEN",
+      "format": "REGULATION_90",
+      "home": "1",
+      "id": "oldb:bl1:2026:999",
+      "kickoff": "2026-12-13T16:00:00+00:00",
+      "league": "bl1",
+      "sport": "football"
+    },
+    "sources": [
+      {
+        "enabled": true,
+        "id": "test",
+        "independence_group": "test",
+        "reliability": 1.0
+      }
+    ],
+    "synthetic": true
+  },
+  "tactical": {
+    "as_of": "2026-12-13T12:00:00+00:00",
+    "history": [
+      {
+        "away": "201",
+        "away_stats": {
+          "corners": 3,
+          "fouls": 14,
+          "possession_pct": 40,
+          "shots": 8,
+          "shots_on_target": 3
+        },
+        "competition_profile": "MEN",
+        "finished_at": "2026-12-10T14:00:00+00:00",
+        "format": "REGULATION_90",
+        "home": "1",
+        "home_stats": {
+          "corners": 7,
+          "fouls": 10,
+          "possession_pct": 60,
+          "shots": 15,
+          "shots_on_target": 6
+        },
+        "id": "oldb:bl1:2026:1",
+        "kickoff": "2026-12-10T12:00:00+00:00",
+        "league": "bl1",
+        "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "received_at": "2026-12-10T15:00:00+00:00",
+        "season": 2026,
+        "source": "test",
+        "synthetic": true
+      },
+      {
+        "away": "2",
+        "away_stats": {
+          "corners": 3,
+          "fouls": 14,
+          "possession_pct": 40,
+          "shots": 8,
+          "shots_on_target": 3
+        },
+        "competition_profile": "MEN",
+        "finished_at": "2026-12-10T14:00:00+00:00",
+        "format": "REGULATION_90",
+        "home": "102",
+        "home_stats": {
+          "corners": 7,
+          "fouls": 10,
+          "possession_pct": 60,
+          "shots": 15,
+          "shots_on_target": 6
+        },
+        "id": "oldb:bl1:2026:2",
+        "kickoff": "2026-12-10T12:00:00+00:00",
+        "league": "bl1",
+        "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "received_at": "2026-12-10T15:00:00+00:00",
+        "season": 2026,
+        "source": "test",
+        "synthetic": true
+      },
+      {
+        "away": "203",
+        "away_stats": {
+          "corners": 3,
+          "fouls": 14,
+          "possession_pct": 40,
+          "shots": 8,
+          "shots_on_target": 3
+        },
+        "competition_profile": "MEN",
+        "finished_at": "2026-12-07T14:00:00+00:00",
+        "format": "REGULATION_90",
+        "home": "1",
+        "home_stats": {
+          "corners": 7,
+          "fouls": 10,
+          "possession_pct": 60,
+          "shots": 15,
+          "shots_on_target": 6
+        },
+        "id": "oldb:bl1:2026:3",
+        "kickoff": "2026-12-07T12:00:00+00:00",
+        "league": "bl1",
+        "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "received_at": "2026-12-07T15:00:00+00:00",
+        "season": 2026,
+        "source": "test",
+        "synthetic": true
+      },
+      {
+        "away": "2",
+        "away_stats": {
+          "corners": 3,
+          "fouls": 14,
+          "possession_pct": 40,
+          "shots": 8,
+          "shots_on_target": 3
+        },
+        "competition_profile": "MEN",
+        "finished_at": "2026-12-07T14:00:00+00:00",
+        "format": "REGULATION_90",
+        "home": "104",
+        "home_stats": {
+          "corners": 7,
+          "fouls": 10,
+          "possession_pct": 60,
+          "shots": 15,
+          "shots_on_target": 6
+        },
+        "id": "oldb:bl1:2026:4",
+        "kickoff": "2026-12-07T12:00:00+00:00",
+        "league": "bl1",
+        "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "received_at": "2026-12-07T15:00:00+00:00",
+        "season": 2026,
+        "source": "test",
+        "synthetic": true
+      },
+      {
+        "away": "205",
+        "away_stats": {
+          "corners": 3,
+          "fouls": 14,
+          "possession_pct": 40,
+          "shots": 8,
+          "shots_on_target": 3
+        },
+        "competition_profile": "MEN",
+        "finished_at": "2026-12-04T14:00:00+00:00",
+        "format": "REGULATION_90",
+        "home": "1",
+        "home_stats": {
+          "corners": 7,
+          "fouls": 10,
+          "possession_pct": 60,
+          "shots": 15,
+          "shots_on_target": 6
+        },
+        "id": "oldb:bl1:2026:5",
+        "kickoff": "2026-12-04T12:00:00+00:00",
+        "league": "bl1",
+        "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "received_at": "2026-12-04T15:00:00+00:00",
+        "season": 2026,
+        "source": "test",
+        "synthetic": true
+      },
+      {
+        "away": "2",
+        "away_stats": {
+          "corners": 3,
+          "fouls": 14,
+          "possession_pct": 40,
+          "shots": 8,
+          "shots_on_target": 3
+        },
+        "competition_profile": "MEN",
+        "finished_at": "2026-12-04T14:00:00+00:00",
+        "format": "REGULATION_90",
+        "home": "106",
+        "home_stats": {
+          "corners": 7,
+          "fouls": 10,
+          "possession_pct": 60,
+          "shots": 15,
+          "shots_on_target": 6
+        },
+        "id": "oldb:bl1:2026:6",
+        "kickoff": "2026-12-04T12:00:00+00:00",
+        "league": "bl1",
+        "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "received_at": "2026-12-04T15:00:00+00:00",
+        "season": 2026,
+        "source": "test",
+        "synthetic": true
+      },
+      {
+        "away": "207",
+        "away_stats": {
+          "corners": 3,
+          "fouls": 14,
+          "possession_pct": 40,
+          "shots": 8,
+          "shots_on_target": 3
+        },
+        "competition_profile": "MEN",
+        "finished_at": "2026-12-01T14:00:00+00:00",
+        "format": "REGULATION_90",
+        "home": "1",
+        "home_stats": {
+          "corners": 7,
+          "fouls": 10,
+          "possession_pct": 60,
+          "shots": 15,
+          "shots_on_target": 6
+        },
+        "id": "oldb:bl1:2026:7",
+        "kickoff": "2026-12-01T12:00:00+00:00",
+        "league": "bl1",
+        "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "received_at": "2026-12-01T15:00:00+00:00",
+        "season": 2026,
+        "source": "test",
+        "synthetic": true
+      },
+      {
+        "away": "2",
+        "away_stats": {
+          "corners": 3,
+          "fouls": 14,
+          "possession_pct": 40,
+          "shots": 8,
+          "shots_on_target": 3
+        },
+        "competition_profile": "MEN",
+        "finished_at": "2026-12-01T14:00:00+00:00",
+        "format": "REGULATION_90",
+        "home": "108",
+        "home_stats": {
+          "corners": 7,
+          "fouls": 10,
+          "possession_pct": 60,
+          "shots": 15,
+          "shots_on_target": 6
+        },
+        "id": "oldb:bl1:2026:8",
+        "kickoff": "2026-12-01T12:00:00+00:00",
+        "league": "bl1",
+        "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "received_at": "2026-12-01T15:00:00+00:00",
+        "season": 2026,
+        "source": "test",
+        "synthetic": true
+      },
+      {
+        "away": "209",
+        "away_stats": {
+          "corners": 3,
+          "fouls": 14,
+          "possession_pct": 40,
+          "shots": 8,
+          "shots_on_target": 3
+        },
+        "competition_profile": "MEN",
+        "finished_at": "2026-11-28T14:00:00+00:00",
+        "format": "REGULATION_90",
+        "home": "1",
+        "home_stats": {
+          "corners": 7,
+          "fouls": 10,
+          "possession_pct": 60,
+          "shots": 15,
+          "shots_on_target": 6
+        },
+        "id": "oldb:bl1:2026:9",
+        "kickoff": "2026-11-28T12:00:00+00:00",
+        "league": "bl1",
+        "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "received_at": "2026-11-28T15:00:00+00:00",
+        "season": 2026,
+        "source": "test",
+        "synthetic": true
+      },
+      {
+        "away": "2",
+        "away_stats": {
+          "corners": 3,
+          "fouls": 14,
+          "possession_pct": 40,
+          "shots": 8,
+          "shots_on_target": 3
+        },
+        "competition_profile": "MEN",
+        "finished_at": "2026-11-28T14:00:00+00:00",
+        "format": "REGULATION_90",
+        "home": "110",
+        "home_stats": {
+          "corners": 7,
+          "fouls": 10,
+          "possession_pct": 60,
+          "shots": 15,
+          "shots_on_target": 6
+        },
+        "id": "oldb:bl1:2026:10",
+        "kickoff": "2026-11-28T12:00:00+00:00",
+        "league": "bl1",
+        "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "received_at": "2026-11-28T15:00:00+00:00",
+        "season": 2026,
+        "source": "test",
+        "synthetic": true
+      },
+      {
+        "away": "211",
+        "away_stats": {
+          "corners": 3,
+          "fouls": 14,
+          "possession_pct": 40,
+          "shots": 8,
+          "shots_on_target": 3
+        },
+        "competition_profile": "MEN",
+        "finished_at": "2026-11-25T14:00:00+00:00",
+        "format": "REGULATION_90",
+        "home": "1",
+        "home_stats": {
+          "corners": 7,
+          "fouls": 10,
+          "possession_pct": 60,
+          "shots": 15,
+          "shots_on_target": 6
+        },
+        "id": "oldb:bl1:2026:11",
+        "kickoff": "2026-11-25T12:00:00+00:00",
+        "league": "bl1",
+        "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "received_at": "2026-11-25T15:00:00+00:00",
+        "season": 2026,
+        "source": "test",
+        "synthetic": true
+      },
+      {
+        "away": "2",
+        "away_stats": {
+          "corners": 3,
+          "fouls": 14,
+          "possession_pct": 40,
+          "shots": 8,
+          "shots_on_target": 3
+        },
+        "competition_profile": "MEN",
+        "finished_at": "2026-11-25T14:00:00+00:00",
+        "format": "REGULATION_90",
+        "home": "112",
+        "home_stats": {
+          "corners": 7,
+          "fouls": 10,
+          "possession_pct": 60,
+          "shots": 15,
+          "shots_on_target": 6
+        },
+        "id": "oldb:bl1:2026:12",
+        "kickoff": "2026-11-25T12:00:00+00:00",
+        "league": "bl1",
+        "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "received_at": "2026-11-25T15:00:00+00:00",
+        "season": 2026,
+        "source": "test",
+        "synthetic": true
+      },
+      {
+        "away": "213",
+        "away_stats": {
+          "corners": 3,
+          "fouls": 14,
+          "possession_pct": 40,
+          "shots": 8,
+          "shots_on_target": 3
+        },
+        "competition_profile": "MEN",
+        "finished_at": "2026-11-22T14:00:00+00:00",
+        "format": "REGULATION_90",
+        "home": "1",
+        "home_stats": {
+          "corners": 7,
+          "fouls": 10,
+          "possession_pct": 60,
+          "shots": 15,
+          "shots_on_target": 6
+        },
+        "id": "oldb:bl1:2026:13",
+        "kickoff": "2026-11-22T12:00:00+00:00",
+        "league": "bl1",
+        "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "received_at": "2026-11-22T15:00:00+00:00",
+        "season": 2026,
+        "source": "test",
+        "synthetic": true
+      },
+      {
+        "away": "2",
+        "away_stats": {
+          "corners": 3,
+          "fouls": 14,
+          "possession_pct": 40,
+          "shots": 8,
+          "shots_on_target": 3
+        },
+        "competition_profile": "MEN",
+        "finished_at": "2026-11-22T14:00:00+00:00",
+        "format": "REGULATION_90",
+        "home": "114",
+        "home_stats": {
+          "corners": 7,
+          "fouls": 10,
+          "possession_pct": 60,
+          "shots": 15,
+          "shots_on_target": 6
+        },
+        "id": "oldb:bl1:2026:14",
+        "kickoff": "2026-11-22T12:00:00+00:00",
+        "league": "bl1",
+        "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "received_at": "2026-11-22T15:00:00+00:00",
+        "season": 2026,
+        "source": "test",
+        "synthetic": true
+      },
+      {
+        "away": "215",
+        "away_stats": {
+          "corners": 3,
+          "fouls": 14,
+          "possession_pct": 40,
+          "shots": 8,
+          "shots_on_target": 3
+        },
+        "competition_profile": "MEN",
+        "finished_at": "2026-11-19T14:00:00+00:00",
+        "format": "REGULATION_90",
+        "home": "1",
+        "home_stats": {
+          "corners": 7,
+          "fouls": 10,
+          "possession_pct": 60,
+          "shots": 15,
+          "shots_on_target": 6
+        },
+        "id": "oldb:bl1:2026:15",
+        "kickoff": "2026-11-19T12:00:00+00:00",
+        "league": "bl1",
+        "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "received_at": "2026-11-19T15:00:00+00:00",
+        "season": 2026,
+        "source": "test",
+        "synthetic": true
+      },
+      {
+        "away": "2",
+        "away_stats": {
+          "corners": 3,
+          "fouls": 14,
+          "possession_pct": 40,
+          "shots": 8,
+          "shots_on_target": 3
+        },
+        "competition_profile": "MEN",
+        "finished_at": "2026-11-19T14:00:00+00:00",
+        "format": "REGULATION_90",
+        "home": "116",
+        "home_stats": {
+          "corners": 7,
+          "fouls": 10,
+          "possession_pct": 60,
+          "shots": 15,
+          "shots_on_target": 6
+        },
+        "id": "oldb:bl1:2026:16",
+        "kickoff": "2026-11-19T12:00:00+00:00",
+        "league": "bl1",
+        "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "received_at": "2026-11-19T15:00:00+00:00",
+        "season": 2026,
+        "source": "test",
+        "synthetic": true
+      }
+    ],
+    "match": {
+      "away": "2",
+      "competition_profile": "MEN",
+      "format": "REGULATION_90",
+      "home": "1",
+      "id": "oldb:bl1:2026:999",
+      "kickoff": "2026-12-13T16:00:00+00:00",
+      "league": "bl1",
+      "season": 2026
+    },
+    "rights_ref": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "source": "test",
+    "synthetic": true
+  }
+}

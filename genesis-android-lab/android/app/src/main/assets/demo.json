@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "as_of": "2000-01-01T12:00:00Z",
+  "match": {
+    "id": "TEST-FUTURE",
+    "home": "H",
+    "away": "A",
+    "league": "L",
+    "kickoff": "2000-01-02T12:00:00Z",
+    "sport": "football",
+    "format": "REGULATION_90",
+    "competition_profile": "MEN"
+  },
+  "sources": [
+    {
+      "id": "test",
+      "independence_group": "test",
+      "reliability": 1,
+      "enabled": true
+    }
+  ],
+  "evidence": [],
+  "history": [
+    {
+      "id": "TEST-HISTORY",
+      "home": "H",
+      "away": "A",
+      "league": "L",
+      "competition_profile": "MEN",
+      "kickoff": "1999-12-01T12:00:00Z",
+      "finished_at": "1999-12-01T14:00:00Z",
+      "received_at": "1999-12-01T14:01:00Z",
+      "home_goals": 2,
+      "away_goals": 1,
+      "source_id": "test"
+    }
+  ]
+}

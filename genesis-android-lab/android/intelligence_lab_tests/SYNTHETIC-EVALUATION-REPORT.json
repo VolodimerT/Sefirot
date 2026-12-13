@@ -1,0 +1,1138 @@
+{
+  "adaptive": {
+    "gates": [],
+    "holdout_days": 30,
+    "independent_review_required": true,
+    "journal_head": "7217cfad3673455641aa607d232e39eb8bc64bebe88e8eabe6c975d3c6e0981e",
+    "metrics": {
+      "brier": {
+        "baseline": 0.7200000000000001,
+        "candidate": 0.6775364803798014,
+        "delta": -0.042463519620198766,
+        "interval95": [
+          -0.042463519620198766,
+          -0.042463519620198766
+        ]
+      },
+      "log_loss": {
+        "baseline": 1.1935496040981333,
+        "candidate": 1.1155408874374042,
+        "delta": -0.07800871666072882,
+        "interval95": [
+          -0.07800871666072882,
+          -0.07800871666072882
+        ]
+      },
+      "reliability": {
+        "baseline": [
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 2,
+                "frequency": 0.4,
+                "mean_p": 0.4,
+                "n": 300
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 0,
+            "ece": 0.0
+          },
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": 0.4,
+                "mean_p": 0.2,
+                "n": 300
+              },
+              {
+                "bin": 2,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 1,
+            "ece": 0.2
+          },
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 2,
+                "frequency": 0.2,
+                "mean_p": 0.4,
+                "n": 300
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 2,
+            "ece": 0.2
+          }
+        ],
+        "candidate": [
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": 0.4,
+                "mean_p": 0.3540624336297108,
+                "n": 300
+              },
+              {
+                "bin": 2,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 0,
+            "ece": 0.04593756637028923
+          },
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": 0.4,
+                "mean_p": 0.2918751327405783,
+                "n": 300
+              },
+              {
+                "bin": 2,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 1,
+            "ece": 0.10812486725942172
+          },
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": 0.2,
+                "mean_p": 0.3540624336297108,
+                "n": 300
+              },
+              {
+                "bin": 2,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 2,
+            "ece": 0.15406243362971078
+          }
+        ]
+      }
+    },
+    "missing_forecasts": 0,
+    "model_update_permitted": false,
+    "monetary_permission": false,
+    "offset": 0.5,
+    "outcome_counts": {
+      "AWAY": 60,
+      "DRAW": 120,
+      "HOME": 120
+    },
+    "paired": 300,
+    "performance_claim": false,
+    "plan_hash": "71bf247d1c9b108da2f96cecb6aca3404a364a64787429f6c99d72cb56de1676",
+    "registered": 300,
+    "report_hash": "d3733127bb6c5eab40dad1a72cd3e46a9c317b1ffd596edc6640ca2bb6c41ec7",
+    "resolved": 300,
+    "schema": "genesis-adaptive-report-v1",
+    "scope": "OFFLINE_SYNTHETIC_LAB",
+    "source_rights_verified": false,
+    "status": "SYNTHETIC_REVIEW_CANDIDATE",
+    "synthetic": true,
+    "void": 0
+  },
+  "cohort_ids": [
+    "h0",
+    "h1",
+    "h10",
+    "h100",
+    "h101",
+    "h102",
+    "h103",
+    "h104",
+    "h105",
+    "h106",
+    "h107",
+    "h108",
+    "h109",
+    "h11",
+    "h110",
+    "h111",
+    "h112",
+    "h113",
+    "h114",
+    "h115",
+    "h116",
+    "h117",
+    "h118",
+    "h119",
+    "h12",
+    "h120",
+    "h121",
+    "h122",
+    "h123",
+    "h124",
+    "h125",
+    "h126",
+    "h127",
+    "h128",
+    "h129",
+    "h13",
+    "h130",
+    "h131",
+    "h132",
+    "h133",
+    "h134",
+    "h135",
+    "h136",
+    "h137",
+    "h138",
+    "h139",
+    "h14",
+    "h140",
+    "h141",
+    "h142",
+    "h143",
+    "h144",
+    "h145",
+    "h146",
+    "h147",
+    "h148",
+    "h149",
+    "h15",
+    "h150",
+    "h151",
+    "h152",
+    "h153",
+    "h154",
+    "h155",
+    "h156",
+    "h157",
+    "h158",
+    "h159",
+    "h16",
+    "h160",
+    "h161",
+    "h162",
+    "h163",
+    "h164",
+    "h165",
+    "h166",
+    "h167",
+    "h168",
+    "h169",
+    "h17",
+    "h170",
+    "h171",
+    "h172",
+    "h173",
+    "h174",
+    "h175",
+    "h176",
+    "h177",
+    "h178",
+    "h179",
+    "h18",
+    "h180",
+    "h181",
+    "h182",
+    "h183",
+    "h184",
+    "h185",
+    "h186",
+    "h187",
+    "h188",
+    "h189",
+    "h19",
+    "h190",
+    "h191",
+    "h192",
+    "h193",
+    "h194",
+    "h195",
+    "h196",
+    "h197",
+    "h198",
+    "h199",
+    "h2",
+    "h20",
+    "h200",
+    "h201",
+    "h202",
+    "h203",
+    "h204",
+    "h205",
+    "h206",
+    "h207",
+    "h208",
+    "h209",
+    "h21",
+    "h210",
+    "h211",
+    "h212",
+    "h213",
+    "h214",
+    "h215",
+    "h216",
+    "h217",
+    "h218",
+    "h219",
+    "h22",
+    "h220",
+    "h221",
+    "h222",
+    "h223",
+    "h224",
+    "h225",
+    "h226",
+    "h227",
+    "h228",
+    "h229",
+    "h23",
+    "h230",
+    "h231",
+    "h232",
+    "h233",
+    "h234",
+    "h235",
+    "h236",
+    "h237",
+    "h238",
+    "h239",
+    "h24",
+    "h240",
+    "h241",
+    "h242",
+    "h243",
+    "h244",
+    "h245",
+    "h246",
+    "h247",
+    "h248",
+    "h249",
+    "h25",
+    "h250",
+    "h251",
+    "h252",
+    "h253",
+    "h254",
+    "h255",
+    "h256",
+    "h257",
+    "h258",
+    "h259",
+    "h26",
+    "h260",
+    "h261",
+    "h262",
+    "h263",
+    "h264",
+    "h265",
+    "h266",
+    "h267",
+    "h268",
+    "h269",
+    "h27",
+    "h270",
+    "h271",
+    "h272",
+    "h273",
+    "h274",
+    "h275",
+    "h276",
+    "h277",
+    "h278",
+    "h279",
+    "h28",
+    "h280",
+    "h281",
+    "h282",
+    "h283",
+    "h284",
+    "h285",
+    "h286",
+    "h287",
+    "h288",
+    "h289",
+    "h29",
+    "h290",
+    "h291",
+    "h292",
+    "h293",
+    "h294",
+    "h295",
+    "h296",
+    "h297",
+    "h298",
+    "h299",
+    "h3",
+    "h30",
+    "h31",
+    "h32",
+    "h33",
+    "h34",
+    "h35",
+    "h36",
+    "h37",
+    "h38",
+    "h39",
+    "h4",
+    "h40",
+    "h41",
+    "h42",
+    "h43",
+    "h44",
+    "h45",
+    "h46",
+    "h47",
+    "h48",
+    "h49",
+    "h5",
+    "h50",
+    "h51",
+    "h52",
+    "h53",
+    "h54",
+    "h55",
+    "h56",
+    "h57",
+    "h58",
+    "h59",
+    "h6",
+    "h60",
+    "h61",
+    "h62",
+    "h63",
+    "h64",
+    "h65",
+    "h66",
+    "h67",
+    "h68",
+    "h69",
+    "h7",
+    "h70",
+    "h71",
+    "h72",
+    "h73",
+    "h74",
+    "h75",
+    "h76",
+    "h77",
+    "h78",
+    "h79",
+    "h8",
+    "h80",
+    "h81",
+    "h82",
+    "h83",
+    "h84",
+    "h85",
+    "h86",
+    "h87",
+    "h88",
+    "h89",
+    "h9",
+    "h90",
+    "h91",
+    "h92",
+    "h93",
+    "h94",
+    "h95",
+    "h96",
+    "h97",
+    "h98",
+    "h99"
+  ],
+  "diagnostics": {
+    "evidence_note": "Parent scorecard recomputed; external evidence and registration not independently authenticated by this module.",
+    "excluded_pilot_train_calibration": 60,
+    "holdout_days": 30,
+    "holdout_n": 300,
+    "interval_method": "UTC kickoff-day cluster bootstrap, 5000 resamples, seed 212; dependence across days may remain",
+    "models": {
+      "BASELINE_V1": {
+        "metrics": {
+          "brier": {
+            "delta_vs_baseline": 0.0,
+            "exploratory_95_interval": [
+              0.0,
+              0.0
+            ],
+            "includes_zero": true,
+            "mean": 0.7200000000000001
+          },
+          "log_loss": {
+            "delta_vs_baseline": 0.0,
+            "exploratory_95_interval": [
+              0.0,
+              0.0
+            ],
+            "includes_zero": true,
+            "mean": 1.1935496040981333
+          }
+        },
+        "reliability": [
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 2,
+                "frequency": 0.4,
+                "mean_p": 0.4,
+                "n": 300
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 0,
+            "ece": 0.0
+          },
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": 0.4,
+                "mean_p": 0.2,
+                "n": 300
+              },
+              {
+                "bin": 2,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 1,
+            "ece": 0.2
+          },
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 2,
+                "frequency": 0.2,
+                "mean_p": 0.4,
+                "n": 300
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 2,
+            "ece": 0.2
+          }
+        ]
+      },
+      "DC_DYNAMIC_V1": {
+        "metrics": {
+          "brier": {
+            "delta_vs_baseline": 0.0,
+            "exploratory_95_interval": [
+              0.0,
+              0.0
+            ],
+            "includes_zero": true,
+            "mean": 0.7200000000000001
+          },
+          "log_loss": {
+            "delta_vs_baseline": 0.0,
+            "exploratory_95_interval": [
+              0.0,
+              0.0
+            ],
+            "includes_zero": true,
+            "mean": 1.1935496040981333
+          }
+        },
+        "reliability": [
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 2,
+                "frequency": 0.4,
+                "mean_p": 0.4,
+                "n": 300
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 0,
+            "ece": 0.0
+          },
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": 0.4,
+                "mean_p": 0.2,
+                "n": 300
+              },
+              {
+                "bin": 2,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 1,
+            "ece": 0.2
+          },
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 2,
+                "frequency": 0.2,
+                "mean_p": 0.4,
+                "n": 300
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 2,
+            "ece": 0.2
+          }
+        ]
+      },
+      "ELO_DAVIDSON_RECEIPT_V1": {
+        "metrics": {
+          "brier": {
+            "delta_vs_baseline": 0.0,
+            "exploratory_95_interval": [
+              0.0,
+              0.0
+            ],
+            "includes_zero": true,
+            "mean": 0.7200000000000001
+          },
+          "log_loss": {
+            "delta_vs_baseline": 0.0,
+            "exploratory_95_interval": [
+              0.0,
+              0.0
+            ],
+            "includes_zero": true,
+            "mean": 1.1935496040981333
+          }
+        },
+        "reliability": [
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 2,
+                "frequency": 0.4,
+                "mean_p": 0.4,
+                "n": 300
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 0,
+            "ece": 0.0
+          },
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": 0.4,
+                "mean_p": 0.2,
+                "n": 300
+              },
+              {
+                "bin": 2,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 1,
+            "ece": 0.2
+          },
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 2,
+                "frequency": 0.2,
+                "mean_p": 0.4,
+                "n": 300
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 2,
+            "ece": 0.2
+          }
+        ]
+      },
+      "SOS_LITE_V1": {
+        "metrics": {
+          "brier": {
+            "delta_vs_baseline": 0.0,
+            "exploratory_95_interval": [
+              0.0,
+              0.0
+            ],
+            "includes_zero": true,
+            "mean": 0.7200000000000001
+          },
+          "log_loss": {
+            "delta_vs_baseline": 0.0,
+            "exploratory_95_interval": [
+              0.0,
+              0.0
+            ],
+            "includes_zero": true,
+            "mean": 1.1935496040981333
+          }
+        },
+        "reliability": [
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 2,
+                "frequency": 0.4,
+                "mean_p": 0.4,
+                "n": 300
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 0,
+            "ece": 0.0
+          },
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": 0.4,
+                "mean_p": 0.2,
+                "n": 300
+              },
+              {
+                "bin": 2,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 1,
+            "ece": 0.2
+          },
+          {
+            "bins": [
+              {
+                "bin": 0,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 1,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 2,
+                "frequency": 0.2,
+                "mean_p": 0.4,
+                "n": 300
+              },
+              {
+                "bin": 3,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              },
+              {
+                "bin": 4,
+                "frequency": null,
+                "mean_p": null,
+                "n": 0
+              }
+            ],
+            "class": 2,
+            "ece": 0.2
+          }
+        ]
+      }
+    },
+    "monetary_permission": false,
+    "outcome_counts": {
+      "AWAY": 60,
+      "DRAW": 120,
+      "HOME": 120
+    },
+    "parent_gates": [],
+    "performance_claim": false,
+    "primary": "1X2 log_loss; unadjusted intervals are exploratory, not multiple-testing corrected",
+    "promotion_allowed": false,
+    "report_hash": "24f2be4cf3695529ffda46b5db596d71c4a9260b6e4cc44bd566399cdca5763e",
+    "research_target_met": true,
+    "schema": "genesis-diagnostics-lab-v1",
+    "scope": "READ_ONLY_DIAGNOSTIC",
+    "source_report_hash": "ecc69df517db6a5094730894e304de642ce060f5ebe80be573703fb413dc8603",
+    "status": "EXPLORATORY_DIAGNOSTIC_ONLY",
+    "synthetic": true,
+    "target_days": 30,
+    "target_matches": 300
+  },
+  "model_update_permitted": false,
+  "monetary_permission": false,
+  "performance_claim": false,
+  "report_hash": "d3de6c0af7a3c586864bd934b758e4ed0da54cb8aea2a856fdd9e92e3d92bd54",
+  "schema": "genesis-intelligence-evaluation-lab-v1",
+  "scope": "OFFLINE_SYNTHETIC_ONLY",
+  "source_rights_verified": false,
+  "status": "REVIEW_ONLY",
+  "synthetic": true
+}

@@ -1,0 +1,1861 @@
+{
+  "as_of": "2026-12-13T12:00:00+00:00",
+  "base": {
+    "council": {
+      "as_of": "2026-12-13T12:00:00+00:00",
+      "calibration": "UNCALIBRATED",
+      "council_hash": "969339552f5e7706f1f3176b081b91149e2cd0b0a63775f573c72075a0341f62",
+      "forecast": {
+        "model": "BASELINE_V1",
+        "outcomes": {
+          "AWAY": 0.06028193976454503,
+          "DRAW": 0.18620638727567979,
+          "HOME": 0.7535116729597752
+        }
+      },
+      "match_id": "oldb:bl1:2026:999",
+      "r0_report_hash": "007e5adf342698ef08238d3b372da99b4980a47e7a0669454deb917a43d9821a",
+      "roles": {
+        "chief_analyst": {
+          "metrics": {
+            "arbitration": "RETAIN_BASELINE_NO_HOLDOUT_WEIGHTS",
+            "challenger_comparison_available": false,
+            "disagreement": false,
+            "leader": [
+              "HOME"
+            ],
+            "material_tv_threshold": 0.1
+          },
+          "status": "COMPUTED"
+        },
+        "context_analyst": {
+          "reason": "CUTOFF_VERIFIED_CONTEXT_FEATURES_UNAVAILABLE",
+          "status": "ABSTAIN"
+        },
+        "critic": {
+          "metrics": {
+            "ignored_challengers": [],
+            "stress_width": {
+              "AWAY": 0.05006534556218823,
+              "DRAW": 0.08691487175557072,
+              "HOME": 0.136980217317759
+            }
+          },
+          "status": "COMPUTED"
+        },
+        "data_inspector": {
+          "metrics": {
+            "issues": [
+              "MISSING_AWAY_TEAM",
+              "MISSING_COACH",
+              "MISSING_FORMAT",
+              "MISSING_HOME_TEAM",
+              "MISSING_INJURIES",
+              "MISSING_LINEUP",
+              "MISSING_ROTATION",
+              "MISSING_TACTICS"
+            ],
+            "source_rights_verified": false,
+            "synthetic": true
+          },
+          "status": "COMPUTED"
+        },
+        "football_events_expert": {
+          "metrics": {
+            "both_teams_score": 0.25736694733116666,
+            "goal_total_0_to_2": 0.6018385215518931,
+            "goal_total_3_or_more": 0.3981614784481069
+          },
+          "status": "COMPUTED"
+        },
+        "historian": {
+          "metrics": {
+            "excluded": 0,
+            "team_games": [
+              8,
+              8
+            ],
+            "used": 16
+          },
+          "status": "COMPUTED"
+        },
+        "mathematician": {
+          "metrics": {
+            "normalized_mass": 1.0,
+            "score_mean_difference": 1.560164144557309
+          },
+          "status": "COMPUTED"
+        },
+        "researcher": {
+          "reason": "NO_ELIGIBLE_FROZEN_CHALLENGERS",
+          "status": "ABSTAIN"
+        },
+        "scout": {
+          "reason": "CUTOFF_VERIFIED_PLAYER_PROFILES_UNAVAILABLE",
+          "status": "ABSTAIN"
+        },
+        "simulator": {
+          "metrics": {
+            "covered_mass": 0.6791711455514299,
+            "highest_mass_scores": [
+              {
+                "away": 0,
+                "home": 1,
+                "probability": 0.19666148427531246
+              },
+              {
+                "away": 0,
+                "home": 2,
+                "probability": 0.1887126343290461
+              },
+              {
+                "away": 0,
+                "home": 3,
+                "probability": 0.12072337901390418
+              },
+              {
+                "away": 0,
+                "home": 0,
+                "probability": 0.10247257565683858
+              },
+              {
+                "away": 1,
+                "home": 1,
+                "probability": 0.07060107227632856
+              }
+            ],
+            "method": "SCORE_SCENARIOS_FROM_R0_NOT_SIMULATION"
+          },
+          "status": "COMPUTED"
+        },
+        "statistician": {
+          "metrics": {
+            "entropy_bits": 1.003483006267266,
+            "leader_gap": 0.5673052856840954
+          },
+          "status": "COMPUTED"
+        },
+        "tactician": {
+          "reason": "CUTOFF_VERIFIED_STYLE_FEATURES_UNAVAILABLE",
+          "status": "ABSTAIN"
+        }
+      },
+      "schema": "genesis-r2-council-v1",
+      "scope": "OFFLINE_RESEARCH_ONLY",
+      "source_rights_verified": false,
+      "status": "PROVISIONAL",
+      "synthetic": true
+    },
+    "matched_comparison": {
+      "reason": "NO_MATCHED_FROZEN_FITS",
+      "status": "INCOMPLETE"
+    },
+    "mode": "research",
+    "r0": {
+      "as_of": "2026-12-13T12:00:00+00:00",
+      "calibration": "UNCALIBRATED",
+      "challengers": [],
+      "excluded_history": [],
+      "forecast": {
+        "both_teams_score": 0.25736694733116666,
+        "expected_goals": {
+          "away": 0.3589979631064512,
+          "home": 1.9191621076637602
+        },
+        "model": "BASELINE_V1",
+        "outcomes": {
+          "AWAY": 0.06028193976454503,
+          "DRAW": 0.18620638727567979,
+          "HOME": 0.7535116729597752
+        },
+        "over_2_5": 0.3981614784481069,
+        "score_scenarios": [
+          {
+            "away": 0,
+            "home": 1,
+            "probability": 0.19666148427531246
+          },
+          {
+            "away": 0,
+            "home": 2,
+            "probability": 0.1887126343290461
+          },
+          {
+            "away": 0,
+            "home": 3,
+            "probability": 0.12072337901390418
+          },
+          {
+            "away": 0,
+            "home": 0,
+            "probability": 0.10247257565683858
+          },
+          {
+            "away": 1,
+            "home": 1,
+            "probability": 0.07060107227632856
+          }
+        ]
+      },
+      "issues": [
+        "MISSING_AWAY_TEAM",
+        "MISSING_COACH",
+        "MISSING_FORMAT",
+        "MISSING_HOME_TEAM",
+        "MISSING_INJURIES",
+        "MISSING_LINEUP",
+        "MISSING_ROTATION",
+        "MISSING_TACTICS"
+      ],
+      "match": {
+        "away": "2",
+        "competition_profile": "MEN",
+        "format": "REGULATION_90",
+        "home": "1",
+        "id": "oldb:bl1:2026:999",
+        "kickoff": "2026-12-13T16:00:00+00:00",
+        "league": "bl1",
+        "sport": "football"
+      },
+      "model_code_hash": "bdb154a9ea169a1a7b9b719df0d90a1cc7126f9978bc66e7195a4e83d8edefee",
+      "monetary_permission": false,
+      "policy_hash": "5d92a9c98c13df0d313b8ef9f59605e93482b2eeb7f31f91f5031969871becd9",
+      "report_hash": "007e5adf342698ef08238d3b372da99b4980a47e7a0669454deb917a43d9821a",
+      "schema": "genesis-r0-football-v1",
+      "scope": "OFFLINE_RESEARCH_ONLY",
+      "sensitivity": {
+        "method": "RATE_STRESS_NOT_CONFIDENCE_INTERVAL",
+        "outcomes": {
+          "AWAY": [
+            0.039253156578923816,
+            0.08931850214111205
+          ],
+          "DRAW": [
+            0.14561628624558975,
+            0.23253115800116048
+          ],
+          "HOME": [
+            0.6781503398577274,
+            0.8151305571754864
+          ]
+        }
+      },
+      "source_rights_verified": false,
+      "sports_digest": "accdb1d6713df8ecbb44fe925a83cedfe8357cb4a7de0ffcb96df13200f58422",
+      "status": "PROVISIONAL",
+      "synthetic": true,
+      "team_games": [
+        8,
+        8
+      ],
+      "used_history": [
+        "oldb:bl1:2026:15",
+        "oldb:bl1:2026:16",
+        "oldb:bl1:2026:13",
+        "oldb:bl1:2026:14",
+        "oldb:bl1:2026:11",
+        "oldb:bl1:2026:12",
+        "oldb:bl1:2026:10",
+        "oldb:bl1:2026:9",
+        "oldb:bl1:2026:7",
+        "oldb:bl1:2026:8",
+        "oldb:bl1:2026:5",
+        "oldb:bl1:2026:6",
+        "oldb:bl1:2026:3",
+        "oldb:bl1:2026:4",
+        "oldb:bl1:2026:1",
+        "oldb:bl1:2026:2"
+      ]
+    },
+    "run_hash": "0f0ee14519099a51f2df79d03e10ec467f90d01eb1c7c521df3f118a1e36ce4f",
+    "schema": "genesis-analysis-v1",
+    "scope": "OFFLINE_RESEARCH_ONLY",
+    "source_rights_verified": false,
+    "status": "PROVISIONAL",
+    "synthetic": true,
+    "world": {
+      "as_of": "2026-12-13T12:00:00+00:00",
+      "issues": [
+        "MISSING_AWAY_TEAM",
+        "MISSING_COACH",
+        "MISSING_FORMAT",
+        "MISSING_HOME_TEAM",
+        "MISSING_INJURIES",
+        "MISSING_LINEUP",
+        "MISSING_ROTATION",
+        "MISSING_TACTICS"
+      ],
+      "match_id": "oldb:bl1:2026:999",
+      "memory": {
+        "excluded_fixture_ids": [],
+        "history_hash": "c572d944a96d3495143a46dd927b356ea075e0ced4ff1a5b7917c3d1bd1ecd7c",
+        "rows": [
+          {
+            "away": "215",
+            "away_goals": 0,
+            "competition_profile": "MEN",
+            "finished_at": "2026-11-19T14:00:00+00:00",
+            "home": "1",
+            "home_goals": 2,
+            "id": "oldb:bl1:2026:15",
+            "kickoff": "2026-11-19T12:00:00+00:00",
+            "league": "bl1",
+            "received_at": "2026-11-19T15:00:00+00:00",
+            "source_id": "test"
+          },
+          {
+            "away": "2",
+            "away_goals": 1,
+            "competition_profile": "MEN",
+            "finished_at": "2026-11-19T14:00:00+00:00",
+            "home": "116",
+            "home_goals": 1,
+            "id": "oldb:bl1:2026:16",
+            "kickoff": "2026-11-19T12:00:00+00:00",
+            "league": "bl1",
+            "received_at": "2026-11-19T15:00:00+00:00",
+            "source_id": "test"
+          },
+          {
+            "away": "213",
+            "away_goals": 0,
+            "competition_profile": "MEN",
+            "finished_at": "2026-11-22T14:00:00+00:00",
+            "home": "1",
+            "home_goals": 2,
+            "id": "oldb:bl1:2026:13",
+            "kickoff": "2026-11-22T12:00:00+00:00",
+            "league": "bl1",
+            "received_at": "2026-11-22T15:00:00+00:00",
+            "source_id": "test"
+          },
+          {
+            "away": "2",
+            "away_goals": 0,
+            "competition_profile": "MEN",
+            "finished_at": "2026-11-22T14:00:00+00:00",
+            "home": "114",
+            "home_goals": 1,
+            "id": "oldb:bl1:2026:14",
+            "kickoff": "2026-11-22T12:00:00+00:00",
+            "league": "bl1",
+            "received_at": "2026-11-22T15:00:00+00:00",
+            "source_id": "test"
+          },
+          {
+            "away": "211",
+            "away_goals": 0,
+            "competition_profile": "MEN",
+            "finished_at": "2026-11-25T14:00:00+00:00",
+            "home": "1",
+            "home_goals": 2,
+            "id": "oldb:bl1:2026:11",
+            "kickoff": "2026-11-25T12:00:00+00:00",
+            "league": "bl1",
+            "received_at": "2026-11-25T15:00:00+00:00",
+            "source_id": "test"
+          },
+          {
+            "away": "2",
+            "away_goals": 2,
+            "competition_profile": "MEN",
+            "finished_at": "2026-11-25T14:00:00+00:00",
+            "home": "112",
+            "home_goals": 1,
+            "id": "oldb:bl1:2026:12",
+            "kickoff": "2026-11-25T12:00:00+00:00",
+            "league": "bl1",
+            "received_at": "2026-11-25T15:00:00+00:00",
+            "source_id": "test"
+          },
+          {
+            "away": "2",
+            "away_goals": 1,
+            "competition_profile": "MEN",
+            "finished_at": "2026-11-28T14:00:00+00:00",
+            "home": "110",
+            "home_goals": 1,
+            "id": "oldb:bl1:2026:10",
+            "kickoff": "2026-11-28T12:00:00+00:00",
+            "league": "bl1",
+            "received_at": "2026-11-28T15:00:00+00:00",
+            "source_id": "test"
+          },
+          {
+            "away": "209",
+            "away_goals": 0,
+            "competition_profile": "MEN",
+            "finished_at": "2026-11-28T14:00:00+00:00",
+            "home": "1",
+            "home_goals": 2,
+            "id": "oldb:bl1:2026:9",
+            "kickoff": "2026-11-28T12:00:00+00:00",
+            "league": "bl1",
+            "received_at": "2026-11-28T15:00:00+00:00",
+            "source_id": "test"
+          },
+          {
+            "away": "207",
+            "away_goals": 0,
+            "competition_profile": "MEN",
+            "finished_at": "2026-12-01T14:00:00+00:00",
+            "home": "1",
+            "home_goals": 2,
+            "id": "oldb:bl1:2026:7",
+            "kickoff": "2026-12-01T12:00:00+00:00",
+            "league": "bl1",
+            "received_at": "2026-12-01T15:00:00+00:00",
+            "source_id": "test"
+          },
+          {
+            "away": "2",
+            "away_goals": 0,
+            "competition_profile": "MEN",
+            "finished_at": "2026-12-01T14:00:00+00:00",
+            "home": "108",
+            "home_goals": 1,
+            "id": "oldb:bl1:2026:8",
+            "kickoff": "2026-12-01T12:00:00+00:00",
+            "league": "bl1",
+            "received_at": "2026-12-01T15:00:00+00:00",
+            "source_id": "test"
+          },
+          {
+            "away": "205",
+            "away_goals": 0,
+            "competition_profile": "MEN",
+            "finished_at": "2026-12-04T14:00:00+00:00",
+            "home": "1",
+            "home_goals": 2,
+            "id": "oldb:bl1:2026:5",
+            "kickoff": "2026-12-04T12:00:00+00:00",
+            "league": "bl1",
+            "received_at": "2026-12-04T15:00:00+00:00",
+            "source_id": "test"
+          },
+          {
+            "away": "2",
+            "away_goals": 2,
+            "competition_profile": "MEN",
+            "finished_at": "2026-12-04T14:00:00+00:00",
+            "home": "106",
+            "home_goals": 1,
+            "id": "oldb:bl1:2026:6",
+            "kickoff": "2026-12-04T12:00:00+00:00",
+            "league": "bl1",
+            "received_at": "2026-12-04T15:00:00+00:00",
+            "source_id": "test"
+          },
+          {
+            "away": "203",
+            "away_goals": 0,
+            "competition_profile": "MEN",
+            "finished_at": "2026-12-07T14:00:00+00:00",
+            "home": "1",
+            "home_goals": 2,
+            "id": "oldb:bl1:2026:3",
+            "kickoff": "2026-12-07T12:00:00+00:00",
+            "league": "bl1",
+            "received_at": "2026-12-07T15:00:00+00:00",
+            "source_id": "test"
+          },
+          {
+            "away": "2",
+            "away_goals": 1,
+            "competition_profile": "MEN",
+            "finished_at": "2026-12-07T14:00:00+00:00",
+            "home": "104",
+            "home_goals": 1,
+            "id": "oldb:bl1:2026:4",
+            "kickoff": "2026-12-07T12:00:00+00:00",
+            "league": "bl1",
+            "received_at": "2026-12-07T15:00:00+00:00",
+            "source_id": "test"
+          },
+          {
+            "away": "201",
+            "away_goals": 0,
+            "competition_profile": "MEN",
+            "finished_at": "2026-12-10T14:00:00+00:00",
+            "home": "1",
+            "home_goals": 2,
+            "id": "oldb:bl1:2026:1",
+            "kickoff": "2026-12-10T12:00:00+00:00",
+            "league": "bl1",
+            "received_at": "2026-12-10T15:00:00+00:00",
+            "source_id": "test"
+          },
+          {
+            "away": "2",
+            "away_goals": 0,
+            "competition_profile": "MEN",
+            "finished_at": "2026-12-10T14:00:00+00:00",
+            "home": "102",
+            "home_goals": 1,
+            "id": "oldb:bl1:2026:2",
+            "kickoff": "2026-12-10T12:00:00+00:00",
+            "league": "bl1",
+            "received_at": "2026-12-10T15:00:00+00:00",
+            "source_id": "test"
+          }
+        ]
+      },
+      "profiles": {
+        "away": {
+          "fixture_ids": [
+            "oldb:bl1:2026:16",
+            "oldb:bl1:2026:14",
+            "oldb:bl1:2026:12",
+            "oldb:bl1:2026:10",
+            "oldb:bl1:2026:8",
+            "oldb:bl1:2026:6",
+            "oldb:bl1:2026:4",
+            "oldb:bl1:2026:2"
+          ],
+          "games": 8,
+          "goals_against": 8,
+          "goals_for": 7,
+          "shrunk_goals_against_per_game": 1.075,
+          "shrunk_goals_for_per_game": 0.9916666666666667,
+          "status": "DESCRIPTIVE",
+          "team": "2"
+        },
+        "home": {
+          "fixture_ids": [
+            "oldb:bl1:2026:15",
+            "oldb:bl1:2026:13",
+            "oldb:bl1:2026:11",
+            "oldb:bl1:2026:9",
+            "oldb:bl1:2026:7",
+            "oldb:bl1:2026:5",
+            "oldb:bl1:2026:3",
+            "oldb:bl1:2026:1"
+          ],
+          "games": 8,
+          "goals_against": 0,
+          "goals_for": 16,
+          "shrunk_goals_against_per_game": 0.4083333333333334,
+          "shrunk_goals_for_per_game": 1.7416666666666665,
+          "status": "DESCRIPTIVE",
+          "team": "1"
+        },
+        "prior_donor_games": 0,
+        "prior_games": 4.0,
+        "prior_mean": 1.225
+      },
+      "r0_report_hash": "007e5adf342698ef08238d3b372da99b4980a47e7a0669454deb917a43d9821a",
+      "schema": "genesis-world-v1",
+      "scope": "OFFLINE_RESEARCH_ONLY",
+      "simulation": {
+        "1x2_counts": {
+          "AWAY": 163,
+          "DRAW": 289,
+          "HOME": 548
+        },
+        "calibration": "UNCALIBRATED",
+        "draws": 1000,
+        "method": "INDEPENDENT_POISSON_SHRUNK_SCORES",
+        "rates": {
+          "away": 0.7000000000000001,
+          "home": 1.4083333333333332
+        },
+        "score_counts": [
+          {
+            "away": 0,
+            "count": 135,
+            "home": 0
+          },
+          {
+            "away": 1,
+            "count": 73,
+            "home": 0
+          },
+          {
+            "away": 2,
+            "count": 27,
+            "home": 0
+          },
+          {
+            "away": 3,
+            "count": 7,
+            "home": 0
+          },
+          {
+            "away": 4,
+            "count": 1,
+            "home": 0
+          },
+          {
+            "away": 0,
+            "count": 176,
+            "home": 1
+          },
+          {
+            "away": 1,
+            "count": 120,
+            "home": 1
+          },
+          {
+            "away": 2,
+            "count": 36,
+            "home": 1
+          },
+          {
+            "away": 3,
+            "count": 12,
+            "home": 1
+          },
+          {
+            "away": 4,
+            "count": 2,
+            "home": 1
+          },
+          {
+            "away": 0,
+            "count": 128,
+            "home": 2
+          },
+          {
+            "away": 1,
+            "count": 87,
+            "home": 2
+          },
+          {
+            "away": 2,
+            "count": 33,
+            "home": 2
+          },
+          {
+            "away": 3,
+            "count": 4,
+            "home": 2
+          },
+          {
+            "away": 0,
+            "count": 43,
+            "home": 3
+          },
+          {
+            "away": 1,
+            "count": 44,
+            "home": 3
+          },
+          {
+            "away": 2,
+            "count": 16,
+            "home": 3
+          },
+          {
+            "away": 3,
+            "count": 1,
+            "home": 3
+          },
+          {
+            "away": 4,
+            "count": 1,
+            "home": 3
+          },
+          {
+            "away": 0,
+            "count": 20,
+            "home": 4
+          },
+          {
+            "away": 1,
+            "count": 17,
+            "home": 4
+          },
+          {
+            "away": 2,
+            "count": 5,
+            "home": 4
+          },
+          {
+            "away": 0,
+            "count": 8,
+            "home": 5
+          },
+          {
+            "away": 1,
+            "count": 1,
+            "home": 5
+          },
+          {
+            "away": 2,
+            "count": 1,
+            "home": 5
+          },
+          {
+            "away": 0,
+            "count": 1,
+            "home": 7
+          },
+          {
+            "away": 1,
+            "count": 1,
+            "home": 7
+          }
+        ],
+        "score_tail_bound": 1.1102230246251565e-16,
+        "seed": 0
+      },
+      "snapshot_hash": "987ca7081fa33b187a62e6c4d4b27c0862dbc1f65be1fe7d6c0bbc42486398a5",
+      "source_rights_verified": false,
+      "status": "SCENARIO_ONLY",
+      "synthetic": true
+    },
+    "world_provenance": {
+      "relation": "SAME_R0_REPORT",
+      "world_r0_report_hash": "007e5adf342698ef08238d3b372da99b4980a47e7a0669454deb917a43d9821a"
+    }
+  },
+  "limitations": [
+    "Synthetic derived archive; no external receipt authentication",
+    "Modules do not override baseline or Council roles",
+    "No Android or scheduler integration"
+  ],
+  "match_id": "oldb:bl1:2026:999",
+  "memory": {
+    "away": {
+      "as_of": "2026-12-13T12:00:00+00:00",
+      "attribution": "Synthetic fixture; no real provider data",
+      "away": {
+        "draws": 3,
+        "fixture_ids": [
+          "oldb:bl1:2026:16",
+          "oldb:bl1:2026:14",
+          "oldb:bl1:2026:12",
+          "oldb:bl1:2026:10",
+          "oldb:bl1:2026:8",
+          "oldb:bl1:2026:6",
+          "oldb:bl1:2026:4",
+          "oldb:bl1:2026:2"
+        ],
+        "goal_difference_per_game": -0.125,
+        "goals_against": 8,
+        "goals_against_per_game": 1.0,
+        "goals_for": 7,
+        "goals_for_per_game": 0.875,
+        "losses": 3,
+        "matches": 8,
+        "points_per_game": 1.125,
+        "wins": 2
+      },
+      "coach_context": {
+        "at_recent_window_start": {
+          "reason": "NO_PERSONNEL_DB",
+          "status": "UNKNOWN"
+        },
+        "causal_effect": null,
+        "comparison": "UNKNOWN",
+        "current": {
+          "reason": "NO_PERSONNEL_DB",
+          "status": "UNKNOWN"
+        }
+      },
+      "corroborated": false,
+      "home": {
+        "draws": 0,
+        "fixture_ids": [],
+        "goal_difference_per_game": null,
+        "goals_against_per_game": null,
+        "goals_for_per_game": null,
+        "losses": 0,
+        "matches": 0,
+        "points_per_game": null,
+        "wins": 0
+      },
+      "limitations": [
+        "Incomplete single-source archive; no authentication of clock or source.",
+        "Raw form is opponent-unadjusted, not a rating or forecast.",
+        "Coach observations do not establish appointment dates or causal effects.",
+        "Mode is caller declaration; use isolated synthetic databases."
+      ],
+      "monetary_permission": false,
+      "observations": [
+        {
+          "ga": 1,
+          "gf": 1,
+          "id": "oldb:bl1:2026:16",
+          "kickoff": "2026-11-19T12:00:00.000000Z",
+          "receipt_sha": "592ee47035695ca295dcf05a73c386f41214e5a2e8516545f6af7e6864b1dcb5",
+          "season": 2026,
+          "venue": "away"
+        },
+        {
+          "ga": 1,
+          "gf": 0,
+          "id": "oldb:bl1:2026:14",
+          "kickoff": "2026-11-22T12:00:00.000000Z",
+          "receipt_sha": "06539454a31bcfacce1692aeffb0c454519ddc1586482e80291f0616a9622f92",
+          "season": 2026,
+          "venue": "away"
+        },
+        {
+          "ga": 1,
+          "gf": 2,
+          "id": "oldb:bl1:2026:12",
+          "kickoff": "2026-11-25T12:00:00.000000Z",
+          "receipt_sha": "db0ffc307dfe8e7e1229185c50491373f1ebac4420688bd8548672f3171235ef",
+          "season": 2026,
+          "venue": "away"
+        },
+        {
+          "ga": 1,
+          "gf": 1,
+          "id": "oldb:bl1:2026:10",
+          "kickoff": "2026-11-28T12:00:00.000000Z",
+          "receipt_sha": "52e36621deece3703e56e0140b89011da4d57721b08a37dd821abfe8b0757f89",
+          "season": 2026,
+          "venue": "away"
+        },
+        {
+          "ga": 1,
+          "gf": 0,
+          "id": "oldb:bl1:2026:8",
+          "kickoff": "2026-12-01T12:00:00.000000Z",
+          "receipt_sha": "7b3332e91f00683270c0b0c2e33180ae6a2beedabdd504293ac8f8e309555231",
+          "season": 2026,
+          "venue": "away"
+        },
+        {
+          "ga": 1,
+          "gf": 2,
+          "id": "oldb:bl1:2026:6",
+          "kickoff": "2026-12-04T12:00:00.000000Z",
+          "receipt_sha": "b317d5c2146cb15f93e4671185906aef209906133a892cad8bce02e5c8ce730e",
+          "season": 2026,
+          "venue": "away"
+        },
+        {
+          "ga": 1,
+          "gf": 1,
+          "id": "oldb:bl1:2026:4",
+          "kickoff": "2026-12-07T12:00:00.000000Z",
+          "receipt_sha": "fb4ce89096e5bcebded572c692cbd33ac0f9298733d01f8150d829202211d2bc",
+          "season": 2026,
+          "venue": "away"
+        },
+        {
+          "ga": 1,
+          "gf": 0,
+          "id": "oldb:bl1:2026:2",
+          "kickoff": "2026-12-10T12:00:00.000000Z",
+          "receipt_sha": "b41348b60a9cf2fbe0a748264bfc755a05a4e56df9a0609a326d89185f70657d",
+          "season": 2026,
+          "venue": "away"
+        }
+      ],
+      "overall": {
+        "draws": 3,
+        "fixture_ids": [
+          "oldb:bl1:2026:16",
+          "oldb:bl1:2026:14",
+          "oldb:bl1:2026:12",
+          "oldb:bl1:2026:10",
+          "oldb:bl1:2026:8",
+          "oldb:bl1:2026:6",
+          "oldb:bl1:2026:4",
+          "oldb:bl1:2026:2"
+        ],
+        "goal_difference_per_game": -0.125,
+        "goals_against": 8,
+        "goals_against_per_game": 1.0,
+        "goals_for": 7,
+        "goals_for_per_game": 0.875,
+        "losses": 3,
+        "matches": 8,
+        "points_per_game": 1.125,
+        "wins": 2
+      },
+      "previous_five": {
+        "draws": 1,
+        "fixture_ids": [
+          "oldb:bl1:2026:16",
+          "oldb:bl1:2026:14",
+          "oldb:bl1:2026:12"
+        ],
+        "goal_difference_per_game": 0.0,
+        "goals_against": 3,
+        "goals_against_per_game": 1.0,
+        "goals_for": 3,
+        "goals_for_per_game": 1.0,
+        "losses": 1,
+        "matches": 3,
+        "points_per_game": 1.3333333333333333,
+        "wins": 1
+      },
+      "recency": {
+        "days_since_last_match": 3.0,
+        "effective_matches": 7.804242990364013,
+        "goal_difference_per_game": -0.1407065941662087,
+        "half_life_days": 30,
+        "points_per_game": 1.1075038806053301
+      },
+      "recent_five": {
+        "draws": 2,
+        "fixture_ids": [
+          "oldb:bl1:2026:10",
+          "oldb:bl1:2026:8",
+          "oldb:bl1:2026:6",
+          "oldb:bl1:2026:4",
+          "oldb:bl1:2026:2"
+        ],
+        "goal_difference_per_game": -0.2,
+        "goals_against": 5,
+        "goals_against_per_game": 1.0,
+        "goals_for": 4,
+        "goals_for_per_game": 0.8,
+        "losses": 2,
+        "matches": 5,
+        "points_per_game": 1.0,
+        "wins": 1
+      },
+      "report_hash": "0c0102c21bb859b1294dd2f47dbfcb5eb98bf88948ee56e8552da92579e96826",
+      "schema": "genesis-memory-2-lab-v1",
+      "scope": "DESCRIPTIVE_RESEARCH_ONLY",
+      "season": 2026,
+      "source_authenticated": false,
+      "source_rights_verified": false,
+      "sources": {
+        "06539454a31bcfacce1692aeffb0c454519ddc1586482e80291f0616a9622f92": {
+          "available_at": "2026-11-22T15:00:00.000000Z",
+          "observed_at": "2026-11-22T14:00:00.000000Z",
+          "sha256": "06539454a31bcfacce1692aeffb0c454519ddc1586482e80291f0616a9622f92",
+          "url": "https://api.openligadb.de/getmatchdata/bl1/2026"
+        },
+        "52e36621deece3703e56e0140b89011da4d57721b08a37dd821abfe8b0757f89": {
+          "available_at": "2026-11-28T15:00:00.000000Z",
+          "observed_at": "2026-11-28T14:00:00.000000Z",
+          "sha256": "52e36621deece3703e56e0140b89011da4d57721b08a37dd821abfe8b0757f89",
+          "url": "https://api.openligadb.de/getmatchdata/bl1/2026"
+        },
+        "592ee47035695ca295dcf05a73c386f41214e5a2e8516545f6af7e6864b1dcb5": {
+          "available_at": "2026-11-19T15:00:00.000000Z",
+          "observed_at": "2026-11-19T14:00:00.000000Z",
+          "sha256": "592ee47035695ca295dcf05a73c386f41214e5a2e8516545f6af7e6864b1dcb5",
+          "url": "https://api.openligadb.de/getmatchdata/bl1/2026"
+        },
+        "7b3332e91f00683270c0b0c2e33180ae6a2beedabdd504293ac8f8e309555231": {
+          "available_at": "2026-12-01T15:00:00.000000Z",
+          "observed_at": "2026-12-01T14:00:00.000000Z",
+          "sha256": "7b3332e91f00683270c0b0c2e33180ae6a2beedabdd504293ac8f8e309555231",
+          "url": "https://api.openligadb.de/getmatchdata/bl1/2026"
+        },
+        "b317d5c2146cb15f93e4671185906aef209906133a892cad8bce02e5c8ce730e": {
+          "available_at": "2026-12-04T15:00:00.000000Z",
+          "observed_at": "2026-12-04T14:00:00.000000Z",
+          "sha256": "b317d5c2146cb15f93e4671185906aef209906133a892cad8bce02e5c8ce730e",
+          "url": "https://api.openligadb.de/getmatchdata/bl1/2026"
+        },
+        "b41348b60a9cf2fbe0a748264bfc755a05a4e56df9a0609a326d89185f70657d": {
+          "available_at": "2026-12-10T15:00:00.000000Z",
+          "observed_at": "2026-12-10T14:00:00.000000Z",
+          "sha256": "b41348b60a9cf2fbe0a748264bfc755a05a4e56df9a0609a326d89185f70657d",
+          "url": "https://api.openligadb.de/getmatchdata/bl1/2026"
+        },
+        "db0ffc307dfe8e7e1229185c50491373f1ebac4420688bd8548672f3171235ef": {
+          "available_at": "2026-11-25T15:00:00.000000Z",
+          "observed_at": "2026-11-25T14:00:00.000000Z",
+          "sha256": "db0ffc307dfe8e7e1229185c50491373f1ebac4420688bd8548672f3171235ef",
+          "url": "https://api.openligadb.de/getmatchdata/bl1/2026"
+        },
+        "fb4ce89096e5bcebded572c692cbd33ac0f9298733d01f8150d829202211d2bc": {
+          "available_at": "2026-12-07T15:00:00.000000Z",
+          "observed_at": "2026-12-07T14:00:00.000000Z",
+          "sha256": "fb4ce89096e5bcebded572c692cbd33ac0f9298733d01f8150d829202211d2bc",
+          "url": "https://api.openligadb.de/getmatchdata/bl1/2026"
+        }
+      },
+      "synthetic": true,
+      "team": "2",
+      "training_eligible": false,
+      "trend": {
+        "delta": null,
+        "status": "INSUFFICIENT_HISTORY"
+      }
+    },
+    "home": {
+      "as_of": "2026-12-13T12:00:00+00:00",
+      "attribution": "Synthetic fixture; no real provider data",
+      "away": {
+        "draws": 0,
+        "fixture_ids": [],
+        "goal_difference_per_game": null,
+        "goals_against_per_game": null,
+        "goals_for_per_game": null,
+        "losses": 0,
+        "matches": 0,
+        "points_per_game": null,
+        "wins": 0
+      },
+      "coach_context": {
+        "at_recent_window_start": {
+          "reason": "NO_PERSONNEL_DB",
+          "status": "UNKNOWN"
+        },
+        "causal_effect": null,
+        "comparison": "UNKNOWN",
+        "current": {
+          "reason": "NO_PERSONNEL_DB",
+          "status": "UNKNOWN"
+        }
+      },
+      "corroborated": false,
+      "home": {
+        "draws": 0,
+        "fixture_ids": [
+          "oldb:bl1:2026:15",
+          "oldb:bl1:2026:13",
+          "oldb:bl1:2026:11",
+          "oldb:bl1:2026:9",
+          "oldb:bl1:2026:7",
+          "oldb:bl1:2026:5",
+          "oldb:bl1:2026:3",
+          "oldb:bl1:2026:1"
+        ],
+        "goal_difference_per_game": 2.0,
+        "goals_against": 0,
+        "goals_against_per_game": 0.0,
+        "goals_for": 16,
+        "goals_for_per_game": 2.0,
+        "losses": 0,
+        "matches": 8,
+        "points_per_game": 3.0,
+        "wins": 8
+      },
+      "limitations": [
+        "Incomplete single-source archive; no authentication of clock or source.",
+        "Raw form is opponent-unadjusted, not a rating or forecast.",
+        "Coach observations do not establish appointment dates or causal effects.",
+        "Mode is caller declaration; use isolated synthetic databases."
+      ],
+      "monetary_permission": false,
+      "observations": [
+        {
+          "ga": 0,
+          "gf": 2,
+          "id": "oldb:bl1:2026:15",
+          "kickoff": "2026-11-19T12:00:00.000000Z",
+          "receipt_sha": "fc22fe2d386b572db64db41f65b47cd5f424dc3cdcf4d574150ebed01db60211",
+          "season": 2026,
+          "venue": "home"
+        },
+        {
+          "ga": 0,
+          "gf": 2,
+          "id": "oldb:bl1:2026:13",
+          "kickoff": "2026-11-22T12:00:00.000000Z",
+          "receipt_sha": "9a8582dd6a7951afd66d637757e51ea42163a6e358da2586137c6421421c5542",
+          "season": 2026,
+          "venue": "home"
+        },
+        {
+          "ga": 0,
+          "gf": 2,
+          "id": "oldb:bl1:2026:11",
+          "kickoff": "2026-11-25T12:00:00.000000Z",
+          "receipt_sha": "a39f95e7aa73e74f1b8d278d59e63e206ab03938015022926dd74875d5c56010",
+          "season": 2026,
+          "venue": "home"
+        },
+        {
+          "ga": 0,
+          "gf": 2,
+          "id": "oldb:bl1:2026:9",
+          "kickoff": "2026-11-28T12:00:00.000000Z",
+          "receipt_sha": "3f22b4d6a26e2aa626aca6f18f733366d8ce9240047490cbb0673ea31281cf74",
+          "season": 2026,
+          "venue": "home"
+        },
+        {
+          "ga": 0,
+          "gf": 2,
+          "id": "oldb:bl1:2026:7",
+          "kickoff": "2026-12-01T12:00:00.000000Z",
+          "receipt_sha": "21d29d8c62a653414fb75974881a255e9acc9b78fa1e6c24f7f76a4153e9792b",
+          "season": 2026,
+          "venue": "home"
+        },
+        {
+          "ga": 0,
+          "gf": 2,
+          "id": "oldb:bl1:2026:5",
+          "kickoff": "2026-12-04T12:00:00.000000Z",
+          "receipt_sha": "f6c065d3e829c9d75304db061c1261a2c8fa6776529ccf752864ca411d0316dd",
+          "season": 2026,
+          "venue": "home"
+        },
+        {
+          "ga": 0,
+          "gf": 2,
+          "id": "oldb:bl1:2026:3",
+          "kickoff": "2026-12-07T12:00:00.000000Z",
+          "receipt_sha": "0de96b41c6b3122aeb485fd644e99228c117eb9664103a03d59865204299ba96",
+          "season": 2026,
+          "venue": "home"
+        },
+        {
+          "ga": 0,
+          "gf": 2,
+          "id": "oldb:bl1:2026:1",
+          "kickoff": "2026-12-10T12:00:00.000000Z",
+          "receipt_sha": "b9709d9d7bc023ab1258cde36c03830e43810b5bb406572c1404bf93c2eb6916",
+          "season": 2026,
+          "venue": "home"
+        }
+      ],
+      "overall": {
+        "draws": 0,
+        "fixture_ids": [
+          "oldb:bl1:2026:15",
+          "oldb:bl1:2026:13",
+          "oldb:bl1:2026:11",
+          "oldb:bl1:2026:9",
+          "oldb:bl1:2026:7",
+          "oldb:bl1:2026:5",
+          "oldb:bl1:2026:3",
+          "oldb:bl1:2026:1"
+        ],
+        "goal_difference_per_game": 2.0,
+        "goals_against": 0,
+        "goals_against_per_game": 0.0,
+        "goals_for": 16,
+        "goals_for_per_game": 2.0,
+        "losses": 0,
+        "matches": 8,
+        "points_per_game": 3.0,
+        "wins": 8
+      },
+      "previous_five": {
+        "draws": 0,
+        "fixture_ids": [
+          "oldb:bl1:2026:15",
+          "oldb:bl1:2026:13",
+          "oldb:bl1:2026:11"
+        ],
+        "goal_difference_per_game": 2.0,
+        "goals_against": 0,
+        "goals_against_per_game": 0.0,
+        "goals_for": 6,
+        "goals_for_per_game": 2.0,
+        "losses": 0,
+        "matches": 3,
+        "points_per_game": 3.0,
+        "wins": 3
+      },
+      "recency": {
+        "days_since_last_match": 3.0,
+        "effective_matches": 7.804242990364013,
+        "goal_difference_per_game": 2.0,
+        "half_life_days": 30,
+        "points_per_game": 2.9999999999999996
+      },
+      "recent_five": {
+        "draws": 0,
+        "fixture_ids": [
+          "oldb:bl1:2026:9",
+          "oldb:bl1:2026:7",
+          "oldb:bl1:2026:5",
+          "oldb:bl1:2026:3",
+          "oldb:bl1:2026:1"
+        ],
+        "goal_difference_per_game": 2.0,
+        "goals_against": 0,
+        "goals_against_per_game": 0.0,
+        "goals_for": 10,
+        "goals_for_per_game": 2.0,
+        "losses": 0,
+        "matches": 5,
+        "points_per_game": 3.0,
+        "wins": 5
+      },
+      "report_hash": "659565d49fe7f25f3fbb53f971ad35cd765feb7695d2e354bfddfc9e78dce129",
+      "schema": "genesis-memory-2-lab-v1",
+      "scope": "DESCRIPTIVE_RESEARCH_ONLY",
+      "season": 2026,
+      "source_authenticated": false,
+      "source_rights_verified": false,
+      "sources": {
+        "0de96b41c6b3122aeb485fd644e99228c117eb9664103a03d59865204299ba96": {
+          "available_at": "2026-12-07T15:00:00.000000Z",
+          "observed_at": "2026-12-07T14:00:00.000000Z",
+          "sha256": "0de96b41c6b3122aeb485fd644e99228c117eb9664103a03d59865204299ba96",
+          "url": "https://api.openligadb.de/getmatchdata/bl1/2026"
+        },
+        "21d29d8c62a653414fb75974881a255e9acc9b78fa1e6c24f7f76a4153e9792b": {
+          "available_at": "2026-12-01T15:00:00.000000Z",
+          "observed_at": "2026-12-01T14:00:00.000000Z",
+          "sha256": "21d29d8c62a653414fb75974881a255e9acc9b78fa1e6c24f7f76a4153e9792b",
+          "url": "https://api.openligadb.de/getmatchdata/bl1/2026"
+        },
+        "3f22b4d6a26e2aa626aca6f18f733366d8ce9240047490cbb0673ea31281cf74": {
+          "available_at": "2026-11-28T15:00:00.000000Z",
+          "observed_at": "2026-11-28T14:00:00.000000Z",
+          "sha256": "3f22b4d6a26e2aa626aca6f18f733366d8ce9240047490cbb0673ea31281cf74",
+          "url": "https://api.openligadb.de/getmatchdata/bl1/2026"
+        },
+        "9a8582dd6a7951afd66d637757e51ea42163a6e358da2586137c6421421c5542": {
+          "available_at": "2026-11-22T15:00:00.000000Z",
+          "observed_at": "2026-11-22T14:00:00.000000Z",
+          "sha256": "9a8582dd6a7951afd66d637757e51ea42163a6e358da2586137c6421421c5542",
+          "url": "https://api.openligadb.de/getmatchdata/bl1/2026"
+        },
+        "a39f95e7aa73e74f1b8d278d59e63e206ab03938015022926dd74875d5c56010": {
+          "available_at": "2026-11-25T15:00:00.000000Z",
+          "observed_at": "2026-11-25T14:00:00.000000Z",
+          "sha256": "a39f95e7aa73e74f1b8d278d59e63e206ab03938015022926dd74875d5c56010",
+          "url": "https://api.openligadb.de/getmatchdata/bl1/2026"
+        },
+        "b9709d9d7bc023ab1258cde36c03830e43810b5bb406572c1404bf93c2eb6916": {
+          "available_at": "2026-12-10T15:00:00.000000Z",
+          "observed_at": "2026-12-10T14:00:00.000000Z",
+          "sha256": "b9709d9d7bc023ab1258cde36c03830e43810b5bb406572c1404bf93c2eb6916",
+          "url": "https://api.openligadb.de/getmatchdata/bl1/2026"
+        },
+        "f6c065d3e829c9d75304db061c1261a2c8fa6776529ccf752864ca411d0316dd": {
+          "available_at": "2026-12-04T15:00:00.000000Z",
+          "observed_at": "2026-12-04T14:00:00.000000Z",
+          "sha256": "f6c065d3e829c9d75304db061c1261a2c8fa6776529ccf752864ca411d0316dd",
+          "url": "https://api.openligadb.de/getmatchdata/bl1/2026"
+        },
+        "fc22fe2d386b572db64db41f65b47cd5f424dc3cdcf4d574150ebed01db60211": {
+          "available_at": "2026-11-19T15:00:00.000000Z",
+          "observed_at": "2026-11-19T14:00:00.000000Z",
+          "sha256": "fc22fe2d386b572db64db41f65b47cd5f424dc3cdcf4d574150ebed01db60211",
+          "url": "https://api.openligadb.de/getmatchdata/bl1/2026"
+        }
+      },
+      "synthetic": true,
+      "team": "1",
+      "training_eligible": false,
+      "trend": {
+        "delta": null,
+        "status": "INSUFFICIENT_HISTORY"
+      }
+    }
+  },
+  "model_update_permitted": false,
+  "monetary_permission": false,
+  "probability_update_permitted": false,
+  "report_hash": "15fb975a777c54b5815066f012ceaf88c6e8f6919af1b95d11052b3f305580c5",
+  "schema": "genesis-intelligence-integration-lab-v1",
+  "scope": "OFFLINE_SYNTHETIC_ONLY",
+  "simulation": {
+    "as_of": "2026-12-13T12:00:00+00:00",
+    "calibration": "UNCALIBRATED",
+    "issues": [
+      "MISSING_AWAY_TEAM",
+      "MISSING_COACH",
+      "MISSING_FORMAT",
+      "MISSING_HOME_TEAM",
+      "MISSING_INJURIES",
+      "MISSING_LINEUP",
+      "MISSING_ROTATION",
+      "MISSING_TACTICS"
+    ],
+    "match_id": "oldb:bl1:2026:999",
+    "method": "BASELINE_FT_MASS_CONDITIONAL_IID_GOAL_HALF_ASSIGNMENT",
+    "model_code_hash": "bdb154a9ea169a1a7b9b719df0d90a1cc7126f9978bc66e7195a4e83d8edefee",
+    "monetary_permission": false,
+    "policy_hash": "5d92a9c98c13df0d313b8ef9f59605e93482b2eeb7f31f91f5031969871becd9",
+    "r0_report_hash": "007e5adf342698ef08238d3b372da99b4980a47e7a0669454deb917a43d9821a",
+    "report_hash": "1d4a17af001b6f2207f7532e3f255d2ef8153ce02a7c1f7de080c4a93dc3e890",
+    "schema": "genesis-match-simulator-lab-v1",
+    "scope": "SYNTHETIC_OFFLINE_RESEARCH_ONLY",
+    "simulation": {
+      "exact": {
+        "events": {
+          "AWAY_TRAILING_HT_WIN_FT": 0.0019916482145614527,
+          "AWAY_WIN": 0.06028193976454441,
+          "BTTS": 0.2573669473311583,
+          "DRAW": 0.18620638727567843,
+          "GOALS_IN_BOTH_HALVES": 0.4622458169007212,
+          "HOME_TRAILING_HT_WIN_FT": 0.014086963807500314,
+          "HOME_WIN": 0.7535116729597607,
+          "HT_DRAW": 0.37767113886471776,
+          "OVER_2_5": 0.3981614784480992,
+          "SCORELESS_FT": 0.10247257565683858,
+          "SCORELESS_HT": 0.320113379378055
+        },
+        "ht_ft": {
+          "AWAY": {
+            "AWAY": 0.03247677566996805,
+            "DRAW": 0.021785449072153438,
+            "HOME": 0.014086963807500314
+          },
+          "DRAW": {
+            "AWAY": 0.025813515880015115,
+            "DRAW": 0.14263548913137272,
+            "HOME": 0.2092221338533293
+          },
+          "HOME": {
+            "AWAY": 0.0019916482145614527,
+            "DRAW": 0.021785449072153438,
+            "HOME": 0.5302025752989347
+          }
+        }
+      },
+      "mc_interval_meaning": "POINTWISE_SAMPLING_ERROR_ONLY_NOT_FORECAST_UNCERTAINTY",
+      "monte_carlo": {
+        "draws": 1000,
+        "events": {
+          "AWAY_TRAILING_HT_WIN_FT": {
+            "count": 2,
+            "frequency": 0.002,
+            "mc_wilson95": [
+              0.000548632102457155,
+              0.007262958889587807
+            ]
+          },
+          "AWAY_WIN": {
+            "count": 59,
+            "frequency": 0.059,
+            "mc_wilson95": [
+              0.04601408784574914,
+              0.07536123670744732
+            ]
+          },
+          "BTTS": {
+            "count": 247,
+            "frequency": 0.247,
+            "mc_wilson95": [
+              0.22127164907443478,
+              0.27466476161027886
+            ]
+          },
+          "DRAW": {
+            "count": 199,
+            "frequency": 0.199,
+            "mc_wilson95": [
+              0.17542679438654374,
+              0.2248769985624634
+            ]
+          },
+          "GOALS_IN_BOTH_HALVES": {
+            "count": 467,
+            "frequency": 0.467,
+            "mc_wilson95": [
+              0.4362625046284455,
+              0.4979900706782564
+            ]
+          },
+          "HOME_TRAILING_HT_WIN_FT": {
+            "count": 13,
+            "frequency": 0.013,
+            "mc_wilson95": [
+              0.0076127471221297755,
+              0.022114652101014598
+            ]
+          },
+          "HOME_WIN": {
+            "count": 742,
+            "frequency": 0.742,
+            "mc_wilson95": [
+              0.7139913530592009,
+              0.7681564280249861
+            ]
+          },
+          "HT_DRAW": {
+            "count": 369,
+            "frequency": 0.369,
+            "mc_wilson95": [
+              0.3396466328702678,
+              0.3993560145593666
+            ]
+          },
+          "OVER_2_5": {
+            "count": 405,
+            "frequency": 0.405,
+            "mc_wilson95": [
+              0.3749938490885732,
+              0.43573326164284115
+            ]
+          },
+          "SCORELESS_FT": {
+            "count": 119,
+            "frequency": 0.119,
+            "mc_wilson95": [
+              0.10037486818688018,
+              0.14054122853594941
+            ]
+          },
+          "SCORELESS_HT": {
+            "count": 320,
+            "frequency": 0.32,
+            "mc_wilson95": [
+              0.2918235055211273,
+              0.3495541779699734
+            ]
+          }
+        },
+        "score_counts": [
+          {
+            "away": 0,
+            "count": 119,
+            "home": 0
+          },
+          {
+            "away": 1,
+            "count": 39,
+            "home": 0
+          },
+          {
+            "away": 2,
+            "count": 4,
+            "home": 0
+          },
+          {
+            "away": 3,
+            "count": 2,
+            "home": 0
+          },
+          {
+            "away": 0,
+            "count": 179,
+            "home": 1
+          },
+          {
+            "away": 1,
+            "count": 70,
+            "home": 1
+          },
+          {
+            "away": 2,
+            "count": 11,
+            "home": 1
+          },
+          {
+            "away": 3,
+            "count": 2,
+            "home": 1
+          },
+          {
+            "away": 0,
+            "count": 184,
+            "home": 2
+          },
+          {
+            "away": 1,
+            "count": 67,
+            "home": 2
+          },
+          {
+            "away": 2,
+            "count": 9,
+            "home": 2
+          },
+          {
+            "away": 3,
+            "count": 1,
+            "home": 2
+          },
+          {
+            "away": 0,
+            "count": 126,
+            "home": 3
+          },
+          {
+            "away": 1,
+            "count": 48,
+            "home": 3
+          },
+          {
+            "away": 2,
+            "count": 6,
+            "home": 3
+          },
+          {
+            "away": 3,
+            "count": 1,
+            "home": 3
+          },
+          {
+            "away": 0,
+            "count": 56,
+            "home": 4
+          },
+          {
+            "away": 1,
+            "count": 16,
+            "home": 4
+          },
+          {
+            "away": 2,
+            "count": 3,
+            "home": 4
+          },
+          {
+            "away": 0,
+            "count": 31,
+            "home": 5
+          },
+          {
+            "away": 1,
+            "count": 7,
+            "home": 5
+          },
+          {
+            "away": 2,
+            "count": 1,
+            "home": 5
+          },
+          {
+            "away": 0,
+            "count": 9,
+            "home": 6
+          },
+          {
+            "away": 1,
+            "count": 3,
+            "home": 6
+          },
+          {
+            "away": 0,
+            "count": 4,
+            "home": 7
+          },
+          {
+            "away": 1,
+            "count": 2,
+            "home": 7
+          }
+        ],
+        "seed": 212
+      },
+      "rate_stress_bounds": {
+        "AWAY_TRAILING_HT_WIN_FT": [
+          0.0012929091651912824,
+          0.002844383874636968
+        ],
+        "AWAY_WIN": [
+          0.039253156578923615,
+          0.0893185021411114
+        ],
+        "BTTS": [
+          0.2115255054425975,
+          0.30102197581900225
+        ],
+        "DRAW": [
+          0.14561628624558925,
+          0.23253115800116
+        ],
+        "GOALS_IN_BOTH_HALVES": [
+          0.38469870592231414,
+          0.5331399116807077
+        ],
+        "HOME_TRAILING_HT_WIN_FT": [
+          0.011025018568058499,
+          0.016936375021568424
+        ],
+        "HOME_WIN": [
+          0.6781503398577099,
+          0.8151305571754769
+        ],
+        "HT_DRAW": [
+          0.3347662349565123,
+          0.42850953146703114
+        ],
+        "OVER_2_5": [
+          0.30612458108945806,
+          0.48655068532491563
+        ],
+        "SCORELESS_FT": [
+          0.07281130252355796,
+          0.14421701573528437
+        ],
+        "SCORELESS_HT": [
+          0.2698356954214134,
+          0.37975915490648054
+        ]
+      },
+      "rate_stress_method": "EXISTING_POLICY_VARIANTS_NOT_CONFIDENCE_INTERVAL",
+      "rates": {
+        "away": 0.3589979631064512,
+        "home": 1.9191621076637604
+      },
+      "score_tail_bound": 0.0,
+      "team_games": [
+        8,
+        8
+      ],
+      "used_history": [
+        "oldb:bl1:2026:15",
+        "oldb:bl1:2026:16",
+        "oldb:bl1:2026:13",
+        "oldb:bl1:2026:14",
+        "oldb:bl1:2026:11",
+        "oldb:bl1:2026:12",
+        "oldb:bl1:2026:10",
+        "oldb:bl1:2026:9",
+        "oldb:bl1:2026:7",
+        "oldb:bl1:2026:8",
+        "oldb:bl1:2026:5",
+        "oldb:bl1:2026:6",
+        "oldb:bl1:2026:3",
+        "oldb:bl1:2026:4",
+        "oldb:bl1:2026:1",
+        "oldb:bl1:2026:2"
+      ]
+    },
+    "source_rights_verified": false,
+    "status": "SCENARIO_ONLY",
+    "synthetic": true,
+    "timing_assumption": "EQUAL_HALVES; NO SCORE_STATE, PLAYER, TACTICAL OR STOPPAGE_EFFECTS"
+  },
+  "source_rights_verified": false,
+  "status": "RESEARCH_ONLY",
+  "synthetic": true,
+  "tactical": {
+    "as_of": "2026-12-13T12:00:00+00:00",
+    "away": {
+      "fixtures": [
+        {
+          "id": "oldb:bl1:2026:2",
+          "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "oldb:bl1:2026:4",
+          "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "oldb:bl1:2026:6",
+          "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "oldb:bl1:2026:8",
+          "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "oldb:bl1:2026:10",
+          "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "oldb:bl1:2026:12",
+          "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "oldb:bl1:2026:14",
+          "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "oldb:bl1:2026:16",
+          "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "games": 8,
+      "metrics": {
+        "corners": {
+          "against_mean": 7.0,
+          "coverage": 1.0,
+          "for_mean": 3.0,
+          "n": 8,
+          "status": "DESCRIPTIVE"
+        },
+        "fouls": {
+          "against_mean": 10.0,
+          "coverage": 1.0,
+          "for_mean": 14.0,
+          "n": 8,
+          "status": "DESCRIPTIVE"
+        },
+        "possession_pct": {
+          "against_mean": 60.0,
+          "coverage": 1.0,
+          "for_mean": 40.0,
+          "n": 8,
+          "status": "DESCRIPTIVE"
+        },
+        "shots": {
+          "against_mean": 15.0,
+          "coverage": 1.0,
+          "for_mean": 8.0,
+          "n": 8,
+          "status": "DESCRIPTIVE"
+        },
+        "shots_on_target": {
+          "against_mean": 6.0,
+          "coverage": 1.0,
+          "for_mean": 3.0,
+          "n": 8,
+          "status": "DESCRIPTIVE"
+        }
+      },
+      "team": "2",
+      "venue": "away"
+    },
+    "comparison": {
+      "corners": {
+        "away_for_vs_home_against": [
+          3.0,
+          3.0
+        ],
+        "home_for_vs_away_against": [
+          7.0,
+          7.0
+        ],
+        "status": "DESCRIPTIVE"
+      },
+      "fouls": {
+        "away_for_vs_home_against": [
+          14.0,
+          14.0
+        ],
+        "home_for_vs_away_against": [
+          10.0,
+          10.0
+        ],
+        "status": "DESCRIPTIVE"
+      },
+      "possession_pct": {
+        "away_for_vs_home_against": [
+          40.0,
+          40.0
+        ],
+        "home_for_vs_away_against": [
+          60.0,
+          60.0
+        ],
+        "status": "DESCRIPTIVE"
+      },
+      "shots": {
+        "away_for_vs_home_against": [
+          8.0,
+          8.0
+        ],
+        "home_for_vs_away_against": [
+          15.0,
+          15.0
+        ],
+        "status": "DESCRIPTIVE"
+      },
+      "shots_on_target": {
+        "away_for_vs_home_against": [
+          3.0,
+          3.0
+        ],
+        "home_for_vs_away_against": [
+          6.0,
+          6.0
+        ],
+        "status": "DESCRIPTIVE"
+      }
+    },
+    "home": {
+      "fixtures": [
+        {
+          "id": "oldb:bl1:2026:1",
+          "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "oldb:bl1:2026:3",
+          "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "oldb:bl1:2026:5",
+          "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "oldb:bl1:2026:7",
+          "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "oldb:bl1:2026:9",
+          "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "oldb:bl1:2026:11",
+          "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "oldb:bl1:2026:13",
+          "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "oldb:bl1:2026:15",
+          "receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "games": 8,
+      "metrics": {
+        "corners": {
+          "against_mean": 3.0,
+          "coverage": 1.0,
+          "for_mean": 7.0,
+          "n": 8,
+          "status": "DESCRIPTIVE"
+        },
+        "fouls": {
+          "against_mean": 14.0,
+          "coverage": 1.0,
+          "for_mean": 10.0,
+          "n": 8,
+          "status": "DESCRIPTIVE"
+        },
+        "possession_pct": {
+          "against_mean": 40.0,
+          "coverage": 1.0,
+          "for_mean": 60.0,
+          "n": 8,
+          "status": "DESCRIPTIVE"
+        },
+        "shots": {
+          "against_mean": 8.0,
+          "coverage": 1.0,
+          "for_mean": 15.0,
+          "n": 8,
+          "status": "DESCRIPTIVE"
+        },
+        "shots_on_target": {
+          "against_mean": 3.0,
+          "coverage": 1.0,
+          "for_mean": 6.0,
+          "n": 8,
+          "status": "DESCRIPTIVE"
+        }
+      },
+      "team": "1",
+      "venue": "home"
+    },
+    "lineups": {
+      "away": {
+        "reason": "NO_ADMISSIBLE_LINEUP",
+        "status": "ABSTAIN"
+      },
+      "home": {
+        "reason": "NO_ADMISSIBLE_LINEUP",
+        "status": "ABSTAIN"
+      }
+    },
+    "match": {
+      "away": "2",
+      "competition_profile": "MEN",
+      "format": "REGULATION_90",
+      "home": "1",
+      "id": "oldb:bl1:2026:999",
+      "kickoff": "2026-12-13T16:00:00+00:00",
+      "league": "bl1",
+      "season": 2026
+    },
+    "monetary_permission": false,
+    "report_hash": "a34c4775850f7a2ca0605726f491891f79a7cb0cd13022dc7d48852ecf20fd07",
+    "rights_ref": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "schema": "genesis-tactical-lab-v1",
+    "scope": "OFFLINE_RESEARCH_ONLY",
+    "settings": {
+      "min_games": 8,
+      "venue_window": 12
+    },
+    "source": "test",
+    "source_rights_verified": false,
+    "status": "DESCRIPTIVE_ONLY",
+    "synthetic": true,
+    "unsupported": [
+      "PRESSING",
+      "TRANSITIONS",
+      "TACTICAL_CAUSAL_EFFECT",
+      "INJURY_IMPACT",
+      "PROBABILITY_ADJUSTMENT"
+    ]
+  }
+}

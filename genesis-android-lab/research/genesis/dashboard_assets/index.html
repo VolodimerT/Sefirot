@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEFIROT · GENESIS</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><main>
+<header><p class="tag">SEFIROT / RESEARCH</p><h1>GENESIS</h1>
+<p>Футбольные прогнозы и послематчевая оценка. Исследовательский режим, без ставок и внешней языковой модели.</p></header>
+<section aria-labelledby="journal"><h2 id="journal">Журнал</h2>
+<p>Архив 12 декабря доступен только для чтения. Новые печати записываются в отдельный журнал.</p>
+<p id="worker-status" role="status">Проверка исполнителя…</p>
+<button id="refresh" type="button">Обновить журнал</button><div id="cards" aria-live="polite"></div></section>
+<section aria-labelledby="run"><h2 id="run">Рассчитать</h2><p>Выбери режим и загрузи вход GENESIS. Расчёт сам по себе не создаёт предматчевую печать.</p>
+<label>Режим <select id="mode"><option>STANDARD</option><option>ADVANCED</option><option>EXPERT</option><option>GENESIS</option></select></label>
+<p id="mode-note"></p><label>Футбольный вход (JSON)<input id="sports" type="file" accept=".json,application/json"></label>
+<div id="fits" hidden><p>Сравнение моделей требует сезона и замороженных DC/SOS. Без них результат честно помечается INCOMPLETE.</p>
+<label>Сезон<input id="season" type="number" min="1" max="9999" inputmode="numeric"></label>
+<label>Замороженные DC и SOS (оба JSON)<input id="artifacts" type="file" accept=".json,application/json" multiple></label></div>
+<button id="calculate" type="button">Рассчитать прогноз</button>
+<details><summary>Предматчевая фиксация</summary><p>Использует STANDARD baseline и загруженный выше футбольный вход. Нужно заранее полученное подтверждение расписания.</p>
+<label>Подтверждение расписания (JSON)<input id="schedule" type="file" accept=".json,application/json"></label>
+<button id="seal" type="button">Зафиксировать до матча</button></details>
+<details><summary>Послематчевая оценка</summary><p>Только для печати этого журнала, с двумя совпадающими подтверждениями результата.</p>
+<label>Подтверждённый FT (JSON)<input id="ft" type="file" accept=".json,application/json"></label>
+<button id="score" type="button">Оценить после матча</button></details>
+<p id="result" role="status"></p><pre id="raw" hidden></pre></section>
+<footer><p>Источники и часы не имеют внешней аттестации. Синтетика отмечена. Один матч не доказывает точность модели.</p></footer>
+</main></body></html>

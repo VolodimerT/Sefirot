@@ -1,0 +1,7 @@
+Private research archive. Database data: OpenLigaDB (https://www.openligadb.de/), ODbL 1.0.
+Database license text: https://opendatacommons.org/licenses/odbl/1-0/
+Official source license/attribution: https://www.openligadb.de/lizenz
+2025 event archive, https://api.openligadb.de/getmatchdata/bl1/2025, observed 2026-12-12T17:52:52.670235Z.
+2026 event archive, https://api.openligadb.de/getmatchdata/bl1/2026, observed 2026-12-12T17:53:01.529972Z.
+JSON contains provider results and provenance fields. Do not load or distribute embedded logo URLs as licensed assets; the app uses no logos.
+Community-sourced, not independently corroborated; no historical publication time or completeness assertion.
