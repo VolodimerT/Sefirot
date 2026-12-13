@@ -2,7 +2,7 @@
 from hashlib import sha256
 from importlib.resources import files
 from research.genesis import forward as f
-PIN='8e2c1d0dfffb7a121c475339f707e825ab0b17509f8c2b6309b691f0ad87b63e'
+PIN='fd1705435d30ba7139224bf66a3214378e294b093234f1574628a12ec0b5dcdc'
 NAME='openfootball-archive-summary.json'
 
 def snapshot():

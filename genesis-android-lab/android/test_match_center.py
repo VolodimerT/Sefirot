@@ -41,6 +41,10 @@ class MatchCenterTest(unittest.TestCase):
             self.assertEqual(x['total'],38)
             x=req(root,'match_center_index',scope='archive',league='en.1',season='2023-24',query='2023-08-11')
             r=req(root,'match_center',id=x['items'][0]['id'])
+            self.assertIsNotNone(r['outcomes'])
+            self.assertGreater(r['provenance']['history_count'],0)
+            x=req(root,'match_center_index',scope='archive',league='en.1',season='2017-18',query='2017-08-11')
+            r=req(root,'match_center',id=x['items'][0]['id'])
             self.assertIsNone(r['outcomes']);self.assertEqual(r['provenance']['prediction_status'],'ABSTAIN')
             self.assertEqual(r['provenance']['history_count'],0)
 

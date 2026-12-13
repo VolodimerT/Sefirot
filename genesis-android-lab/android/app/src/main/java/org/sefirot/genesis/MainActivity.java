@@ -461,10 +461,11 @@ public class MainActivity extends Activity {
         if(os.has("network_diagnostic"))lines.append("\n").append(networkReason(os.optString("network_diagnostic")));
         return lines.toString();
     }
+    private static final String[] ARCHIVE_SEASONS={"2025-26","2024-25","2023-24","2022-23","2021-22","2020-21","2019-20","2018-19","2017-18"};
     private void historicalLeague(){
         String[] codes={"en.1","de.1","es.1","it.1","fr.1"};
         String[] names={"АПЛ","Бундеслига","Ла Лига","Серия А","Лига 1"};
-        String[] seasons={"2025-26","2024-25","2023-24"};
+        String[] seasons=ARCHIVE_SEASONS;
         LinearLayout filters=new LinearLayout(this);filters.setOrientation(LinearLayout.VERTICAL);filters.setPadding(dp(20),0,dp(20),0);
         Spinner league=new Spinner(this), year=new Spinner(this);
         league.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,names));
@@ -541,7 +542,7 @@ public class MainActivity extends Activity {
     private void matchCenterFilters(){
         String[] leagues={"АПЛ","Бундеслига","Ла Лига","Серия А","Лига 1"};
         String[] codes={"en.1","de.1","es.1","it.1","fr.1"};
-        String[] seasons={"2025-26","2024-25","2023-24"};
+        String[] seasons=ARCHIVE_SEASONS;
         LinearLayout form=new LinearLayout(this);form.setOrientation(LinearLayout.VERTICAL);form.setPadding(dp(20),0,dp(20),0);
         Spinner league=new Spinner(this), season=new Spinner(this);
         league.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,leagues));

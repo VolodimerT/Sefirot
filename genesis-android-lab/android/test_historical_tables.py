@@ -17,10 +17,10 @@ class HistoricalTablesTest(unittest.TestCase):
         self.assertEqual(row['status'],'HISTORICAL_LEAGUE_TABLE')
         return row
 
-    def test_all_15_buckets(self):
+    def test_all_45_buckets(self):
         rows=[self.table(l,s) for l in LEAGUES for s in SEASONS]
-        self.assertEqual(sum(r['matches'] for r in rows),5243)
-        self.assertEqual(sum(r['goals'] for r in rows),14816)
+        self.assertEqual(sum(r['matches'] for r in rows),15942)
+        self.assertEqual(sum(r["goals"] for r in rows if r["season"] in {"2023-24","2024-25","2025-26"}),14816)
         for r in rows:
             self.assertFalse(r['live_admission'])
             self.assertFalse(r['official_standings'])
