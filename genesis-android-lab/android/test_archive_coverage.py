@@ -66,3 +66,37 @@ class CoverageTest(TestCase):
             calculation(repeated,day,'a','b')
         with self.assertRaisesRegex(ValueError,'Дубли'):
             calculation([('2025-05-01','m','a','A','a','A',1,0)],day,'a','b')
+
+    def test_swapped_sides_cannot_turn_seven_matches_into_eight(self):
+        import json
+        from android_bridge import dispatch
+        from tempfile import TemporaryDirectory
+        _,_,real=archive()
+        league,season='en.1','2025-26'
+        catalog,meta,_=archive()
+        target=real[league,season][-1]
+        day,mid,home,hn,away,an,_,_=target
+        day=date.fromisoformat(day)
+        prior=[]
+        for i in range(7):
+            d=(day-timedelta(days=3+i)).isoformat()
+            prior.append((d,f'prior-{i}',home,hn,away,an,2,0))
+        d,_,h,hname,a,aname,hg,ag=prior[0]
+        twin=(d,'adversarial-duplicate',a,aname,h,hname,ag,hg)
+        groups={key:() for key in real}
+        groups[league,season]=tuple(prior+[target])
+        with TemporaryDirectory() as root, patch('android_match_center.archive',return_value=(catalog,meta,groups)), patch('android_archive_coverage.archive',return_value=(catalog,meta,groups)):
+            request=json.dumps(dict(action='match_center',id=mid))
+            before=json.loads(dispatch(root,request))
+            self.assertIsNone(before['outcomes'])
+            self.assertEqual(before['provenance']['prediction_status'],'ABSTAIN')
+            groups[league,season]=tuple(prior+[twin,target])
+            with self.assertRaisesRegex(ValueError,'Дубли'):
+                dispatch(root,request)
+            # A return fixture on a different date is allowed.
+            genuine=((day-timedelta(days=10)).isoformat(),*twin[1:])
+            groups[league,season]=tuple(prior+[genuine,target])
+            valid=json.loads(dispatch(root,request))
+            self.assertEqual(valid['provenance']['prediction_status'],'RETROSPECTIVE')
+            self.assertAlmostEqual(sum(valid['outcomes'].values()),1)
+            self.assertFalse(valid['verified'])

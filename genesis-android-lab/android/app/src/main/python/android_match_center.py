@@ -60,7 +60,8 @@ def calculation(eligible,cutoff,home,away):
     date_min=date.fromordinal(max(1,cutoff.toordinal()-policy.history_days))
     for r in eligible:
         day=date.fromisoformat(r[0])
-        fixture=(day,r[2],r[4])
+        # Only the deduplication key is unordered; model inputs keep home and away.
+        fixture=(day,*sorted((r[2],r[4])))
         if not date_min<=day<=cutoff or r[1] in seen or fixture in fixtures or r[2]==r[4]:
             raise ValueError('Дубли или матч за пределами исторического окна')
         seen.add(r[1])
