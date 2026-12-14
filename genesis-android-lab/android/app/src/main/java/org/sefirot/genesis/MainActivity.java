@@ -472,6 +472,34 @@ public class MainActivity extends Activity {
             else if("NO_LOCAL_RECEIPT".equals(state))t.append("\nЛокальной отметки интервала нет. Это не разрешение на запрос.");
             else if("UNAVAILABLE".equals(state))t.append("\nСостояние интервала не подтверждено.");
             if(!rate.isNull("not_before"))t.append("\nНе раньше: ").append(deviceTime(rate.optString("not_before")));
+            JSONObject failure=rate.optJSONObject("last_failure");
+            if(failure!=null){
+                t.append("\nСохранённый счётчик ошибок: ").append(failure.optInt("failure_count"));
+                switch(failure.optString("reason")){
+                    case "TRANSPORT_BACKOFF":t.append("\nОснование отметки: транспортный интервал.");break;
+                    case "SERVER_BACKOFF":t.append("\nОснование отметки: серверный интервал.");break;
+                    case "ROUND_VALIDATION_BACKOFF":t.append("\nОснование отметки: состояние тура.");break;
+                    default:break;
+                }
+                if(failure.has("last_attempt_utc"))
+                    t.append("\nВремя начала по квитанции: ").append(deviceTime(failure.optString("last_attempt_utc")));
+                if(failure.has("elapsed_since_attempt_seconds"))
+                    t.append("\nПрошло с записанного начала, мин: ").append(failure.optLong("elapsed_since_attempt_seconds")/60);
+                switch(failure.optString("last_stage")){
+                    case "current_group":t.append("\nЭтап: определение текущего тура.");break;
+                    case "change_marker":t.append("\nЭтап: проверка даты изменения тура.");break;
+                    case "matchday_snapshot":t.append("\nЭтап: получение снимка тура.");break;
+                    default:break;
+                }
+                if(failure.has("http_status"))
+                    t.append("\nСохранённый HTTP-ответ: ").append(failure.optInt("http_status"));
+                else t.append("\nКод HTTP в локальной записи отсутствует.");
+                if("TRANSPORT_BACKOFF".equals(failure.optString("reason"))){
+                    if(failure.has("network_diagnostic"))
+                        t.append("\nПоследняя ошибка: ").append(networkReason(failure.optString("network_diagnostic")));
+                    t.append("\nДлительность соединения не сохранена. Причина сбоя и ответ источника не подтверждены.");
+                }
+            }
         }
         return t.append("\nСвежий HTTPS-ответ и фоновое выполнение этим экраном не проверяются. VERIFIED не присваивается.").toString();
     }

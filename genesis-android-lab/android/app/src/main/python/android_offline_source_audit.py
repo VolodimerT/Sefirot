@@ -3,6 +3,32 @@ from datetime import timedelta
 
 from research.genesis import forward as f
 
+def _last_failure(raw, clock):
+    """Allowlisted facts from the local receipt; never infer a root cause."""
+    from android_openliga import NETWORK_CODES, SERVER, SCOPE, TRANSPORT
+    reason=raw.get('reason')
+    count=raw['failures']
+    if count<=0 or reason not in (SERVER,SCOPE,TRANSPORT):
+        return None
+    details=dict(reason=reason, failure_count=count)
+    stage=raw.get('last_stage')
+    if type(stage) is str and stage in ('current_group','change_marker','matchday_snapshot'):
+        details['last_stage']=stage
+    status=raw.get('http_status')
+    if reason==SERVER and type(status) is int and 100<=status<=599:
+        details['http_status']=status
+    code=raw.get('network_diagnostic')
+    if reason==TRANSPORT and type(code) is str and code in NETWORK_CODES:
+        details['network_diagnostic']=code
+    try:
+        at=f.timestamp(raw.get('last_attempt_utc'))
+        if at<=clock:
+            details['last_attempt_utc']=f.z(at)
+            details['elapsed_since_attempt_seconds']=int((clock-at).total_seconds())
+    except (TypeError,ValueError,OverflowError):
+        pass
+    return details
+
 
 def audit(data):
     from android_openliga import rate_state
@@ -37,6 +63,9 @@ def audit(data):
         if 'next_attempt_utc' in raw:
             until=f.timestamp(raw['next_attempt_utc'])
             rate=dict(state='WAIT_LOCAL_FLOOR' if clock<until else 'LOCAL_FLOOR_ELAPSED',not_before=f.z(until))
+            failure=_last_failure(raw,clock)
+            if failure is not None:
+                rate['last_failure']=failure
     except (OSError,ValueError,UnicodeError,TypeError,KeyError,OverflowError):
         rate={'state':'UNAVAILABLE'}
     return dict(view='OFFLINE_SOURCE_AUDIT',snapshot=snap,rate=rate,

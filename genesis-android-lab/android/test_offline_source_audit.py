@@ -102,3 +102,50 @@ class OfflineAuditTest(TestCase):
                     self.assertEqual(info['snapshot']['finished_single_source'],6)
                 else:
                     self.assertEqual(info['snapshot'],{'state':'UNAVAILABLE'})
+
+    def test_saved_connect_failure_explained_without_touching_existing_floor(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            data=root/'genesis'
+            data.mkdir()
+            floor='2026-12-15T02:23:00Z'
+            at='2026-12-14T02:17:00Z'
+            rate=data/'openliga-rate.json'
+            rate.write_text(json.dumps(dict(failures=3,next_attempt_utc=floor,last_attempt_utc=at,
+                                  reason='TRANSPORT_BACKOFF',last_stage='current_group',
+                                  network_diagnostic='CONNECT_FAILED',http_status=403)))
+            encoded=rate.read_bytes()
+            now=datetime(2026,12,14,7,40,tzinfo=timezone.utc)
+            with patch('research.genesis.forward.clock',return_value=now), \
+                 patch('android_openliga.sync',side_effect=AssertionError('unexpected provider request')):
+                info=run(root)
+            self.assertEqual(info['rate'],dict(state='WAIT_LOCAL_FLOOR',not_before=floor,last_failure=dict(
+                             failure_count=3,reason='TRANSPORT_BACKOFF',last_stage='current_group',
+                             last_attempt_utc=at,elapsed_since_attempt_seconds=19380,
+                             network_diagnostic='CONNECT_FAILED')))
+            self.assertEqual(rate.read_bytes(),encoded)
+            self.assertEqual(list(data.iterdir()),[rate])
+            self.assertIs(info['request_made'],False)
+            self.assertIs(info['fresh_https_verified'],False)
+            self.assertIs(info['worker_execution_verified'],False)
+            self.assertIs(info['verified'],False)
+            self.assertIs(info['second_source_required'],True)
+
+    def test_bad_optional_values_do_not_erase_server_floor_or_leak_text(self):
+        with TemporaryDirectory() as tmp:
+            data=Path(tmp)/'genesis'
+            data.mkdir()
+            floor='2026-12-15T02:23:00Z'
+            rate=data/'openliga-rate.json'
+            rate.write_text(json.dumps(dict(failures=2,next_attempt_utc=floor,reason='SERVER_BACKOFF',
+                                  last_attempt_utc='not a timestamp',last_stage='arbitrary details',
+                                  network_diagnostic='arbitrary details',http_status=429)))
+            raw=rate.read_bytes()
+            now=datetime(2026,12,14,7,40,tzinfo=timezone.utc)
+            with patch('research.genesis.forward.clock',return_value=now), \
+                 patch('android_openliga.sync',side_effect=AssertionError('unexpected provider request')):
+                info=run(tmp)
+            self.assertEqual(info['rate'],dict(state='WAIT_LOCAL_FLOOR',not_before=floor,last_failure=dict(
+                             failure_count=2,reason='SERVER_BACKOFF',http_status=429)))
+            self.assertNotIn('arbitrary details',json.dumps(info))
+            self.assertEqual(rate.read_bytes(),raw)
