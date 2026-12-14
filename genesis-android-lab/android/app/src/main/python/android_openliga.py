@@ -201,7 +201,12 @@ def sync_locked(data, transport):
     if chosen is None:
         return dict(status='OPENLIGA_WATCH_DISABLED',gate=WAIT_GATE)
     automatic = chosen.get('automatic') is True
-    selected = auto_cached(data) if automatic else None
+    bad_cache = False
+    try:
+        selected = auto_cached(data) if automatic else None
+    except (OSError,ValueError,KeyError,TypeError,AttributeError,OverflowError):
+        selected = None
+        bad_cache = True
     cache=data/'openliga-cache'
     path=data/'openliga-rate.json'
     rate=rate_state(path)
@@ -209,10 +214,17 @@ def sync_locked(data, transport):
     def make(status, **extra):
         if automatic and selected is None:
             return dict(status=status, **extra, gate=WAIT_GATE, attribution=ATTRIBUTION,
-                        automatic=True)
+                        automatic=True, **({'cache_status':'UNAVAILABLE'} if bad_cache else {}))
         entry = selected if automatic else chosen
-        answer = finish(dict(status=status, **extra), cache, entry['season'], entry['matchday'],
-                        selected=selected)
+        try:
+            answer = finish(dict(status=status, **extra), cache, entry['season'], entry['matchday'],
+                            selected=selected)
+        except (OSError,ValueError,KeyError,TypeError,AttributeError,OverflowError):
+            if status != 'WAIT_COOLDOWN':
+                raise
+            # An unreadable display cache must not hide the independent rate floor.
+            answer = dict(status=status, **extra, gate=WAIT_GATE, attribution=ATTRIBUTION,
+                          cache_status='UNAVAILABLE')
         if automatic:
             answer['automatic'] = True
         return answer
@@ -226,6 +238,8 @@ def sync_locked(data, transport):
                     cooldown_reason=rate.get('reason', LEGACY),
                     **{name:rate[name] for name in ('last_stage','http_status','last_attempt_utc','network_diagnostic','failure_count')
                        if name in rate})
+    if bad_cache:
+        return make('OPENLIGA_UNAVAILABLE')
     # Preserve observed evidence; pause rather than silently deleting it.
     size=sum(p.stat().st_size for p in cache.rglob('*.json') if p.is_file())
     if size+bridge.MAX_BYTES+8192> CACHE_CAP:
