@@ -220,9 +220,7 @@ def sync_locked(data, transport):
             answer = finish(dict(status=status, **extra), cache, entry['season'], entry['matchday'],
                             selected=selected)
         except (OSError,ValueError,KeyError,TypeError,AttributeError,OverflowError):
-            if status != 'WAIT_COOLDOWN':
-                raise
-            # An unreadable display cache must not hide the independent rate floor.
+            # Display errors must not re-enter transport failure handling.
             answer = dict(status=status, **extra, gate=WAIT_GATE, attribution=ATTRIBUTION,
                           cache_status='UNAVAILABLE')
         if automatic:
