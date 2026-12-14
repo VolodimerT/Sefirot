@@ -174,6 +174,28 @@ def finish(status, cache, season, day, *, selected=None):
     return result
 
 
+def round_http_floor(cache, rate, now):
+    """Read round checkpoints with the same provider-wide precedence as sync."""
+    provider_until = None
+    if cache.is_dir():
+        # v0.2 may have recorded a longer Retry-After only for a round. The
+        # policy is league-wide, so it must also block lightweight endpoints.
+        for item in cache.glob('*/*/attempt.json'):
+            with item.open('rb') as handle:
+                raw = handle.read(4097)
+            f.check(len(raw) <= 4096, 'Invalid matchday rate checkpoint')
+            saved = f.read(raw)
+            if saved.get('status') != 'WAIT_HTTP':
+                continue
+            until = f.timestamp(saved['next_attempt_utc'])
+            if now < until and (provider_until is None or until > provider_until[0]):
+                provider_until = (until, saved.get('http_status'))
+    if provider_until is not None and ('next_attempt_utc' not in rate or
+            provider_until[0] >= f.timestamp(rate['next_attempt_utc'])):
+        return provider_until
+    return None
+
+
 def sync_locked(data, transport):
     chosen=config(data)
     if chosen is None:
@@ -194,25 +216,11 @@ def sync_locked(data, transport):
         if automatic:
             answer['automatic'] = True
         return answer
-    if cache.is_dir():
-        # v0.2 may have recorded a longer Retry-After only for a round. The
-        # policy is league-wide, so it must also block lightweight endpoints.
-        provider_until = None
-        for item in cache.glob('*/*/attempt.json'):
-            with item.open('rb') as handle:
-                raw = handle.read(4097)
-            f.check(len(raw) <= 4096, 'Invalid matchday rate checkpoint')
-            saved = f.read(raw)
-            if saved.get('status') != 'WAIT_HTTP':
-                continue
-            until = f.timestamp(saved['next_attempt_utc'])
-            if now < until and (provider_until is None or until > provider_until[0]):
-                provider_until = (until, saved.get('http_status'))
-        if provider_until is not None and ('next_attempt_utc' not in rate or
-                provider_until[0] >= f.timestamp(rate['next_attempt_utc'])):
-            until, http = provider_until
-            return make('WAIT_COOLDOWN',next_attempt_utc=f.z(until),cooldown_reason=SERVER,
-                        last_stage='matchday_snapshot',http_status=http)
+    provider_until = round_http_floor(cache, rate, now)
+    if provider_until is not None:
+        until, http = provider_until
+        return make('WAIT_COOLDOWN',next_attempt_utc=f.z(until),cooldown_reason=SERVER,
+                    last_stage='matchday_snapshot',http_status=http)
     if 'next_attempt_utc' in rate and now < f.timestamp(rate['next_attempt_utc']):
         return make('WAIT_COOLDOWN', next_attempt_utc=rate['next_attempt_utc'],
                     cooldown_reason=rate.get('reason', LEGACY),

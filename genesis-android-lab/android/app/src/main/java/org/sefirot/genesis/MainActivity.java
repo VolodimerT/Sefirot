@@ -474,7 +474,8 @@ public class MainActivity extends Activity {
             if(!rate.isNull("not_before"))t.append("\nНе раньше: ").append(deviceTime(rate.optString("not_before")));
             JSONObject failure=rate.optJSONObject("last_failure");
             if(failure!=null){
-                t.append("\nСохранённый счётчик ошибок: ").append(failure.optInt("failure_count"));
+                if(failure.has("failure_count"))
+                    t.append("\nСохранённый счётчик ошибок: ").append(failure.optInt("failure_count"));
                 switch(failure.optString("reason")){
                     case "TRANSPORT_BACKOFF":t.append("\nОснование отметки: транспортный интервал.");break;
                     case "SERVER_BACKOFF":t.append("\nОснование отметки: серверный интервал.");break;

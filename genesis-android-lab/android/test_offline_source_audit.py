@@ -149,3 +149,92 @@ class OfflineAuditTest(TestCase):
                              failure_count=2,reason='SERVER_BACKOFF',http_status=429)))
             self.assertNotIn('arbitrary details',json.dumps(info))
             self.assertEqual(rate.read_bytes(),raw)
+
+    def test_round_http_floor_matches_live_cooldown_precedence(self):
+        from android_openliga import sync_locked, watch_automatic
+        from research.genesis import forward as f
+
+        now = f.timestamp('2026-12-14T07:40:00Z')
+        round_floor = '2026-12-15T02:23:00Z'
+        expired = '2026-12-14T07:40:00Z'
+        earlier = '2026-12-14T12:00:00Z'
+        later = '2026-12-15T06:00:00Z'
+        cases = (
+            ('round only', round_floor, None, round_floor, 'SERVER_BACKOFF', 429),
+            ('global earlier', round_floor, earlier, round_floor, 'SERVER_BACKOFF', 429),
+            ('global later', round_floor, later, later, 'TRANSPORT_BACKOFF', None),
+            ('tie favors round', round_floor, round_floor, round_floor, 'SERVER_BACKOFF', 429),
+            ('round expired', expired, earlier, earlier, 'TRANSPORT_BACKOFF', None),
+            ('round expired, no global', expired, None, None, None, None),
+        )
+
+        def forbidden(*args):
+            raise AssertionError('Unexpected provider request')
+
+        for title, recorded, global_floor, expected, reason, http in cases:
+            with self.subTest(case=title), TemporaryDirectory() as root, \
+                    patch.object(f, 'clock', return_value=now), \
+                    patch('android_openliga.sync', side_effect=forbidden), \
+                    patch('android_openliga.android_transport', side_effect=forbidden):
+                data = Path(root)/'genesis'
+                watch_automatic(data)
+                # The longer floor may be in a different round: policy is league-wide.
+                round_path = data/'openliga-cache'/'2026'/'13'/'attempt.json'
+                round_path.parent.mkdir(parents=True)
+                round_path.write_text(json.dumps(dict(status='WAIT_HTTP', http_status=429,
+                                                      next_attempt_utc=recorded)))
+                other = round_path.parent.with_name('14')/'attempt.json'
+                other.parent.mkdir()
+                other.write_text(json.dumps(dict(status='WAIT_HTTP', http_status=503,
+                                                next_attempt_utc=expired)))
+                if global_floor is not None:
+                    (data/'openliga-rate.json').write_text(json.dumps(dict(
+                        failures=3, reason='TRANSPORT_BACKOFF', next_attempt_utc=global_floor)))
+                def snapshot():
+                    return {p.relative_to(data): p.read_bytes() if p.is_file() else None
+                            for p in data.rglob('*')}
+                before = snapshot()
+                result = run(root)
+                if expected is None:
+                    self.assertEqual(result['rate'], {'state':'NO_LOCAL_RECEIPT'})
+                else:
+                    check = sync_locked(data, forbidden)
+                    self.assertEqual(check['status'], 'WAIT_COOLDOWN')
+                    self.assertEqual(result['rate']['state'], 'WAIT_LOCAL_FLOOR')
+                    self.assertEqual(result['rate']['not_before'], expected)
+                    self.assertEqual(result['rate']['not_before'], check['next_attempt_utc'])
+                    failure = result['rate']['last_failure']
+                    self.assertEqual(failure['reason'], reason)
+                    self.assertEqual(failure['reason'], check['cooldown_reason'])
+                    self.assertEqual(failure.get('http_status'), http)
+                    if reason == 'SERVER_BACKOFF':
+                        self.assertEqual(failure, dict(reason=reason, last_stage='matchday_snapshot',
+                                                       http_status=http))
+                self.assertEqual(snapshot(), before)
+                for key in ('request_made', 'fresh_https_verified', 'worker_execution_verified', 'verified'):
+                    self.assertIs(result[key], False)
+                self.assertIs(result['second_source_required'], True)
+
+    def test_malformed_round_receipt_fails_closed_without_leaking_or_writing(self):
+        from research.genesis import forward as f
+
+        cases = ('{"status":"WAIT_HTTP","next_attempt_utc":"not-a-timestamp"}',
+                 '{"status":"WAIT_HTTP"}', '[]', ' ' * 4097)
+        now = f.timestamp('2026-12-14T07:40:00Z')
+        for bad in cases:
+            with self.subTest(bad=bad[:100]), TemporaryDirectory() as root, \
+                    patch.object(f, 'clock', return_value=now), \
+                    patch('android_openliga.sync', side_effect=AssertionError('Unexpected provider request')):
+                data = Path(root)/'genesis'
+                round_path = data/'openliga-cache'/'2026'/'13'/'attempt.json'
+                round_path.parent.mkdir(parents=True)
+                round_path.write_text(bad)
+                global_path = data/'openliga-rate.json'
+                global_path.write_text('{"failures":3,"next_attempt_utc":"2026-12-15T02:23:00Z"}')
+                before = global_path.read_bytes(), round_path.read_bytes()
+                result = run(root)
+                self.assertEqual(result['rate'], {'state':'UNAVAILABLE'})
+                self.assertEqual((global_path.read_bytes(), round_path.read_bytes()), before)
+                for key in ('request_made', 'fresh_https_verified', 'worker_execution_verified', 'verified'):
+                    self.assertIs(result[key], False)
+                self.assertIs(result['second_source_required'], True)

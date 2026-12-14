@@ -31,7 +31,7 @@ def _last_failure(raw, clock):
 
 
 def audit(data):
-    from android_openliga import rate_state
+    from android_openliga import SERVER, rate_state, round_http_floor
     from android_research_view import calendar
     clock=f.clock()
     try:
@@ -60,7 +60,14 @@ def audit(data):
     try:
         raw=rate_state(data/'openliga-rate.json')
         rate={'state':'NO_LOCAL_RECEIPT'}
-        if 'next_attempt_utc' in raw:
+        receipt = round_http_floor(data/'openliga-cache', raw, clock)
+        if receipt is not None:
+            until, http = receipt
+            failure = dict(reason=SERVER, last_stage='matchday_snapshot')
+            if type(http) is int and 100<=http<=599:
+                failure['http_status'] = http
+            rate = dict(state='WAIT_LOCAL_FLOOR', not_before=f.z(until), last_failure=failure)
+        elif 'next_attempt_utc' in raw:
             until=f.timestamp(raw['next_attempt_utc'])
             rate=dict(state='WAIT_LOCAL_FLOOR' if clock<until else 'LOCAL_FLOOR_ELAPSED',not_before=f.z(until))
             failure=_last_failure(raw,clock)
