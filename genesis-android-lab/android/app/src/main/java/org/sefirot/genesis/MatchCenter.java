@@ -92,6 +92,7 @@ final class MatchCenter {
                 }
             }
         }else line(profiles,"Для этой записи нет профилей с подтверждённой идентификацией и отсечкой",14,false,MUTED);
+        if(archive)archiveCoverage(page,o.optJSONObject("archive_coverage"),m);
         LinearLayout council=section(page,"Совет, тактика и риски");
         JSONObject s=o.optJSONObject("strategy");
         if(s!=null){
@@ -109,6 +110,27 @@ final class MatchCenter {
         JSONArray limits=o.optJSONArray("limitations");if(limits!=null)for(int i=0;i<Math.min(12,limits.length());i++)
             line(data,"• "+limits.optString(i),14,false,MUTED);
         return page;
+    }
+    private static void archiveCoverage(LinearLayout page, JSONObject coverage, JSONObject match) {
+        if(coverage==null||!"ARCHIVE_COVERAGE_AUDIT".equals(coverage.optString("scope"))
+                ||!Boolean.FALSE.equals(coverage.opt("live_admission")))return;
+        LinearLayout p=section(page,"Покрытие команд в архиве");
+        line(p,"На дату отсечения "+coverage.optString("cutoff")+". Не показывает актуальность текущего сезона.",14,false,MUTED);
+        for(String side:new String[]{"home","away"}){
+            line(p,match.optString(side+"_name"),15,true,INK);
+            JSONObject t=coverage.optJSONObject(side);
+            if(t==null||!"EXACT_ARCHIVE_ID".equals(t.optString("status"))){
+                line(p,"До отсечения в архиве нет истории с этим ID команды.",14,false,MUTED);continue;
+            }
+            line(p,"Матчей в окне: "+t.optInt("window_matches")+" · Последний: "+t.optString("last_match")
+                    +" (дней до отсечения: "+t.optInt("age_days")+")",14,false,MUTED);
+            JSONArray flags=t.optJSONArray("flags");
+            if(flags!=null)for(int i=0;i<flags.length();i++){
+                if("INSUFFICIENT_HISTORY".equals(flags.optString(i)))line(p,"Недостаточно матчей для расчёта.",14,false,MUTED);
+                if("STALE_HISTORY".equals(flags.optString(i)))line(p,"В архиве давно не было матчей команды.",14,false,MUTED);
+            }
+        }
+        line(p,"Возраст архива справочный и не меняет модель или VERIFIED.",13,false,MUTED);
     }
     /** Presentation only: a role sharing a group is not another independent source. */
     private static void core(LinearLayout page, JSONObject report, boolean archive) {

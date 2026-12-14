@@ -3,6 +3,7 @@ from datetime import date, timedelta
 from math import exp, log, isfinite
 import re
 
+from android_archive_coverage import coverage
 from android_historical_tables import LEAGUES, SEASONS, add, archive, fold
 from research.genesis.forecast import _summary
 from research.genesis import forward as f
@@ -48,6 +49,26 @@ def opponents(rows,tid):
 def calculation(eligible,cutoff,home,away):
     """Same rate formula as the base Poisson; historical proxy, distinct from runtime."""
     policy=Policy()
+    # Guard the numerical entry point too, not just the archive card caller.
+    # Never produce a prior-only forecast for an unknown or undersampled club.
+    if type(cutoff) is not date or not isinstance(home, str) or not isinstance(away, str) or not home or not away or home == away:
+        raise ValueError('Недопустимая пара или дата отсечения')
+    eligible=tuple(eligible)
+    counts={home:0,away:0}
+    seen=set()
+    fixtures=set()
+    date_min=date.fromordinal(max(1,cutoff.toordinal()-policy.history_days))
+    for r in eligible:
+        day=date.fromisoformat(r[0])
+        fixture=(day,r[2],r[4])
+        if not date_min<=day<=cutoff or r[1] in seen or fixture in fixtures or r[2]==r[4]:
+            raise ValueError('Дубли или матч за пределами исторического окна')
+        seen.add(r[1])
+        fixtures.add(fixture)
+        for team in counts:
+            counts[team]+=team in (r[2],r[4])
+    if min(counts.values())<max(8,policy.min_team_games):
+        raise ValueError('Недостаточно архивных матчей одной из команд')
     w=[exp(-log(2)*(cutoff-date.fromisoformat(r[0])).days/policy.half_life_days) for r in eligible]
     prior=policy.prior_games
     total=sum(w)
@@ -101,6 +122,7 @@ def archived_match(mid):
                   independent_corroborations=0,roles=[],event_status='NO_MATCH_EVENT_EVIDENCE')
     return dict(view='MATCH_CENTER',match=dict(id=mid,league=lg,home_name=hn,away_name=an,date=day),
                 outcomes=p,score_model=model,archive_context=dict(home=hp,away=ap,meetings=prior_meetings),
+                archive_coverage=coverage(lg,cutoff,home,away,exact_ids=True),
                 strategy=strategy,provenance=dict(scope='ARCHIVE_REPLAY',source='OpenFootball · CC0 1.0',
                     cutoff=cutoff.isoformat(),history_count=len(rows),prediction_status='RETROSPECTIVE' if p else 'ABSTAIN',
                     snapshot_sha256=meta[lg,season]['sha256'],source_commit=catalog['source_commit']),
