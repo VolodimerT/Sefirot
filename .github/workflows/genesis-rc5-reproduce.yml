@@ -1,0 +1,30 @@
+name: GENESIS RC5 hosted reproduction
+on:
+  push:
+    branches: [genesis/rc5-hosted-repro-lab]
+    paths: ['.github/workflows/genesis-rc5-reproduce.yml', 'genesis-android-lab/ci/rc5/**']
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: workflow
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 5f25a1538555149e257be98f973252e85b70a240
+          path: exact
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild two clean unsigned RC5 APKs and compare to the release digest
+        run: bash workflow/genesis-android-lab/ci/rc5/verify.sh exact workflow/genesis-android-lab/ci/rc5
